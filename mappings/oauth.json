@@ -1,0 +1,29 @@
+[
+  {
+    "redirect_uri": "string",
+    "response_type": "string",
+    "code_challenge": "string",
+    "code_challenge_method": "string",
+    "state": "string"
+  },
+  {
+    "grant_type": "string",
+    "code": "string",
+    "code_verifier": "string",
+    "refresh_token": "string",
+    "client_secret": "string",
+    "state": "string"
+  },
+  {
+    "contacts": "array[string]",
+    "client_name": "string",
+    "client_uri": "string",
+    "logo_uri": "string",
+    "tos_uri": "string",
+    "policy_uri": "string",
+    "jwks": "JWKSet",
+    "jwks_uri": "string",
+    "software_id": "string",
+    "software_version": "string"
+  }
+]

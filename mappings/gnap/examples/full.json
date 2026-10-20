@@ -1,0 +1,52 @@
+{
+  client: string | ...
+    key: string | object
+    class_id?: string
+    display?:
+      name?: string
+      uri?: string
+      logo_uri?: string
+  access_token?: (array)[
+    access: array[string | ...        # ~ RAR authorization_details
+      type: string
+      identifier?: string
+      locations?: array[string
+      ]
+      datatypes?: array[string
+      ]
+      privileges?: array[string
+      ]
+      actions?: array[string
+      ]
+    ]
+    flags?: array[strings
+    ] # 'bearer'
+    label?: string
+  ]
+  subject?:
+    sub_id_formats: array[strings
+  ]    # https: //www.rfc-editor.org/rfc/rfc9493
+    assertion_formats: array[strings
+  ] # 'id_token', 'saml2'
+    sub_ids?: array[objects
+  ]          # https: //www.rfc-editor.org/rfc/rfc9493
+  user?: string | ...
+    sub_ids?: array[objects
+  ]          # https: //www.rfc-editor.org/rfc/rfc9493
+    assertions?: array[
+      format: strings                 # 'id_token', 'saml2'
+      value: string
+  ]
+    updated_at?: string
+  interact?:
+    start: array[strings
+  ] # 'redirect,' 'app', 'user_code', 'user_code_uri'
+    finish?:
+      method: string # 'redirect', 'push'
+      uri: string
+      nonce: string
+      hash_method?: string
+    hints?:
+      ui_locales?: array[string
+  ]
+}

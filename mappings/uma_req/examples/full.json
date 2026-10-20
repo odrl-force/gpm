@@ -1,0 +1,12 @@
+{
+  "client_id": "string",
+  "grant_type": "string",
+  "permission": "string?",
+  "ticket": "string?",
+  "scope": "string?",
+  "claim_token": "string?",
+  "claim_token_format": "string?",
+  "pct": "string?",
+  "rpt": "string?",
+  "state": "string?"
+}

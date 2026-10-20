@@ -1,0 +1,15 @@
+{
+  "top": [
+    "http://example.org/level"
+  ],
+  "list": [
+    {
+      "name": "item1",
+      "type": "ListItem"
+    },
+    {
+      "name": "item2",
+      "type": "ListItem"
+    }
+  ]
+}

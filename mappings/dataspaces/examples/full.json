@@ -1,0 +1,38 @@
+{
+  @context: https: //w3id.org/dspace/2025/1/context.jsonld
+  # ODRL profile: https: //eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/HEAD/message/schema/odrl.jsonld
+
+  @type: ContractRequestMessage
+  consumerPid: string
+  offer:
+    @type: Offer | MessageOffer
+    @id: string
+    obligation?: array[Duty
+  ]
+    permission?: array[Permission
+  ]
+    profile?: string | array[string
+  ]
+    prohibition?: array[Prohibition
+  ]
+    target?: string
+  callbackAddress?: string
+  providerPid?: string
+
+  @type: Permission | Prohibition | Duty
+  action: Action # not defined; seems to be used with string values ~ scopes
+  constraint?: array[
+    @type: Constraint
+    leftOperand: LeftOperand
+    operator: Operator
+    rightOperand: RightOperand
+    and?: array[Constraint
+    ]
+    andSequence?: array[Constraint
+    ]
+    or?: array[Constraint
+    ]
+    xone?: array[Constraint
+    ]
+  ]
+}

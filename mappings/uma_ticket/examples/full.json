@@ -1,0 +1,24 @@
+[
+  {
+    "resource_id": "7b727369647d",
+    "resource_scopes": [
+      "view",
+      "crop",
+      "lightbox"
+    ]
+  },
+  {
+    "resource_id": "7b72736964327d",
+    "resource_scopes": [
+      "view",
+      "layout",
+      "print"
+    ]
+  },
+  {
+    "resource_id": "7b72736964337d",
+    "resource_scopes": [
+      "http://www.example.com/scopes/all"
+    ]
+  }
+]

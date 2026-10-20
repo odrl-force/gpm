@@ -1,0 +1,125 @@
+@prefix grel:   <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix lfn:    <https://w3id.org/imec/idlab/function#> .
+@prefix fno: 	  <https://w3id.org/function/ontology#> .
+@prefix fnml:   <http://semweb.mmlab.be/ns/fnml#> .
+@prefix rml:    <http://w3id.org/rml/> .
+@prefix :       <urn:example:> .
+@prefix gpm:    <urn:example:gpm:> .
+
+:view a rml:LogicalView ;
+  rml:viewOn [
+    rml:source [
+      a rml:RelativePathSource ;
+      rml:path "{{{input}}}"
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$" ] ;
+  rml:field [
+    rml:fieldName "client_id" ; rml:reference "client_id"
+  ], [
+    rml:fieldName "legacy" ;
+    rml:iterator "$" ; # [*]
+    rml:field
+      [ rml:fieldName "scope"     ; rml:reference "scope" ] ,
+      [ rml:fieldName "resource"  ; rml:reference "resource[*]" ]
+  ], [
+    rml:fieldName "details" ;
+    rml:iterator "$.authorization_details[*]" ;
+    rml:field
+      # [ rml:fieldName "field" ; rml:template "{keys()}" ] ,
+      [ rml:fieldName "type" ; rml:reference "type" ] ,
+      [ rml:fieldName "identifier" ; rml:reference "identifier" ] ,
+      [
+        rml:fieldName "location" ;
+        rml:reference "locations[*]"
+      ] ,
+      [
+        rml:fieldName "action" ;
+        rml:reference "actions[*]"
+      ] ,
+      [
+        rml:fieldName "datatype" ;
+        rml:reference "datatypes[*]"
+      ] ,
+      [
+        rml:fieldName "privilege" ;
+        rml:reference "privileges[*]" ;
+      ]
+    ].
+
+:mapping a rml:TriplesMap ;
+  rml:logicalSource :view ;
+  rml:subjectMap [
+    rml:termType rml:BlankNode ;
+    rml:template "req" ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate :client_id ;
+    rml:objectMap [ rml:reference "client_id" ] ;
+  ], [
+    rml:predicate gpm:operation ;
+    rml:objectMap [ rml:parentTriplesMap :ops_legacy ] ;
+    rml:objectMap [ rml:parentTriplesMap :ops_details ] ;
+  ] .
+
+:ops_legacy a rml:TriplesMap ;
+  rml:logicalSource :view ;
+  rml:subjectMap [
+    rml:termType rml:BlankNode ;
+    rml:template "opx" ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate gpm:type ;
+    rml:object "oauth_legacy" ;
+  ], [
+    rml:predicate gpm:target ;
+    rml:objectMap [
+      # rml:termType rml:IRI ;
+      rml:reference "legacy.resource" ;
+    ]
+  ], [
+    rml:predicate gpm:action ;
+    rml:objectMap [
+      # rml:termType rml:IRI ;
+      # rml:reference "legacy.scope" ;
+      # fnml:functionValue :fn-scope-split ;
+      rml:functionExecution :ex-scope-split ;
+    ]
+  ] .
+
+
+:ex-scope-split a rml:FunctionExecution ;
+  rml:function grel:toUpperCase ; # grel:string_split
+  rml:input [
+  #   a rml:Input ;
+  #   rml:parameter grel:param_string_sep ;
+  #   rml:inputValueMap [
+  #     rml:constant " "
+  #   ]
+  # ], [
+    a rml:Input ;
+    rml:parameter grel:valueParam ;
+    rml:inputValueMap [
+      rml:reference "legacy.scope"
+    ]
+  ] .
+
+:ops_details a rml:TriplesMap ;
+  rml:logicalSource :view ;
+  rml:subjectMap [
+    rml:termType rml:BlankNode ;
+    rml:template "op{details.#}" ;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate gpm:type ;
+    rml:objectMap [ rml:reference "details.type" ] ;
+  ], [
+    rml:predicate gpm:target ; rml:objectMap
+      [ rml:reference "details.identifier" ] ,
+      [ rml:reference "details.location" ]
+  ], [
+    rml:predicate gpm:action ; rml:objectMap
+      [ rml:reference "details.action" ] ,
+      [ rml:reference "details.datatype" ] ,
+      [ rml:reference "details.privilege" ]
+  ] .

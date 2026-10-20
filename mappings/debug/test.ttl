@@ -1,0 +1,32 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml:    <http://w3id.org/rml/> .
+
+_:map a rml:TriplesMap ;
+  rml:logicalSource [
+    # rml:viewOn [
+      rml:source [
+        a rml:RelativePathSource ;
+        rml:path "{{{input}}}"
+      ] ;
+      rml:referenceFormulation rml:JSONPath ;
+      rml:iterator "$"
+    # ] ;
+    # rml:field [
+    #   rml:fieldName "items" ;
+    #   rml:iterator "$.list[*]" ;
+    #   rml:field [
+    #   #   rml:fieldName "type" ;
+    #   #   rml:reference "type"
+    #   # ],[
+    #     rml:fieldName "name" ;
+    #     rml:reference "name" ;
+    #   ]
+    # ]
+  ] ;
+  rml:subjectMap [
+    rml:reference "$.top[*]"
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate rdf:type ;
+    rml:object "text"
+  ] .
