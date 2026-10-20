@@ -65,6 +65,8 @@ rdfizer = "latest"
 rmlmapper = { version = "latest", rename_exe = "rmlmapper.jar" }
 "vfox:lua" = "latest"
 "aqua:cbroglie/mustache" = "latest"
+"npm:jfq" = "latest"
+"github:dashjoin/jsonata-cli" = "latest"
 
 [tools.mappingloom]
 version = "9e3f409"
