@@ -91,37 +91,89 @@ The `sub_ids` property is *optional*. Its value is an array of JSON objects, rep
 
 The `client` property is *required*. Its value is either a string or a JSON object, which describes the client application (instance) that is making the authorization request. As an object, it can include the following fields.
 
-
-#### `key`
-
-The `key` field is *required*. Its value is either a *key object*, or a string referencing one, which represents the public key that the client will use during this interaction.
-
 **Mappings**:
 
+  - If the value of the `client` property of a GNAP request is a string, it MUST be used to identify a previously registered client instance. If this identification succeeds, the *client* of the request's mapping MUST be the identified instance. Otherwise, the request MUST fail.
 
-#### `class_id`
-
-The `class_id` field is *optional*. Its value is a string, representing the software of which this client is an instance.
-
-**Mappings**:
+  - If the value of the `client` property of a GNAP request is a JSON object, its fields MUST be mapped according to the following subsections, and a fresh, unique *identifier* MUST be assigned to the *client* of the *recipient* in the request's mapping.
 
 
-#### `display`
+  #### `key`
 
-The `display` field is *optional*. Its value is a JSON object, containing additional information, which the AS can display as human-readable representation(s) of the client during this interaction.
+  The `key` field is *required*. Its value is either a *key object*, or a string referencing one, which represents the public key that the client will use during this interaction. The key object contains the following fields.
 
-**Mappings**:
+  **Mappings**:
+
+  The *key* of the *client* of the *recipient* in the mapping of a GNAP request MUST be the key identified by the value of the request's `key` property.
+
+    ##### `proof`
+
+    The `proof` field is *required*. Its value is a string or object, representing the form of proof for which the client instance will use the key.
+
+    GNAP defines the following methods:
+
+      - `httpsig` (string or object) for HTTP message signing;
+      - `mtls` (string) for MTLS certificate verification;
+      - `jwsd` (string) for detached JWS signature headers;
+      - `jws` (string) for attached JWS Payloads.
+
+    **Mappings**:
+
+    The *usage* of the *key* in the mapping of a GNAP request MUST be the value of the request's `proof` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
-    `name`
-    : RECOMMENDED. Display name \[string] of the client software.
+    ##### `jwk`
 
-    `uri`
-    : OPTIONAL. \[An absolute URI to] user-facing information about the client software, such as a web page.
+    The `jwk` field is *optional*. Its value is a JSON object, representing the public key as a JSON Web Key (JWK), the `alg` value of which cannot be `none`.
 
-    `logo_uri`
-    : OPTIONAL. \[An absolute URI to a] a display image to represent the client software. The logo may be passed by value by using a `data:` URI referencing an image media type.
+    **Mappings**:
 
+    If the `key` property of a GNAP request contains a `jwk` field, the corresponding *key* in the request's mapping MUST contain a *jwk*, the value of which is that of the field.
+
+
+    ##### `cert`
+
+    The `cert` field is *optional* . Its value is a string, representing the certificate used to sign the request, serialized as a Privacy-Enhanced Mail (PEM) value with optional header, footer, and internal whitespace.
+
+    **Mappings**:
+
+    If the `key` property of a GNAP request contains a `cert` field, the corresponding *key* in the request's mapping MUST contain a *certificate*, the value of which is that of the field's.
+
+
+    ##### `cert#S256`
+
+    The `cert#S256` field is *optional* . Its value is a string, representing the thumbprint of certificate used to sign the request, serialized per MTLS for OAuth [RFC8705], in base64url encoding.
+
+    **Mappings**:
+
+    If the `key` property of a GNAP request contains a `cert#S256` field, the corresponding *key* in the request's mapping MUST contain a *thumbprint*, the value of which is that of the field's.
+
+
+  <!--
+  #### `class_id`
+
+  The `class_id` field is *optional*. Its value is a string, representing the software of which this client is an instance.
+
+  **Mappings**:
+
+
+  #### `display`
+
+  The `display` field is *optional*. Its value is a JSON object, containing additional information, which the AS can display as human-readable representation(s) of the client during this interaction.
+
+  **Mappings**:
+
+      `name`
+      : RECOMMENDED. Display name \[string] of the client software.
+
+      `uri`
+      : OPTIONAL. \[An absolute URI to] user-facing information about the client software, such as a web page.
+
+      `logo_uri`
+      : OPTIONAL. \[An absolute URI to a] a display image to represent the client software. The logo may be passed by value by using a `data:` URI referencing an image media type.
+  -->
+
+<!--
 
 ### User
 
@@ -151,7 +203,7 @@ The `assertions` field is *optional*. Its value is an array of JSON objects, rep
 <!-- #### `updated_at` (! ONLY IN RESPONSE !)
 
 The `updated_at` field is *recommended*. Its value is a string, representing an \[RFC 3339] timestamp, which indicates when the identified account was last updated. -->
-
+ -->
 
 ### Interact
 
@@ -164,6 +216,8 @@ The `start` property is *required*. Its value is a JSON array of strings, object
 
 **Mappings**:
 
+The `start` property of a GNAP request MUST be mapped according to the following subsections.
+
 
   ##### `mode`
 
@@ -173,12 +227,16 @@ The `start` property is *required*. Its value is a JSON array of strings, object
 
   **Mappings**:
 
+  The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `mode` property as *interaction method*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+
 
 #### `finish`
 
 The `finish` property is *optional*. Its value is a JSON object, indicating the mode and parameters supported by the client application to receive an indication that interaction has *finished*. It includes the following fields.
 
 **Mappings**:
+
+If the `interact` object of a GNAP request contains the `finish` property, its fields MUST be mapped according to the following subsections.
 
 
   ##### `method`
@@ -189,6 +247,8 @@ The `finish` property is *optional*. Its value is a JSON object, indicating the 
 
   **Mappings**:
 
+  The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `method` property as *notification method*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI
+
 
   ##### `uri`
 
@@ -196,12 +256,16 @@ The `finish` property is *optional*. Its value is a JSON object, indicating the 
 
   **Mappings**:
 
+  The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `uri` property as *notification uri*.
+
 
   ##### `nonce`
 
   The `nonce` property is *required*. Its value is a string of ASCII characters that is unique and unguessable within the context of the AS, which will be used to calculate the `hash` parameter used in the callback.
 
   **Mappings**:
+
+  The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `nonce` property as *nonce*.
 
 
   ##### `hash_method`
@@ -212,7 +276,9 @@ The `finish` property is *optional*. Its value is a JSON object, indicating the 
 
   **Mappings**:
 
+  If the `interact` object of a GNAP request contains the `hash_method` property, the *negotiate* object in the request's mapping MUST contain the property's value as *hash algorithm*.
 
+<!--
 
 #### `hints`
 
@@ -226,7 +292,7 @@ The `hints` property is *optional*. Its value is a JSON object, providing additi
   The `ui_locales` property is *optional*. Its value is an array of strings, indicating the end-user's preferred locales for the interaction.
 
   **Mappings**:
-
+ -->
 
 
 ## Mapping GPM to GNAP

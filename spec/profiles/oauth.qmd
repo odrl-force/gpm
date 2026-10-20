@@ -9,6 +9,8 @@ title: Generalized Policy Management profile for OAuth 2.x
 This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OAuth 2.x Authorization Framework. In particular, it maps parameters of the following specifications on the GPM model.
 
   - RFC 6749
+  - draft-ietf-oauth-v2-1
+
   - RFC 7521
   <!-- - RFC 7523 -->
   - RFC 7636
@@ -36,6 +38,7 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   <!-- - @draft-zehavi-oauth-app2app-browserless -->
 
   - OAuth 2.0 Multiple Response Type Encoding Practices (OpenID)
+  - OAuth 2.0 Form Post Response Mode
   <!-- - @openid-client-initiated-backchannel-authentication -->
   <!-- - @openid-connect-modrna-authentication-1_0 -->
   <!-- - @openid-igov-oauth2 -->
@@ -62,7 +65,7 @@ RFC 6749 defines the request parameters for several protocol flows and endpoints
 
 The following parameters can occur in the authorization request as well as in the token request, depending on the OAuth 2.x protocol flow.
 
-All OAuth 2.x requests map to a single Policy, which MUST only contain `authorization` Rules.
+All OAuth 2.x request map to a single Policy, which MUST only contain `authorization` Rules.
 
 
 #### `scope`
@@ -72,7 +75,7 @@ The `scope` property is defined in RFC 6749 as optional, but required by several
 
 **Mappings**:
 
-If an OAuth 2.x requests contains the `scope` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed scope, such that
+If an OAuth 2.x request contains the `scope` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed scope, such that
 
   - the *mode* of the rule is `authorization`;
 
@@ -88,7 +91,7 @@ The `resource` property is defined in RFC 8707 (*Resource Indicators for OAuth 2
 
 **Mappings**:
 
-If an OAuth 2.x requests contains the `resource` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed scope, such that the *provider* of the rule's *operation* is an object with as *location* the value of the `resource` property, prefixed with `urn:example:gpm:fallback:` if it is not a valid IRI.
+If an OAuth 2.x request contains the `resource` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed scope, such that the *provider* of the rule's *operation* is an object with as *location* the value of the `resource` property, prefixed with `urn:example:gpm:fallback:` if it is not a valid IRI.
 
 
 #### `authorization_details`
@@ -115,7 +118,7 @@ A single authorization details object represents the authorization requirements 
 
 **Mappings**:
 
-If an OAuth 2.x requests contains the `authorization_details` property, then for each authorization details object, the mapping MUST contain a single rule per entry in the product set of that object's parameters, such that
+If an OAuth 2.x request contains the `authorization_details` property, then for each authorization details object, the mapping MUST contain a single rule per entry in the product set of that object's parameters, such that
 
   - the *mode* of the rule is `authorization`;
 
@@ -144,7 +147,7 @@ The `client_id` property is defined in RFC 6749 as required -- at least as far a
 
 **Mappings**:
 
-If an OAuth 2.x requests contains the `client_id` property, the *consumer* of the operation of each rule in its mapping MUST be an object with the value of the `client_id` property as *client*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+If an OAuth 2.x request contains the `client_id` property, the *recipient* in its mapping MUST be an object with the value of the `client_id` property as *client*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
 ### Authorization request parameters {#map-authz}
@@ -160,12 +163,18 @@ The `response_type` property is defined by RFC 6749 as required. Its value is a 
 
 **Mappings**:
 
+The OAuth 2.x profile for GPM currently does not provide a mapping for the `response_type` property. Only the authorization code flow, with the value `code`, is supported, since the other flows (implicit and hybrid) are inherently insecure (cf. BCP 240 / RFC 9700, and draft-ietf-oauth-v2-1).
+
 
 #### `response_mode`
 
-The `response_mode` property is defined in OpenID's *OAuth 2.0 Multiple Response Type Encoding Practices*, as optional. Its value is a string, indicating how the AS should return parameters to the client  in response to authorization request.
+The `response_mode` property is defined in OpenID's *OAuth 2.0 Multiple Response Type Encoding Practices*, as optional. Its value is a string, indicating how the AS should return parameters to the client in response to authorization request.
+
+The specification defines two initial values: `fragment`, and `query`, indicating whether the response parameters should be appended to the `redirect_uri` as an URI fragment or as URI query parameters -- the latter being the default for the authorization code flow. Additionally, oauth-v2-form-post-response-mode-1_0 defines a third value: `form_post`, indicating that the response parameters are to be sent as the `application/x-www-form-urlencoded` body of a HTTP `POST` operation.
 
 **Mappings**:
+
+The *negotiate* object in the mapping of an OAuth 2.x authorization request MUST contain the value of the `response_mode` property as *notification method*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
 #### `redirect_uri`
@@ -174,6 +183,10 @@ The `redirect_uri` property is defined by RFC 6749 as required, unless the clien
 
 **Mappings**:
 
+  - The *negotiate* object in the mapping of an OAuth 2.x authorization request MUST contain the value of the `redirect_uri` property as *notification uri*.
+
+  - If the request does **not** contain the `code_challenge` property, *negotiate* object in the request's mapping MUST contain the value of the `redirect_uri` property as *challenge*, and have the value `plain` as *hash algorithm*.
+
 
 #### `state`
 
@@ -181,10 +194,16 @@ The `state` property is defined in RFC 6749 as *recommended*. Its value is a str
 
 **Mappings**:
 
+The *negotiate* object in the mapping of an OAuth 2.x authorization request MUST contain the value of the `state` property as *nonce*.
+
 
 #### `code_challenge`
 
 The `code_challenge` property is defined in RFC 7636 as *required*, and is taken up by RFC 9700 (BCP 240) as *required* for public clients and *recommended* for private clients, if the `grant_type` is `authorization_code`.^[It is also required for OAuth 2.1 (draft).] Its value is a string, namely the PKCE code challenge derived from the code verifier.
+
+**Mappings**:
+
+If an OAuth 2.x authorization request contains the `code_challenge` property, the *negotiate* object in the request's mapping MUST contain the property's value as *challenge*.
 
 
 #### `code_challenge_method`
@@ -192,6 +211,10 @@ The `code_challenge` property is defined in RFC 7636 as *required*, and is taken
 The `code_challenge_method` property is defined in RFC 7636 as *recommended*, and is taken up by RFC 9700 (BCP 240) as *recommended* if the `grant_type` is `authorization_code`.^[Importantly, it is *required* to be present with a value different than `plain` for OAuth 2.1 (draft).] Its value is a string, indicating the PKCE code verifier transformation method.
 
 RFC 7636 defines two such methods, i.e., `S256` and `plain`, and specifies that the property defaults to `plain` if not present in the request.
+
+**Mappings**:
+
+If an OAuth 2.x authorization request contains the `code_challenge_method` property, the *negotiate* object in the request's mapping MUST contain the property's value as *hash algorithm*.
 
 <!--
 `dpop_jkt` (RFC 7636; RFC 9449)
@@ -222,16 +245,6 @@ RFC 7636 defines two such methods, i.e., `S256` and `plain`, and specifies that 
 The following additional parameters can occur in OAuth 2.x **token requests**. They MUST be processed together with the mappings defined in~[@map-common], resulting in a single Policy containing only `authorization` Rules.
 
 
-#### `audience`
-
-The `audience` property is defined in RFC 8693 (*OAuth 2.0 Token Exchange*) as recommended.^[It is a required parameter for the RFC 7521 model (*Identity Assertion JWT Authorization Grant*). It is also required for *Oauth 2.0 Transaction Tokens* (draft), and for *OAuth 2.0 Identity Chaining* (draft) if the `resource` property is not present.] Its value is a (case-sensitive?) *strings* or an *array* of such strings, representing the target service(s) intended to process the requested action.
-
-**Mappings**:
-
-If an OAuth 2.x requests contains the `token` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed audience, such that the *provider* of the rule's *operation* is an object with as *id* the value of the `audience` property, prefixed with `urn:example:gpm:fallback:` if it is not a valid IRI.
-
----
-
 #### `grant_type`
 
 The `grant_type` property is defined in RFC 6749 as *required*.^[One exception to this is RFC 9201, for which the parameter is *optional*, and falls back to `client_credentials` as a default value.] Its value is a string, representing the type of authorization grant the client provides in this request, which determines further requirements the request needs to conform to.
@@ -239,11 +252,13 @@ The `grant_type` property is defined in RFC 6749 as *required*.^[One exception t
 **Mappings**:
 
 
-#### `client_secret`
+#### `audience`
 
-The `client_secret` property is defined in RFC 6749 as *required* if the `grant_type` is `client_credentials`. Its value is a secret string, which the client provides as a password to authenticate itself with.
+The `audience` property is defined in RFC 8693 (*OAuth 2.0 Token Exchange*) as recommended.^[It is a required parameter for the RFC 7521 model (*Identity Assertion JWT Authorization Grant*). It is also required for *Oauth 2.0 Transaction Tokens* (draft), and for *OAuth 2.0 Identity Chaining* (draft) if the `resource` property is not present.] Its value is a (case-sensitive?) *strings* or an *array* of such strings, representing the target service(s) intended to process the requested action.
 
 **Mappings**:
+
+If an OAuth 2.x request contains the `token` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed audience, such that the *provider* of the rule's *operation* is an object with as *id* the value of the `audience` property, prefixed with `urn:example:gpm:fallback:` if it is not a valid IRI.
 
 
 #### `redirect_uri`
@@ -251,6 +266,17 @@ The `client_secret` property is defined in RFC 6749 as *required* if the `grant_
 The `redirect_uri` property is defined in RFC 6749 as *required* if the `grant_type` is `authorization_code` and the same property was also present in the authorization request.^[Importantly, in OAuth 2.1 (draft), it is deprecated in favor of PKCE.] Its value is a string that is identical to the value of the same parameter in the authorization request.
 
 **Mappings**:
+
+If an OAuth 2.x token request does **not** contain the `code_verifier` property, the *negotiate* object in the request's mapping MUST contain the value of the `redirect_uri` as *verifer*.
+
+
+#### `code_verifier`
+
+The `code_verifier` property is defined in RFC 7636 as *required*, and is taken up by RFC 9700 (BCP 240) as *required* for public clients and *recommended* for private clients, if the `grant_type` is `authorization_code`.^[It is also required for OAuth 2.1 (draft).] Its value is a string, namely the original PKCE code verfiier.
+
+**Mappings**:
+
+If an OAuth 2.x token request contains the `code_verifier` property, the *negotiate* object in the request's mapping MUST contain the property's value as *verifer*.
 
 
 #### `code`
@@ -260,16 +286,17 @@ The `code` property is defined in RFC 6749 as *required* if the `grant_type` is 
 **Mappings**:
 
 
-#### `code_verifier`
-
-The `code_verifier` property is defined in RFC 7636 as *required*, and is taken up by RFC 9700 (BCP 240) as *required* for public clients and *recommended* for private clients, if the `grant_type` is `authorization_code`.^[It is also required for OAuth 2.1 (draft).] Its value is a string, namely the original PKCE code verfiier.
-
-**Mappings**:
-
 
 #### `refresh_token`
 
 The `refresh_token` property is defined in RFC 6749 as *required* if the `grant_type` is `refresh_token`. Its value is a string, namely the latest refresh token the client has received from the AS in response to a successful token request.
+
+**Mappings**:
+
+
+#### `client_secret`
+
+The `client_secret` property is defined in RFC 6749 as *required* if the `grant_type` is `client_credentials`. Its value is a secret string, which the client provides as a password to authenticate itself with.
 
 **Mappings**:
 
