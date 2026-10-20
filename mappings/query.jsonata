@@ -1,0 +1,26 @@
+(
+  $p_fallback := "urn:example:gpm:fallback:";
+  $r_iri := /[a-z]+:.*/;
+  $iri := function($s){(
+    $s ~> $r_iri ? $s : ($p_fallback & $s)
+  )};
+
+  $legacy := {
+    "type": "urn:example:gpm:oauth:legacy_op",
+    "target": resource.($iri($)),
+    "action": (scope ~> $split(' ')).($iri($))
+  };
+
+  $details := authorization_details.(
+    {
+      "type": type.($iri($)),
+      "target": [identifier, locations].($iri($)),
+      "action": [actions, privileges, datatypes].($iri($))
+    }
+  );
+
+  {
+    "@context": [],
+    "operation": $append($legacy, $details)
+  }
+)
