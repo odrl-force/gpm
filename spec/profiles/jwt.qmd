@@ -1,0 +1,234 @@
+
+
+# JWTs (Request Objects / Assertions / ...)
+
+<!-- KEY -->
+<!--
+kid
+    The key ID of the key pair used to sign this token
+kty
+    The key type
+typ
+  ...
+alg
+    The default algorithm used for this key
+-->
+
+`iss` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, and @draft-ietf-oauth-identity-assertion-authz-grant, and @draft-ietf-oauth-attestation-based-client-auth; @openid-federation-connect-1_1; @openid-heart)
+: RECOMMENDED \[REQUIRED in RFC 7523, @draft-ietf-oauth-identity-assertion-authz-grant, and @draft-ietf-oauth-attestation-based-client-auth; @openid-heart]. A case-sensitive string containing a `StringOrURI` value ... \[that] identifies the principal that issued the JWT \[i.e., Request Object].
+
+`azp` (@openid-heart)
+: REQUIRED. The client id of the client to whom this token was issued
+
+`active` (introspection)
+: OPTIONAL. \[A] boolean value indicating whether or not this token is currently active at this authorization server. Tokens that have been revoked, have expired, or were not issued by this authorization server are considered non-active.
+
+`aud` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, and @draft-ietf-oauth-identity-assertion-authz-grant; @openid-federation-connect-1_1; @openid-heart)
+: RECOMMENDED \[REQUIRED in RFC 7523 and @draft-ietf-oauth-identity-assertion-authz-grant; @openid-heart]. An array of case-sensitive strings, each containing a `StringOrURI` value (\[or], when the JWT has one audience ... a single case-sensitive string containing a `StringOrURI` value) ... \[that] identifies the recipients that the JWT \[i.e., Request Object] is intended for. (RFC 7523: For the authorization grant, the client is responsible for ensuring that the audience of the JWT assertion is appropriate for the authorization server to which it is sent \[e.g. its issuer identifier or its token endpoint URL]; for client authentication ... \[the client] must use the issuer identifier of the authorization server as its sole value ... There must be no value other than the issuer identifier of the intended authorization server used as the audience of the JWT; this includes that the token endpoint URL of the authorization server must not be used as an audience value.)
+
+`sub` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, @draft-ietf-oauth-identity-assertion-authz-grant, and @draft-ietf-oauth-attestation-based-client-auth; @openid-federation-connect-1_1@openid-heart)
+: OPTIONAL \[REQUIRED in RFC 7523 and @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-attestation-based-client-auth; @openid-heart]. A case-sensitive string containing a `StringOrURI` value \[that] identifies the principal that is the subject of the JWT \[i.e., Request Object] ...  The subject value must ... be locally unique in the context of the issuer or be globally unique. (RFC 7523: For client authentication, the subject must be the `client_id` of the OAuth client; for the authorization grant, the subject typically identifies an authorized accessor for which the access token is being requested (i.e., the resource owner or an authorized delegate), but in some cases, may be a pseudonymous identifier or other value denoting an anonymous user.) (@draft-ietf-oauth-identity-assertion-authz-grant: The subject identifier ... of the resource owner at the Resource Authorization Server) (@draft-ietf-oauth-attestation-based-client-auth: The sub (subject) claim MUST specify `client_id` value of the OAuth Client.) (@openid-federation-connect-1_1: must not be present \[since] this prevents reuse of the statement for `private_key_jwt` client authentication.) (@openid-sharedsignals-framework-1_0: Must not be present)
+
+`iat` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, and @draft-ietf-oauth-identity-assertion-authz-grant; @openid-federation-connect-1_1)
+: OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant)]. A number containing a `NumericDate` value ... \[that] identifies the time at which the JWT \[i.e., Request Object] was issued.
+
+`exp` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, @draft-ietf-oauth-identity-assertion-authz-grant, and @draft-ietf-oauth-attestation-based-client-auth; @openid-federation-connect-1_1)
+: OPTIONAL \[REQUIRED in RFC 7523, @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-attestation-based-client-auth]. A number containing a `NumericDate` value ... \[that] identifies the expiration time on or after which the JWT \[i.e., Request Object] must not be accepted for processing. (@openid-sharedsignals-framework-1_0: Must not be present.)
+
+`nbf` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, and @draft-ietf-oauth-identity-assertion-authz-grant)
+: OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-attestation-based-client-auth)]. A number containing a `NumericDate` value ... \[that] identifies the time before which the JWT \[i.e., Request Object] must not be accepted for processing.
+
+`jti` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, and @draft-ietf-oauth-identity-assertion-authz-grant; @openid-federation-connect-1_1)
+: OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant)]. A case-sensitive string \[that] provides a unique identifier for the JWT \[i.e., Request Object] /[to prevent the JWT from being replayed]. The identifier value must be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different data object; if the application uses multiple issuers, collisions must be prevented among values produced by different issuers as well.
+
+`cnf` (@draft-ietf-oauth-attestation-based-client-auth; from RFC 7800)
+: REQUIRED. The `cnf` (confirmation) claim ... that is used by the Client Instance to generate the Client Attestation PoP JWT for client authentication with an authorization server. The key MUST be expressed using the `jwk` representation.
+
+`client_id` (@draft-ietf-oauth-identity-assertion-authz-grant; as in RFC 8693; @openid-federation-connect-1_1)
+: REQUIRED. An identifier of the client that will act on behalf of the resource owner.
+
+`resource` (@draft-ietf-oauth-identity-assertion-authz-grant)
+: OPTIONAL. The Resource Identifier of the Resource Server (either a single URI or an array of URIs).
+
+`scope` (@draft-ietf-oauth-identity-assertion-authz-grant)
+: OPTIONAL. A JSON string containing a space-separated list of scopes associated with the token.
+
+`tenant` (@draft-ietf-oauth-identity-assertion-authz-grant; from OpenID Enterprise)
+: OPTIONAL. JSON string that represents the tenant identifier for a multi-tenant issuer.
+
+`auth_time` (@draft-ietf-oauth-identity-assertion-authz-grant; from OpenID Connect)
+: OPTIONAL. Time when end-user authenticated to the client.
+
+`acr` (@draft-ietf-oauth-identity-assertion-authz-grant; from OpenID Connect)
+: OPTIONAL. Authentication Context Class Reference that was satisfied when authenticating the end-user.
+
+`amr` (@draft-ietf-oauth-identity-assertion-authz-grant; from OpenID Connect)
+: OPTIONAL. Identifiers for authentication methods used when authenticating the end-user.
+
+`nonce` (OIDC)
+: OPTIONAL \[REQUIRED for the implicit flow]. If a nonce parameter is present in the Authentication Request, Authorization Servers MUST include a nonce Claim in the ID Token.
+
+`at_hash` (OIDC)
+: OPTIONAL \[REQUIRED in implicit or hybrid flows]. Access Token hash value. Its value is the base64url encoding of the left-most half of the hash of the octets of the ASCII representation of the `access_token` value, where the hash algorithm used is the hash algorithm used in the `alg` Header Parameter of the ID Token's JOSE Header. For instance, if the `alg` is `RS256`, hash the `access_token` value with SHA-256, then take the left-most 128 bits and base64url-encode them. The `at_hash` value is a case-sensitive string.
+
+`c_hash` (OIDC)
+OPTIONAL \[REQUIRED in implicit or hybrid flows]. Code hash value. Its value is the base64url encoding of the left-most half of the hash of the octets of the ASCII representation of the code value, where the hash algorithm used is the hash algorithm used in the `alg` Header Parameter of the ID Token's JOSE Header. For instance, if the `alg` is `HS512`, hash the code value with SHA-512, then take the left-most 256 bits and base64url-encode them. The `c_hash` value is a case-sensitive string.
+
+`ds_hash` (@openid-connect-native-sso-1_0.)
+: REQUIRED. The `ds_hash` value provides a binding between the `id_token` and the issued `device_secret` \[but] the exact binding between ... is not specified by this profile ... as this binding is managed solely by the Authorization Server.
+
+`sid` (@openid-connect-native-sso-1_0.)
+: REQUIRED. A string that uniquely identifies this user's authentication session ... For mobile apps where there is no explicit browser authentication this value SHOULD represent the underlying session associated with the `refresh_token`.
+
+`trust_chain` (@openid-federation-connect-1_1)
+: OPTIONAL. Array containing the sequence of Entity Statements that comprise the Trust Chain between the RP making the request and the selected Trust Anchor. When the RP and the OP are part of the same federation, the RP MUST select a Trust Anchor that it has in common with the OP; otherwise, the RP is free to select the Trust Anchor to use ... The use of the `trust_chain` header parameter ... is recommended over the use of this parameter; it is retained for historical reasons.
+
+`authority_hints` (@openid-federation-connect-1_1)
+: REQUIRED. A single-element array, whose value references the Immediate Superior of the RP in the Trust Chain that the OP selected to process the request.
+
+`metadata` (@openid-federation-connect-1_1)
+: REQUIRED. The registered RP metadata under the `openid_relying_party` Entity Type Identifier.
+
+`crit` (@openid-federation-connect-1_1)
+: OPTIONAL. Set of Claims that must be understood and processed.
+
+`trust_marks` (@openid-federation-connect-1_1)
+: OPTIONAL.
+
+`jwks` (@openid-federation-connect-1_1)
+: OPTIONAL. A verbatim copy of the `jwks` Entity Statement Claim from the received Entity Configuration of the RP. Note that this is distinct from the identically named RP metadata parameter.
+
+`trust_anchor` (@openid-federation-connect-1_1)
+: REQUIRED. The Entity Identifier of the Trust Anchor that the OP selected to process the Explicit Registration request. If complete Trust Chains to the Trust Anchor selected by the RP were provided ... this must match the Trust Anchors at the roots of those Trust Chains.
+
+`txn` (@openid-sharedsignals-framework-1_0)
+: RECOMMENDED. \[A value set by the transmitter, which] must be unique to the underlying event that caused the transmitter to generate the Security Event Token (SET) \[but may be] the same value in the `txn` claim across different Security Event Tokens (SETs), such as session revoked and credential change, to indicate that the SETs originated from the same underlying cause or reason.
+
+`events` (@openid-sharedsignals-framework-1_0)
+: REQUIRED. \[A JSON array containing] only one event. Multiple event type URIs are permitted only if they are alternative URIs defining the exact same event type. The type of the event is specified by the key in the value of the events claim. The value of this field is the event object.
+
+
+
+---
+
+
+# Standard and verified OIDC Claims (AuthZ Req / ID Token / UserInfo)
+
+This specification defines a set of standard Claims ... Human-readable Claim Values and Claim Values that reference human-readable values may be represented in multiple languages and scripts. Within a request for individual Claims, requested languages and scripts for particular Claims may be requested by including Claim Names that contain #-separated BCP47 language tags in the Claims request \[e.g.] `family_name#ja-Kana-JP`, `website#de`. If an OP receives a request for human-readable Claims in a language and script that it does not have, any versions of those Claims returned that do not use the requested language and script should use a language tag in the Claim Name.
+
+  `sub` (string)
+  : Subject - Identifier for the End-User at the Issuer.
+
+  `name` (string)
+  : End-User's full name in displayable form including all name parts, possibly including titles and suffixes, ordered according to the End-User's locale and preferences.
+
+  `given_name` (string)
+  : Given name(s) or first name(s) of the End-User ... separated by space characters.
+
+  `family_name` (string)
+  : Surname(s) or last name(s) of the End-User ... separated by space characters.
+
+  `middle_name` (string)
+  : Middle name(s) of the End-User ... separated by space characters.
+
+  `nickname` (string)
+  : Casual name of the End-User that may or may not be the same as the `given_name`.
+
+  `preferred_username` (string)
+  : Shorthand name by which the End-User wishes to be referred to at the RP.
+
+  `profile` (string)
+  : URL of the End-User's profile page. The contents of this Web page should be about the End-User.
+
+  `picture` (string)
+  : URL of the End-User's profile picture \[suitable for displaying when describing the End-User] \[which] must refer to an image file ... rather than to a Web page containing an image.
+
+  `website` (string)
+  : URL of the End-User's Web page or blog \[which] should contain information published by the End-User or an organization that the End-User is affiliated with.
+
+  `email` (string)
+  : End-User's preferred e-mail address. Its value must conform to the RFC 5322 addr-spec syntax.
+
+  `email_verified` (boolean)
+  : True if the End-User's e-mail address has been verified \[i.e.] the OP took affirmative steps to ensure that this e-mail address was controlled by the End-User at the time the verification was performed.
+
+  `gender` (string)
+  : End-User's gender. Values defined by this specification are `female` and `male`. Other values may be used when neither of the defined values are applicable.
+
+  `birthdate` (string)
+  : End-User's birthday, represented as an ISO 8601-1 YYYY-MM-DD format. The year MAY be 0000, indicating that it is omitted. To represent only the year, YYYY format is allowed.
+
+  `zoneinfo` (string)
+  : String from IANA Time Zone Database representing the End-User's time zone.
+
+  `locale` (string)
+  : End-User's locale, represented as a BCP47 language tag.
+
+  `phone_number` (string)
+  : End-User's preferred telephone number. E.164 is recommended as the format of this Claim. If the phone number contains an extension, it is RECOMMENDED that the extension be represented using the RFC 3966 extension syntax. \[REQUIRED when `phone_number_verified` is true]
+
+  `phone_number_verified` (boolean)
+  : True if the End-User's phone number has been verified \[i.e.] the OP took affirmative steps to ensure that this phone number was controlled by the End-User at the time the verification was performed.
+
+  `address` (JSON)
+  : object 	End-User's preferred postal address. The value of the address member is a JSON [RFC8259] structure containing some or all of the members \[below]. Implementations may return only a subset of the fields of an address.
+
+    `formatted`
+    : Full mailing address, formatted for display or use on a mailing label. This field may contain multiple lines, separated by newlines ... represented either as a carriage return/line feed pair ("\\r\\n") or as a single line feed character ("\\n").
+
+    `street_address`
+    : Full street address component ... This field may contain multiple lines, separated by newlines ... represented either as a carriage return/line feed pair ("\\r\\n") or as a single line feed character ("\\n").
+
+    `locality`
+    : City or locality component.
+
+    `region`
+    : State, province, prefecture, or region component.
+
+    `postal_code`
+    : Zip code or postal code component.
+
+    `country`
+    : Country name component.
+
+  `updated_at` (number)
+  : Time the End-User's information was last updated. Its value is a JSON number representing the number of seconds from 1970-01-01T00:00:00Z as measured in UTC until the date/time.
+
+  `acr`
+  : If the `acr` Claim is requested as an Essential Claim for the ID Token with a value or values parameter requesting specific Authentication Context Class Reference values and the implementation supports the claims parameter, the Authorization Server must return an `acr` Claim Value that matches one of the requested values. The Authorization Server may ask the End-User to re-authenticate with additional factors to meet this requirement. If this is an Essential Claim and the requirement cannot be met, then the Authorization Server must treat that outcome as a failed authentication attempt ... If the Claim is not Essential \[equivalent to using the `acr_values` request parameter] and a requested value cannot be provided, the Authorization Server should return the session's current `acr` as the value of the `acr` Claim \[but] is not required to provide this Claim in its response.
+
+  `place_of_birth` (from here @openid-connect-4-ida-claims-1_0)
+  : End-user's place of birth. The value of this member is a JSON structure containing some or all of the following members.
+
+    `country`
+    : String representing country in \[ISO3166-1] or \[ISO3166-3] syntax.
+
+    `region`
+    : String representing state, province, prefecture, or region component. This field might be required in some jurisdictions.
+
+    `locality`
+    : String representing city or locality component.
+
+  `nationalities`
+  : End-user's nationalities using ICAO 3-letter codes ... 2-letter ICAO codes may be used in some circumstances for compatibility reasons.
+
+  `birth_family_name`
+  ; End-user's family name(s) when they were born, or at least from the time they were a child.
+
+  `birth_given_name`
+  : End-user's given name(s) when they were born, or at least from the time they were a child.
+
+  `birth_middle_name`
+  : End-user's middle name(s) when they were born, or at least from the time they were a child.
+
+  `salutation`
+  : End-user's salutation
+
+  `title`
+  : End-user's title
+
+  `msisdn`
+  : End-user's mobile phone number formatted according to ITU-T recommendation \[E.164]
+
+  `also_known_as`
+  : Stage name, religious name or any other type of alias/pseudonym with which a person is known in a specific context besides their legal name.

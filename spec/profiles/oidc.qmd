@@ -1,0 +1,540 @@
+---
+title: Generalized Policy Management profile for OpenID Connect
+---
+
+## Introduction
+
+*This section is not normative.*
+
+This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OpenID Connect framework. In particular, it maps parameters of the following specifications on the GPM model.
+
+  - OpenID Connect Core
+  <!-- - OpenID Connect Discovery
+  - OpenID Connect Client-Initiated Backchannel Authentication Flow
+
+  - OpenID Connect Claims Aggregation
+  - OpenID Connect for Identity Assurance
+  - OpenID Connect for Identity Assurance Claims Registration
+  - OpenID Identity Assurance Schema Definition
+  - OpenID International Government Assurance Profile for OAuth 2.0
+  - OpenID Attachments
+
+  - OpenID Connect Enterprise Extensions
+  - OpenID Connect MODRNA Authentication Profile
+  - OpenID Connect MODRNA Discovery Profile
+  - OpenID Connect MODRNA Client Initiated Backchannel Authentication Profile
+
+  - OpenID Connect Native SSO for Mobile Apps
+  - Initiating User Registration via OpenID Connect -->
+
+
+## Mapping OpenID Connect to GPM
+
+OpenID Connect overloads the protocol flows and endpoints of OAuth 2.0, to enable access to verifiable subject information.
+
+This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the **authorization request**~[@map-authz] and the **token request**~[@map-token]. Parameters that can occur in both kinds of requests are addressed first~[@map-common].
+
+<!-- All OpenID Connect requests map to a single Policy, which MUST only contain `authorization` Rules. -->
+
+
+### Common request parameters {#map-common}
+
+For both the authorization request and the token request, OpenID Connect specifies the following additional constraints on the corresponding OAuth 2.0 parameters.
+
+  - The `scope` of the request MUST contain the value `openid`. Additionally, OpenID Connect defines the optional scope values `profile` <!-- (name, family_name, given_name, middle_name, nickname, preferred_username, profile, picture, website, gender, birthdate, zoneinfo, locale, and updated_at) -->, `email` <!-- (email, and email_verified) -->, `address` <!-- (address) -->, and `phone` <!-- (phone_number, and phone_number_verified) -->.
+
+    <!-- TODO: action is static { @id: "openid:read" }; other scopes are actually targets, mapped to claims -->
+    <!-- When the claims request parameter is supported, `scope` values that request claims, are effectively shorthand methods for requesting sets of individual claims. For example, using the scope value OpenID email and a response_type that returns an Access Token is equivalent to using the scope value OpenID and the following request for individual Claims \[at the user info endpoint]. -->
+
+  - The `redirect_uri` parameter is REQUIRED. Its value SHOULD be a URI with the `https` scheme, unless it concerns a confidential client, or a native application with a localhost URL, loopback IP, or application-specific scheme.
+
+
+### Authorization request parameters {#map-authz}
+
+OpenID Connect **authorization requests** MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x, in particular for the *required* properties `client_id`, `redirect_uri`, and `response_type`; the *recommended* `state`; and the *optional* `response_mode`. The following additional parameters can occur in the requests.
+
+
+#### `claims`
+
+Target:
+    - `Assets("claims.id_token")` (opt.)
+    - `Assets("claims.userinfo")` (opt.)
+
+
+#### `claims`
+
+The `claims` property is defined in OpenID Connect as *optional*. Its value is a JSON object with either one of the following fields, or both:
+
+<!-- Other members may be present. (SEE ALSO BELOW: STD CLAIMS + VERIFIED CLAIMS) -->
+
+  - When the `response_type` includes `token`: a `userinfo` field, the value of which is a JSON object specifying the identity claims that the client expects to retrieve from the user info endpoint using the access token returned from the token endpoint (if successful).
+
+    <!-- If present, the listed Claims are being requested to be added to any Claims that are being requested using scope values. If not present, the Claims being requested from the UserInfo Endpoint are only those requested using scope values.  -->
+
+  - When the `response_type` includes `idtoken`: an `id_token` field, the value of which is a JSON object specifying the identity claims that the client expects to receive immediately from the token endpoint as an identity token (if successful).
+
+    <!-- If present, the listed Claims are being requested to be added to the default Claims in the ID Token. If not present, the default ID Token Claims are requested. -->
+
+Both objects consist of key--value pairs in which the key is a string naming a desired claim, and the value is a JSON object providing additional constraints -- a `null` value indicates a default lack of constraints. The OpenID Connect specification defines the possible constraints, all of which are *optional*.
+
+##### `essential`
+
+The constraint field `essential` has a boolean value, which indicates whether the claim is "essential" (`true`) to ensure a smooth authorization for the specific task requested by the End-User; or "voluntary" (`false`, the default). <!-- Note that the AS must not generate an error when Claims are not returned ... unless otherwise specified in the description of the specific claim. -->
+
+##### `value`/`values`
+
+The constraint field `values` provides an array of JSON values, representing valid values for the claim in question, indicating the clients expectation that the value of the claim returned in the response is identical to one of these values -- in order of preference. The constraint field `value` is a shorthand specifying a singular preference.
+<!-- Note that when the actual claim value does not match the requested value, it is merely excluded from the response, except if the claim was `sub` -- upon which the AS should generate an error. -->
+
+
+<!--
+
+?? `delegation` (@draft-li-oauth-delegated-authorization)
+: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
+
+`acr_values` (OIDC; RFC 9470; @openid-igov-oauth2; @openid-client-initiated-backchannel-authentication; @openid-connect-modrna-authentication-1_0)
+: OPTIONAL \[REQUIRED by @openid-igov-oauth2; @openid-client-initiated-backchannel-authentication; @openid-connect-modrna-authentication-1_0]. Requested Authentication Context Class Reference values. Space-separated string that specifies the `acr` values that the Authorization Server is being requested to use for processing this Authentication Request, with the values appearing in order of preference. The Authentication Context Class satisfied by the authentication performed is returned as the `acr` Claim Value ... The `acr` Claim is requested as a Voluntary Claim by this parameter. (RFC 9470: The authentication context conveys information about how authentication takes place (e.g., what authentication method(s) or assurance level to meet).)
+
+`max_age` (OIDC; RFC 9470; @openid-igov-oauth2)
+`max_auth_age` (sOpenID PAPE)
+: OPTIONAL. Maximum Authentication Age. Specifies the allowable elapsed time in seconds since the last time the End-User was actively authenticated by the OP. If the elapsed time is greater than this value, the OP MUST attempt to actively re-authenticate the End-User ... When `max_age` is used, the ID Token returned must include an `auth_time` Claim Value. Note that `max_age=0` is equivalent to `prompt=login`. (RFC 9470: This value indicates the allowable elapsed time in seconds since the last active authentication event associated with the access token. An active authentication event entails a user interacting with the authorization server in response to an authentication prompt.)
+
+`client_notification_token` (@openid-client-initiated-backchannel-authentication)
+: REQUIRED \[for] Ping or Push modes. A bearer token~[@rfc6750] provided by the Client that will be used by the OpenID Provider to authenticate the callback request to the Client.
+
+`login_hint` (OIDC; @openid-client-initiated-backchannel-authentication)
+: OPTIONAL. Hint to the Authorization Server about the login identifier \[e.g. email, phone, address, username] the End-User might use to log in (if necessary). This hint can be used by an RP if it first asks the End-User for their e-mail address (or other identifier) and then wants to pass that value as a hint to the discovered authorization service.
+
+`login_hint_token` (@openid-connect-modrna-authentication-1_0; @openid-client-initiated-backchannel-authentication; @)
+: OPTIONAL. A token containing information identifying the end-user for whom authentication is being requested.
+
+`id_token_hint` (OIDC, @openid-client-initiated-backchannel-authentication)
+: OPTIONAL. ID Token previously issued by the Authorization Server being passed as a hint about the End-User's current or past authenticated session with the Client. If the End-User identified by the ID Token is already logged in or is logged in as a result of the request ... then the Authorization Server returns a positive response; otherwise, it must return an error ... When possible, an `id_token_hint` should be present when `prompt=none` is used ... The Authorization Server need not be listed as an audience of the ID Token when it is used as an `id_token_hint` value ... If the ID Token received by the RP from the OP is encrypted, to use it as an `id_token_hint`, the Client must decrypt \[it] \[but] may re-encrypt \[it] to the Authentication Server using a key that enables the server to decrypt the ID Token and use the re-encrypted ID token as the `id_token_hint` value.
+
+`binding_message` (@openid-connect-modrna-authentication-1_0; @openid-client-initiated-backchannel-authentication; @)
+: OPTIONAL. A human-readable identifier or message intended to be displayed on both the consumption device and the authentication device to interlock them together for the transaction by way of a visual cue for the end-user. This interlocking message enables the end-user to ensure that the action taken on the authentication device is related to the request initiated by the consumption device. The value SHOULD contain something that enables the end-user to reliably discern that the transaction is related across the consumption device and the authentication device, such as a random value of reasonable entropy (e.g. a transactional approval code).
+
+`user_code` (@openid-client-initiated-backchannel-authentication)
+: OPTIONAL. A secret code, such as a password or pin, that is known only to the user but verifiable by the OP. The code is used to authorize sending an authentication request to the user's authentication device. This parameter should only be present if the client registration parameter `backchannel_user_code_parameter` indicates support for the user code.
+
+`prompt` (OIDC; @openid-connect-prompt-create-1_0)
+: OPTIONAL. Space-delimited, case-sensitive list of ASCII string values that specifies whether the Authorization Server prompts the End-User for reauthentication and consent ... The prompt parameter can be used by the Client to make sure that the End-User is still present for the current session or to bring attention to the request. (@openid-connect-prompt-create-1_0: \[Signals] the desired user experience.)
+
+  `none`
+  : The Authorization Server must *not display any authentication or consent user interface pages*. An error is returned if an End-User is not already authenticated or the Client does not have pre-configured consent for the requested Claims or does not fulfill other conditions for processing the request. ... This can be used as a method to check for existing authentication and/or consent.
+
+  `login`
+  The Authorization Server should prompt the End-User for *reauthentication*. If it cannot reauthenticate the End-User, it must return an error.
+
+  `consent`
+  The Authorization Server should prompt the End-User for *consent* before returning information to the Client. If it cannot obtain consent, it must return an error.
+
+  `select_account`
+  The Authorization Server should *prompt the End-User to select a user account*. This enables an End-User who has multiple accounts at the Authorization Server to select amongst the multiple accounts that they might have current sessions for. If it cannot obtain an account selection choice made by the End-User, it must return an error.
+
+  `create` (@openid-connect-prompt-create-1_0)
+  The OpenID Provider \[should show the End-User] the account creation UX rather than the login flow.
+
+`domain_hint` (@)
+: OPTIONAL. A hint for the OP to determine which tenant to present to the user to authenticate to.
+
+`tenant` (@)
+: OPTIONAL. The tenant identifier per the tenant claim for the OP tenant that the RP would like the user to be authenticated to. Passing a tenant value of `personal` indicates the RP would like the user to use an account managed by user. Passing a tenant value of `organization` indicates the RP would like the user to use an account managed by an organization.
+
+`nonce` (OIDC; OpenID4VP)
+: OPTIONAL \[REQUIRED for implicit or hybrid flows; and for OpenID4VP with Holder Binding Proofs]. String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. Sufficient entropy must be present in the nonce values used to prevent attackers from guessing values. (OpenID4VP: A case-sensitive String representing a value to securely bind Verifiable Presentation(s) provided by the Wallet to the particular transaction. The Verifier MUST create a fresh, cryptographically random number with sufficient entropy for every Authorization Request, store it with its current session, and pass it in the `nonce` Authorization Request Parameter to the Wallet ... Values MUST only contain ASCII URL safe characters.)
+
+`display` (OIDC)
+: OPTIONAL. ASCII string value that specifies how the Authorization Server displays the authentication and consent user interface pages to the End-User. The defined values are \[the following] ... The Authorization Server MAY also attempt to detect the capabilities of the User Agent and present an appropriate display.
+
+  `page`
+  : The Authorization Server should display the authentication and consent UI consistent with a full User Agent page view. If the display parameter is not specified, this is the default display mode.
+
+  `popup`
+  : The Authorization Server should display the authentication and consent UI consistent with a popup User Agent window. The popup User Agent window should be of an appropriate size for a login-focused dialog and should not obscure the entire window that it is popping up over.
+
+  `touch`
+  : The Authorization Server should display the authentication and consent UI consistent with a device that leverages a touch interface.
+
+  `wap`
+  : The Authorization Server should display the authentication and consent UI consistent with a "feature phone" type display.
+
+`ui_locales` (OIDC)
+: OPTIONAL. End-User's preferred languages and scripts for the user interface, represented as a space-separated list of BCP47 [RFC5646] language tag values, ordered by preference ... An error SHOULD NOT result if some or all of the requested locales are not supported by the OpenID Provider.
+
+-->
+
+
+### Token request parameters {#map-token}
+
+OpenID Connect **token requests** MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x. The following additional parameters can occur in the requests.
+
+...
+
+<!--
+
+`auth_req_id` (@openid-client-initiated-backchannel-authentication)
+: REQUIRED. The unique identifier to identify the authentication request (transaction) made by the Client. The OP must check whether the `auth_req_id` was issued to this Client in response to an Authentication Request.
+
+`session_expiry` (@)
+: OPTIONAL. A JSON integer that represents the Unix timestamp (seconds since epoch) indicating when a session created from the ID token must expire.
+
+`tenant` (@)
+: OPTIONAL. A JSON string that represents a tenant identifier and may have the value `personal` \[reserved for accounts are managed by individuals], `organization` \[reserved for accounts managed by an organization] or a stable, opaque to the RP, OP unique value for multi-tenant OPs.
+
+  *"Account"*
+  **: A set of claims about a user.**
+
+  *"Tenant"*
+  : A logically isolated entity within an OP that represents a distinct organizational or administrative boundary. An OP may have a single tenant, or multiple tenants. The tenant may contain accounts managed by individuals, or may contain accounts managed by an organization.
+
+`aud_sub` (@)
+: OPTIONAL. An opaque JSON string that represents the identifier the RP has for the account. How the OP acquires the `aud_sub` and how the OP account and RP account linking is out of scope.
+
+`device_secret` (@openid-connect-native-sso-1_0)
+: OPTIONAL \[RECOMMENDED if the client requested the `device_sso` scope and the client already has a `device_secret` available]. The device secret contains relevant data to the device and the current users authenticated with the device. The device secret is completely opaque to the client ... The device secret may be shared between mobile apps that can obtain the value via the shared security mechanism (e.g. keychain) ... If `device_sso` is included in the set of requested scopes the authorization service must return the `device_secret`.
+
+-->
+
+<!--
+
+### OpenID Connect Authorization API !!
+
+https://openid.net/specs/authorization-api-1_0-01.html
+
+OpenID's Authorization API provides a bare-bones interface -- consisting of a single *evaluation endpoint* -- for authorization requests, served by a Policy Decision Point (PDP) and accessed by a Policy Enforcement Point (PEP).
+
+`subject`
+: REQUIRED. \[The] principal *about* whom the Authorization API is being invoked \[which] may be requesting access at the time the Authorization API is invoked. \[It] is a JSON object.
+
+  `type`
+  : REQUIRED. A string value that specifies the type of the subject.
+
+  `id`
+  : REQUIRED. A string value containing the unique identifier of the subject, scoped to the type.
+
+  `properties`
+  : OPTIONAL. A JSON object containing any number of key-value pairs, which can be used to express additional properties of a subject ... \[since] many authorization systems are stateless, and expect the client (PEP) to pass in any properties or attributes that are expected to be used in the evaluation of the authorization policy ... To increase interoperability, a few common properties are specified.
+
+    `ip_address`
+    : OPTIONAL. The IP address of the subject ... whose value is a textual representation of an IP address, as defined in \[RFC4001].
+
+    `device_id`
+    : OPTIONAL. The Device Identifier of the Subject ... whose value is a string representation of the device identifier.
+
+`resource`
+: REQUIRED. The target of an access request. \[It] is a JSON object.
+
+  `type`
+  : REQUIRED. A string value that specifies the type of the resource.
+
+  `id`
+  : REQUIRED. A string value containing the unique identifier of the resource, scoped to the type.
+
+  `properties`
+  : OPTIONAL. A JSON object containing any number of key-value pairs, which can be used to express additional properties of a resource.
+
+`action`
+: REQUIRED. The type of access that the requester intends to perform. \[It] is a JSON object.
+
+  `name`
+  : REQUIRED. The name of the action ...  Since many services follow a \[CRUD] convention, a set of common actions are defined: `can_access` (a generic action that could mean any type of access), `can_create`, `can_read`, `can_update`, `can_delete`.
+
+  `properties`
+  : OPTIONAL. A JSON object containing any number of key-value pairs, which can be used to express additional properties of an action.
+
+`context`
+: OPTIONAL. A set of attributes that represent environmental or contextual data about the request such as time of day. It is a JSON object.
+
+`grant_id` (@2fapi-grant-management)
+: OPTIONAL \[REQUIRED if `grant_management_action` is `update` or `replace`]. String value identifying an individual grant managed by a particular authorization server for a certain client and a certain resource owner.
+
+  There is no explicit representation of the grant \[i.e., the representation of privileges granted by a resource owner to a particular client] in the OAuth protocol. \[WHUT?!] ... Clients cannot explicitly manage grants \[e.g., querying, updating, or replacing the details of a grant; revoking a grant; obtaining new tokens for existing grants]. The status is implicitly communicated \[i.e., an API call fails].
+
+`grant_management_action` (@2fapi-grant-management)
+: OPTIONAL. String value controlling the way the authorization server shall handle the grant when processing an authorization request. This specification defines the following values:
+
+  - `create`: The AS will create a fresh grant if the AS supports the grant management action `create`.
+
+  - `update`: If the \[`grant_id`] parameter is present and the AS supports the grant management action `update`, the AS will merge the permissions consented by the user in the actual request with those which already exist within the grant.
+
+  - `replace`: If the \[`grant_id`] parameter is present and the AS supports the grant management action `replace`, the AS will change the grant to be ONLY the permissions requested by the client and consented by the user in the actual request.
+
+-->
+
+<!--
+
+`verified_claims` (@openid-4-identity-assurance; @openid-ida-verified-claims-1_0)
+: OPTIONAL. A single object or an array of objects, each object comprising the following sub-elements.
+
+  `claims`
+  : REQUIRED. Object that is the container for the verified claims about the end-user.
+
+  `verification`
+  : REQUIRED. Object that contains data about the verification process ... The verification element can be used independently of OpenID Connect and OpenID Connect for Identity Assurance where there is a need for representation of identity assurance metadata in a different application protocol or digital identity data format such as \[W3C_VCDM]. The verification element consists of the following elements.
+
+    `trust_framework`
+    : REQUIRED. String determining the trust framework governing the identity verification process of the claim provider. An example value is eidas, which denotes a notified eID system under eIDAS ... The `trust_framework` value determines what further data is provided to the claim recipient in the verification element.
+
+    `assurance_level`
+    : OPTIONAL. String determining the assurance level associated with the end-user claims in the respective verified_claims. The value range depends on the respective `trust_framework` value. For example, the trust framework eidas can have the identity assurance levels low, substantial and high. For information on predefined trust framework and assurance level values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
+
+    `assurance_process`
+    : OPTIONAL. JSON object representing the assurance process that was followed. This reflects how the evidence meets the requirements of the `trust_framework` and `assurance_level`. The factual record of the evidence and the procedures followed are recorded in the evidence element; this element is used to cross reference the evidence to the `assurance_process` followed.
+
+      `policy`
+      : OPTIONAL. String representing the standard or policy that was followed.
+
+      `procedure`
+      : OPTIONAL. String representing a specific procedure from the policy that was followed.
+
+    `assurance_details`
+    : OPTIONAL. JSON array denoting the details about how the evidence complies with the policy.
+
+      `assurance_type`
+      : OPTIONAL. String denoting which part of the `assurance_process` the evidence fulfills.
+
+      `assurance_classification`
+      : OPTIONAL. String reflecting how the evidence has been classified or measured as required by the `trust_framework`.
+
+      `evidence_ref`
+      : OPTIONAL. JSON array of the evidence being referred to.
+
+        `check_id`
+        : REQUIRED. Identifier referring to the `check_id` key used in the `check_details` element of members of the evidence array.
+
+        `evidence_metadata`
+        : OPTIONAL. Object indicating any metadata about the evidence that is required by the `assurance_process` in order to demonstrate compliance with the `trust_framework`.
+
+          `evidence_classification`
+          : OPTIONAL. String indicating how the process demonstrated by the `check_details` for the evidence is classified by the `assurance_process` in order to demonstrate compliance with the `trust_framework`.
+
+    `time`
+    : OPTIONAL. Time stamp in ISO 8601 YYYY-MM-DDThh:mm[:ss]TZD format representing the date and time when the identity verification process took place.
+
+    `verification_process`
+    : OPTIONAL. Unique reference to the identity verification process as performed by the claim provider. Used for identifying and retrieving details in case of disputes or audits.
+
+    `evidence`
+    : OPTIONAL. JSON array containing information about the evidence the claim provider used to verify the end-user's identity as separate JSON objects. Every object contains the property type which determines the type of the evidence.
+
+      `type`
+      : REQUIRED. The value defines the type of the evidence. The following types of evidence are defined.
+
+        `document`
+        : Verification based on the content of a physical or electronic document provided by the end-user.
+
+          `check_method`
+          : REQUIRED. String representing the check done, this includes processes such as checking the authenticity of the document, or verifying the user's biometric against an identity document. For information on predefined check_details values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
+
+          `check_id`
+          : OPTIONAL. Identifier referring to the event where a check (either verification or validation) was performed. The claim provider shall ensure that this is present when `evidence_ref` element is used. The claim provider shall ensure that the transaction identifier can be resolved into transaction details during an `audit`.
+
+          `check_details`
+          : OPTIONAL. JSON array representing the checks done in relation to the evidence.
+
+          `organization`
+          : OPTIONAL. String denoting the legal entity that performed the check. This should be included if the claim provider did not perform the check itself.
+
+          `time`
+          : OPTIONAL. Time stamp in ISO 8601 YYYY-MM-DDThh:mm[:ss]TZD format `representing` the date when the check was completed.
+
+          `document_details`
+          : OPTIONAL. JSON object representing the document used to perform the identity verification. It consists of the following properties:
+
+            `type`
+            : REQUIRED. String denoting the type of the document. For information on predefined document values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
+
+            `document_number`
+            : OPTIONAL. String representing an identifier/number that uniquely identifies a document that was issued to the end-user. This is used on one document and will change if it is reissued.
+
+            `serial_number`
+            : OPTIONAL. String representing an identifier/number that identifies the document irrespective of any personalization information.
+
+            `date_of_issuance`
+            : OPTIONAL. The date the document was issued as ISO 8601 YYYY-MM-DD format.
+
+            `date_of_expiry`
+            : OPTIONAL. The date the document will expire as ISO 8601 YYYY-MM-DD format.
+
+            `issuer`
+            : OPTIONAL. JSON object containing information about the issuer of this document.
+
+              `name`
+              : OPTIONAL. Designation of the issuer of the document.
+
+              `address`
+              : OPTIONAL. All elements of the OpenID Connect address claim.
+
+              `country_code`
+              : OPTIONAL. String denoting the country or supranational organization that issued the document as ISO 3166/ICAO 3-letter codes. 2-letter ICAO codes may be used in some circumstances for compatibility reasons.
+
+              `jurisdiction`
+              : OPTIONAL. String containing the name of the region(s)/state(s)/province(s)/municipality(ies) that issuer has jurisdiction over.
+
+            `derived_claims`
+            : OPTIONAL. JSON object containing claims about the end-user which were derived from the document described in the evidence array member it is part of ... The `derived_claims` element may contain any of the claims defined in ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the document described in the evidence array member it is part of. End-User claims contained in a `derived_claims` element shall have corresponding claims in the claims element of `verified_claims`.
+
+        `electronic_record`
+        : Verification based on data or information obtained electronically from an approved, recognized, regulated or certified source.
+
+          `check_method`
+          : REQUIRED. String representing the check done. For information on predefined check_method values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
+
+          `check_id`
+          : OPTIONAL. Identifier referring to the event where a check (either verification or validation) was performed. The claim provider shall ensure that this is present when `evidence_ref` element is used. The claim provider shall ensure that the transaction identifier can be resolved into transaction details during an audit.
+
+          `organization`
+          : OPTIONAL. String denoting the legal entity that performed the check. This should be included if the claim provider did not perform the check itself.
+
+          `time`
+          : OPTIONAL. Time stamp in ISO 8601 YYYY-MM-DDThh:mm[:ss]TZD format representing the date when the check was completed.
+
+          `record`
+          : OPTIONAL. JSON object representing the record used to perform the identity verification.
+
+            `type`
+            : REQUIRED. String denoting the type of electronic record. For information on predefined identity evidence values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
+
+            `created_at`
+            : OPTIONAL. The time the record was created as ISO 8601 YYYY-MM-`DDThh`:mm[:ss]TZD format.
+
+            `date_of_expiry`
+            : OPTIONAL. The date the evidence will expire as ISO 8601 YYYY-MM-DD format.
+
+          `source`
+          : OPTIONAL. JSON object containing information about the source of this record.
+
+            `name`
+            : OPTIONAL. Designation of the source of the `electronic_record`.
+
+            `address`
+            : OPTIONAL. All elements of the OpenID Connect address claim.
+
+            `country_code`
+            : OPTIONAL. String denoting the country or supranational organization that issued the evidence as ISO 3166/ICAO 3-letter codes. 2-letter ICAO codes may be used in some circumstances for compatibility reasons.
+
+            `jurisdiction`
+            : OPTIONAL. String containing the name of the region(s) / state(s) / province(s) / municipality(ies) that source has jurisdiction over.
+
+          `derived_claims`
+          : OPTIONAL. JSON object containing claims about the end-user which were derived from the electronic record described in the evidence array member it is part of. The `derived_claims` element may contain any of the claims defined ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the electronic record described in the evidence array member it is part of.
+
+        `vouch`
+        : Verification based on an attestation given by an approved or recognized natural person declaring they believe that the claim(s) presented by the end-user are, to the best of their knowledge, genuine and true.
+
+          `check_method`: REQUIRED. String representing the check done, this includes processes such as checking the authenticity of the vouch, or verifying the user as the person referenced in the vouch. For information on predefined check_method values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
+
+          `check_id`
+          : OPTIONAL. Identifier referring to the event where a check (either verification or validation) was performed. The claim provider shall ensure that this is present when `evidence_ref` element is used. The claim provider shall ensure that the transaction identifier can be resolved into transaction details during an audit.
+
+          `organization`
+          : OPTIONAL. String denoting the legal entity that performed the check. This should be included if the claim provider did not perform the check itself.
+
+          `time`
+          : OPTIONAL. Time stamp in ISO 8601 YYYY-MM-DDThh:mm[:ss]TZD format `representing` the date when the check was completed.
+
+          `attestation`
+          : OPTIONAL. JSON object representing the attestation that is the basis of the vouch.
+
+            `type`
+            : REQUIRED. String denoting the type of vouch. For information on predefined vouch values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
+
+            `reference_number`
+            : OPTIONAL. String representing an identifier/number that uniquely identifies a vouch given about the end-user.
+
+            `date_of_issuance`
+            : OPTIONAL. The date the vouch was made as ISO 8601 YYYY-MM-DD `format`.
+
+            `date_of_expiry`
+            : OPTIONAL. The date the evidence will expire as ISO 8601 YYYY-MM-DD format.
+
+          `voucher`
+          : OPTIONAL. JSON object containing information about the entity giving the vouch.
+
+            `name`
+            : OPTIONAL. String containing the name of the person giving the vouch/reference in the same format as defined in OpenID Connect.
+
+            `birthdate`
+            : OPTIONAL. String containing the birthdate of the person giving the vouch/reference in the same format as defined in OpenID Connect.
+
+            `address`
+            : OPTIONAL. All elements of the OpenID Connect address claim.
+
+            `country_code`
+            : OPTIONAL. String denoting the country or supranational organization that issued the evidence as ISO 3166/ICAO 3-letter codes. 2-letter ICAO codes may be used in some circumstances for compatibility reasons.
+
+            `occupation`
+            : OPTIONAL. String containing the occupation or other authority of the person giving the vouch/reference.
+
+            `organization`
+            : OPTIONAL. String containing the name of the organization the voucher is representing.
+
+          `derived_claims`
+          : OPTIONAL. JSON object containing claims about the end-user which were derived from the vouch described in the evidence array member it is part of (an example is presented later in this document). The `derived_claims` element may contain any of the claims defined in ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the vouch described in the evidence array member it is part of.
+
+        `electronic_signature`
+        : Verification based on the use of an electronic signature that can be uniquely linked to the end-user and is capable of identifying the signatory.
+
+          `signature_type`
+          : REQUIRED. String denoting the type of signature used as evidence. The value range might be restricted by the respective trust framework.
+
+          `issuer`
+          : REQUIRED. String denoting the certification authority that issued the signer's certificate.
+
+          `serial_number`
+          : REQUIRED. String containing the serial number of the certificate used to sign.
+
+          `created_at`
+          : OPTIONAL. The time the signature was created as ISO 8601 YYYY-MM-DDThh:mm[:ss]TZD format.
+
+          `derived_claims`
+          : OPTIONAL. JSON object containing claims about the end-user which were derived from the electronic signature described in the evidence array member it is part of. The `derived_claims` element may contain any of the claims defined in ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the electronically signed object described in the evidence array member it is part of
+
+      `attachments` (openid-ida-verified-claims-1_0; @)
+      : OPTIONAL. Array of JSON objects representing attachments like photocopies of documents or certificates. (@: This document allows for two types, "Embedded" or "External".)
+
+        - Embedded attachments: All the information of the attached artifact (including the content itself) is provided within a JSON object.
+
+          `content_type`
+          : REQUIRED. Content (MIME) type of the document. Multipart or message media types are not allowed.
+
+          `content`
+          : REQUIRED. Base64 encoded representation of the document content.
+
+          `type`
+          : OPTIONAL. A type identifier that indicates the type of attachment contained in the content element.
+
+          `desc`
+          : OPTIONAL. Description of the document. This can be the filename or just an explanation of the content.
+
+        - External attachments are similar to distributed claims as defined in [OpenID] in that the binary content is accessible as a referenced resource that is separate from the JSON object. The difference is that there are additional elements that provide more certainty that the binary object returned is the one intended when the assertion containing the attachment was created. The reference to the external attachment is provided in a JSON object
+
+          `digest`
+          : REQUIRED. JSON object containing details of a cryptographic hash of the document content taken over the bytes of the payload .
+
+            `alg`
+            : REQUIRED. Specifies the algorithm used for the calculation of the cryptographic hash. The algorithm has been negotiated previously between RP and OP during client registration or management.
+
+            `value`
+            : REQUIRED. Base64-encoded [RFC4648] bytes of the cryptographic hash.
+
+          `url`
+          : REQUIRED. OAuth 2.0 [RFC6749] protected resource endpoint from which the attachment can be retrieved. The endpoint URL shall return the attachment whose cryptographic hash matches the value given in the digest element ... Multipart or message media types shall not be used.
+
+          `exp`
+          : OPTIONAL. The expiration time on or after which the external attachment will not be available from the resource endpoint defined in the url element ... Its value shall be a number containing a NumericDate value as per [RFC7519].
+
+          `access_token`
+          : OPTIONAL. Access token as type string enabling retrieval of the attachment from a Resource server at the given url. The attachment shall be requested using the OAuth 2.0 Bearer Token Usage [RFC6750] protocol and the OP shall support this method, unless another token type or method has been negotiated between the OP and the client. Use of other token types is outside the scope of this document. If the `access_token` element is not available or the value of the access_token element is null then the RP shall use the access token issued by the OP in the token response, unless an alternative effective method to protect the url endpoint from unauthorized access has been negotiated between the OP and the client ... Access tokens for external attachments should be bound to the specific resource being requested so that the access token may not be used to retrieve additional external attachments or resources. For example, the value of url could be tied to the access token as audience. This enhances security by enabling the resource server to check whether the audience of a presented access token matches the accessed URL and reject the access when they do not match.
+
+          `type`
+          : OPTIONAL. A type identifier that indicates the type of attachment linked via url element.
+
+          `desc`
+          : OPTIONAL. Description of the document. This can be the filename or just an explanation of the content.
+
+-->
+
+
+## Mapping GPM to OpenID Connect

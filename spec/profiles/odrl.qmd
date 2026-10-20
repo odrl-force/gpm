@@ -1,0 +1,126 @@
+---
+title: Generalized Policy Management profile for the Open Digital Rights Language
+---
+
+
+### ...
+
+...
+
+
+#### `...`
+
+
+
+
+  - ODRL (Policy): `iri("uid")` (req. unique)
+
+  - ODRL (Policy):
+    - `Assets("target")` (shared short; opt. unique)
+    - `Assets("target.uid")` (shared; opt. unique)
+    - `Assets("<rule>[*].target")` (short; opt. unique)
+    - `Assets("<rule>[*].target.uid")` (req. unique)
+
+  - ODRL (Policy):
+    - `Actions("action")` (shared short; opt. unique)
+    - `Actions("action.uid")` (shared; opt. unique)
+    - `Actions("<rule>.action")` (short; opt. unique)
+    - `Actions("<rule>.action.uid")` (req. unique)
+
+
+
+
+<!-- ODRL profile: https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/HEAD/message/schema/odrl.jsonld -->
+
+`@context`
+: REQUIRED \[https://w3id.org/dspace/2025/1/context.jsonld]. JSON-LD context to serialize data structures and Message types ... The JSON-LD context is designed to produce Message serializations using compaction that validate against the JSON Schema for the given Message type. This allows implementations to choose whether to process messages as plain JSON or as JSON-LD and maintain interoperability between those approaches. Profiles that use JSON-LD are encouraged to provide similar contexts that facilitate this approach to interoperability. As this specification's JSON-LD objects are @protected, Profile authors are advised to define their custom terms as protected to spot term redefinition early.
+
+`@type`
+: REQUIRED. `ContractRequestMessage` or `ContractOfferMessage`.
+
+`assigner`
+`assignee` (or other Function property; ODRL only ?)
+: OPTIONAL. \[SHARED] \[An array containing] values of type Party. (`assigner` indicates the Party that is issuing the Rule; `assignee` indicates that the Party that is the recipient of the Rule.)
+
+`action` (ODRL only ?)
+: OPTIONAL. \[SHARED] action \[IRI (ODRL) or string (Data Spaces)].
+
+`target` (or other Relation property; ODRL only ?)
+: OPTIONAL. \[SHARED] asset.
+
+`constraint` (ODRL only ?)
+: OPTIONAL. \[SHARED] \[An array containing] values of type Constraint/LogicalConstraint.
+
+`failure` (ODRL only ?)
+: OPTIONAL. \[SHARED] \[An array containing] values of type Rule.
+
+`offer`
+: REQUIRED. A MessageOffer \[i.e., ODRL Offer: a Policy that supports offerings of Rules from assigner Parties].
+
+  `@id` (Data Spaces only ?)
+  `uid` (ODRL only ?)
+  : REQUIRED. \[An IRI] to identify the Policy.
+
+  `@type`
+  : REQUIRED. `(Message)Offer`
+
+  `profile`
+  : OPTIONAL. \[An IRI or array of IRIs] to identify the ODRL Profile that this Policy conforms to.
+
+  `inheritFrom` (ODRL only ?)
+  : OPTIONAL \[in ODRL]. \[An IRI or array of IRIs] to identify the parent Policy from which this child Policy inherits from.
+
+  `conflict` (ODRL only ?)
+  : OPTIONAL \[in ODRL]. \[A string] (of type ConflictTerm) for Conflict Strategy Preferences indicating how to handle Policy conflicts.
+
+  `assigner` (ODRL only ?)
+  : REQUIRED \[in ODRL]. A  property value \[object] (of type Party) to indicate the functional role in the same Rules.
+
+  `obligation`
+  `permission`
+  `prohibition`
+  : OPTIONAL \[REQUIRED in ODRL]. \[An array containing] at least one permission, prohibition, or obligation ... Rule.
+
+    `@type`
+    : REQUIRED. Permission | Prohibition | Duty
+
+    `uid` (ODRL only ?)
+    : OPTIONAL \[in ODRL]. \[IRI] to identify the Rule so it may be referenced by other Rules.
+
+    `action`
+    : REQUIRED. Action \[IRI (ODRL) or string (Dataspaces)].
+
+    `target` (or other Relation property)
+    : OPTIONAL. Asset.
+
+    `assigner`
+    `assignee` (or other Function property; ODRL only ?)
+    : OPTIONAL. \[An array containing] values of type Party. (`assigner` indicates the Party that is issuing the Rule; `assignee` indicates that the Party that is the recipient the of Rule.)
+
+    `duty`
+    `remedy`
+    `consequence` (or other Failure property; ODRL only ?)
+    : OPTIONAL. \[An array containing] values of type Rule.
+
+    `constraint`
+    : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
+
+      `@type`
+      : REQUIRED. Constraint
+
+      `operator`
+      : REQUIRED. Operator
+
+      `leftOperand`
+      : REQUIRED. LeftOperand
+      `rightOperand`
+      : REQUIRED. RightOperand
+
+      `and`
+      : OPTIONAL. array[Constraint]
+      `andSequence`
+      : OPTIONAL. array[Constraint]
+      `or`
+      : OPTIONAL. array[Constraint]
+      `xone`
+      : OPTIONAL. array[Constraint]
