@@ -40,16 +40,13 @@ jobs:
         with:
           to: all
 
-      - name: Process example mappings
-        run: |
-          mise test oauth_core
+      # - name: Process example mappings
+      #   run: |
+      #     mise test oauth_core
+      #     mkdir -p out/mappings
+      #     cp -R mappings/oauth_core out/mappings
 
-      - name: Add mapped examples to output
-        run: |
-          mkdir -p out/mappings
-          cp -R mappings/oauth_core out/mappings
-
-      - name: Generate indexs to browse examples
+      - name: Generate index to browse examples
         uses: jayanta525/github-pages-directory-listing@v4.0.0
         with:
           FOLDER: ./out/mappings
