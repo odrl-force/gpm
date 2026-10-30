@@ -1,88 +1,139 @@
 
 ## Policy Request Model
 
-This section introduces the generalized conceptual model for policy requests. It names and describes the different informational aspects of a request message.
+This section introduces the generalized conceptual model for policy requests. It names and describes the different informational aspects of a request message. These can be divided into two categories, which constitute the direct (i.e., top-level) properties of a request.
+
+  **`identifier`** (*optional*)
+  : A unique identifier for the Request.
+
+  **`class`** (*optional*)
+  : The type of Request.
+
+  **`policy`** (*required*)
+  : One or more **Policies** to which the Request pertains.
+
+  **`negotiation`** (*recommended*)
+  : The preferences and parameters needed for the continuation of the negotiation process.
 
 
-### Formatted values {-}
+### Policies
 
-A **<dfn>formatted value</dfn>** consists of an **<dfn>actual value</dfn>**, which is a sequence of Unicode characters, and a **format**, which indicates how to interpret the value, optionally complemented by additional format-dependent parameters.
+**<dfn>Policies</dfn>** bundle Rules requested and/or managed by the same parties. They constitute the *legal* perspective of the Request, and include the following properties.
 
-::: {.callout-note}
-Both the format and the optional parameters are also represented by Unicode strings, but are themselves not necessarily such strings. The actual value, on the other hand, is identical with its representation.
-:::
+  **`identifier`** (*optional*)
+  : A unique identifier for the Policy.
+
+  **`class`** (*optional*)
+  : The type of Policy.
+
+  **`rule`** (*required*)
+  : One or more **Rules** to which the Policy pertains.
+
+  **`user`** (*recommended*)
+  : The Party on whose behalf the Policy is requested.
+    <!-- who bears the ultimate responsibility for adherence to an eventual agreement -->
+
+  **`owner`** (*optional*)
+  : The Party on whose behalf the Policy will be accepted or rejected -- i.e., who ultimately grants or denies authorization.
+  <!-- When not explicitly identified, this role is subsumed by the User. -->
+
+### Rules
+
+**<dfn>Rules</dfn>** are *modal statements* about an Operation. They consist of the following properties.
+
+  **`identifier`** (*optional*)
+  : A unique identifier for the Rule.
+
+  **`class`** (*required*)
+  : The type of Rule; in particular, the modality of the statement.
+    This specification defines three modal classes: `authorization`, `prohibition`, `obligation`.
+
+  **`operation`** (*required*)
+  : The Operation which forms the content of the statement.
+
+  **`consumer`** (*recommended*)
+  : The Operator who would execute the Operation on behalf of the User.
+    <!-- When not explicitly identified, this role is subsumed by the requesting party. -->
+
+  **`provider`** (*recommended*)
+  : The Operator who provides a service on behalf of the Owner, and with whom the Consumer will interact in order to execute the Operation.
+
+### Operations
+
+**<dfn>Operations</dfn>** are patterns that describe events, to which Rules apply. They constitute the operational perspective of a Rule, describing actions, and the roles involved in them. Operations have the following properties.
+
+  **`identifier`** (*optional*)
+  : A unique identifier for the Operation.
+    <!-- A formatted value (informally) identifying the operation. -->
+
+  **`class`** (*optional*)
+  : The type of Operation.
+    <!-- A formatted value (informally) representing a type of operation. -->
+
+  **`action`** (*required*)
+  : The Action the operation would perform.
+
+  **`client`** (*recommended*)
+  : The software Agent (instance) though which the Consumer makes use of the service.
+    <!-- When not explicitly identified, this role is subsumed by the requesting client (user agent). -->
+
+  **`server`** (*recommended*)
+  : The software Agent (instance) through which the Provider offers the service.
+
+  **`target`** (*recommended*)
+  : The Asset on which the operation would be executed.
 
 
-### Roles
+### Negotiation
 
-A request message conveys *who* the policy request applies to. Different entities can relate to a request in different ways. The GPM model distinguishes the following **roles**, characterized according to their function along two axes:
+  **`recipient`** (*recommended*) <!-- requester -->
+  : The Operator making the Request on behalf of the User(s).
 
-  1. **Conceptual** (*legal -- operational -- technical*): whether it concerns a ***party*** capable of bearing *legal responsibility*; an ***organization*** *operating on behalf of* such a legal party; or a ***participant*** carrying out the *technical execution* using *software agents*.
+  **`client`** (*recommended*)
+  : The software Agent (instance) used to make the Request.
 
-  1. **Functional** (*provisioning -- consumption -- (negotiation)*): whether it concerns entities involved in providing the data or service, entities involved in the consumption of it, or entities negotiating between the two.
+  **`holder`** (*optional*) <!-- manager -->
+  : The Operator that makes the actual authorization decision(s) on behalf of the Owner(s). (Since this is usually not known upfront by the Requester, it is typically not explicitly identified.)
 
-Along these two dimensions, this specification defines the following roles.
+  **`server`** (*optional*)
+  : The software Agent through which the holder manages the authorization decision(s). (Since this is usually the system to which the request is sent, it is typically not explicitly identified.)
 
-  **<dfn>requesting party</dfn>** (a.k.a. *recipient*)
-  : The *participant* that makes the actual authorization request.
+  <!-- **`interaction`** (*optional*)
+  : InteractionMethod iri -->
 
-  **<dfn>(requesting) client</dfn>** (a.k.a. *user agent*)
-  : The *software application* used to request the authorization.
+  <!-- **`notification`** (*optional*)
+  : NotificationMethod iri, NotificationURI iri -->
 
-  **<dfn>owner</dfn>**
-  : The *legal party* on whose behalf authorization is ultimately granted or denied. When not explicitly identified, this role is subsumed by the user.
+  <!-- **`security`** (*recommended*)
+  : HashAlgorithm iri, Challenge string, Nonce string -->
 
-  **<dfn>policy manager</dfn>** (a.k.a. *holder*)
-  : The *legal party* that controls whether the requested authorization is granted or denied. When not explicitly identified, this role is subsumed by the user.
 
-  **<dfn>policy agent</dfn>**
-  : The *software agent* used to grant or deny authorization. The entity fulfilling this role is typically not explicitly identified.
+### Identification & authentication
 
-  **<dfn>(end-)user</dfn>**
-  : The *legal party* on whose behalf the requested operation will be performed.
+The information pertaining different roles primarily serves to identify the entities involved, by combining any of the following properties.
 
-  **<dfn>consumers</dfn>**
-  : *Participants* that use data or other services through clients. When not explicitly identified, this role is subsumed by the requesting party.
+  **<dfn>identifier</dfn>**
+  : A formatted value (informally) identifying the entity in a certain context.
 
-  **<dfn>clients</dfn>**
-  : *Software agents* involved in a consumer's usage of data or other services. When not explicitly identified, this role is subsumed by the requesting client (user agent).
+  **<dfn>class</dfn>**
+  : A formatted value (informally) representing a group of entities to which the entity belongs.
 
-  **<dfn>providers</dfn>**
-  : *Participants* that provide data or other services through servers.
-    <!--
-    audience (logical name) = AS-local indication of the target service (provider)
-    Trust Domain name (OAuth Transaction Tokens)
+  **<dfn>key</dfn>**
+  : A formatted value (authoritatively) representing one or more cryptographic keys of the entity.
 
-    origin (URI) = global indication of the target RS
+  <!-- **<dfn>assertion</dfn>**
+  : A formatted value (authoritatively) representing one or more verifiable claims about the entity. -->
 
-    realm (logical name) = RS-local indication of the target domain (of creds)
+  <!-- **<dfn>display</dfn>**
+  : A formatted value (informally) providing human-readable material representing the entity. -->
 
-    protection space = global indication of the target domain (of cred), defined by the origin of the server being accessed, plus a realm value
+  <!-- **<dfn>link</dfn>**
+  : A formatted value (informally) linking to further information about the entity. -->
 
-    resource (URI) = global indication of the target service or resource, as a context for the AS to determine further details
+<!-- #### Keys
 
-    Audience:
-      - A value that identifies the party or parties intended to process the assertion.
-      - Name of a Trust Domain: a logical grouping of systems that share a common set of security controls and policies resource.
-      - Well known/logical name of authorization server for trust domain B -- where resource parameter is _URI_ of authorization server for trust domain B.
-    -->
-
-  **<dfn>server</dfn>**
-  : *Software agents* involved in a provider's provisioning of data or other services.
-
-  <!-- **<dfn>subject</dfn>**
-  : The *legal party* on whose behalf a policy request is made, and who bears the ultimate responsibility for adherence to an eventual agreement. -->
-
-::: {.callout-note}
-In the majority of use cases, at least some of these roles will be absent (e.g., when there is no delegation), or multiple roles will be fulfilled by the same entity (e.g., a single application requesting permission to perform an action itself; a party authorizing an application they are currently using).
-:::
-
-<!--
-::: {.callout-note}
-Although no specific term is defined for *delegating applications* at the *requesting or authorizing side*, such orchestrator-like roles are not inconceivable.
-:::
--->
-
-::: {.callout-note}
-Throughout this text, the term '*client*' refers specifically to the application carrying out the process to which the sentence in which it occurs applies, while the term '*agent*' is reserved for applications
-:::
+  Usage iri
+  JWK node
+  Certificate node
+  Thumbprint string
+   -->
