@@ -11,7 +11,7 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - ...
 
 
-## Mapping OpenID to GPM
+## Mapping OpenID to GPM {#mapping-from}
 
 
 ### Core information
@@ -240,4 +240,4 @@ JWT ??
 : OPTIONAL. \[An] element in an aggregated or distributed claims object \[which has] one of the following forms: a JSON string referring to a certain claim source (as defined in OpenID); a JSON array of strings referring to the different claim sources; a JSON object composed of sub-elements formatted with the syntax as defined for requesting `verified_claims` where the name of each object is a name for the respective claim source. Every such named object contains sub-objects called `claims` and `verification` expressing data provided by the respective claims source. This allows the RP to look ahead before it actually requests distributed claims in order to prevent extra time, cost, data collisions, etc. caused by these requests.
 
 
-## Mapping GPM to OpenID
+## Mapping GPM to OpenID {#mapping-to}

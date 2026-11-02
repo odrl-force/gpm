@@ -28,7 +28,7 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - Initiating User Registration via OpenID Connect -->
 
 
-## Mapping OpenID Connect to GPM
+## Mapping OpenID Connect to GPM {#mapping-from}
 
 OpenID Connect overloads the protocol flows and endpoints of OAuth 2.0, to enable access to verifiable subject information.
 
@@ -537,4 +537,4 @@ OpenID's Authorization API provides a bare-bones interface -- consisting of a si
 -->
 
 
-## Mapping GPM to OpenID Connect
+## Mapping GPM to OpenID Connect {#mapping-to}

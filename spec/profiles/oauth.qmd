@@ -56,7 +56,7 @@ It also takes into account the considerations from the following specifications.
     <!-- - @draft-ietf-oauth-security-topics-update -->
 
 
-## Mapping OAuth 2.x to GPM
+## Mapping OAuth 2.x to GPM {#mapping-from}
 
 RFC 6749 defines the request parameters for several protocol flows and endpoints. This document specifies GPM mappings for the **authorization request**~[@map-authz] and the **token request**~[@map-token]. Parameters that can occur in both kinds of requests are addressed first~[@map-common].
 
@@ -357,4 +357,4 @@ The `client_secret` property is defined in RFC 6749 as *required* if the `grant_
 (((Token type identifiers are URIs ... \[used] as the value to describe the token in question [e.g., `requested_token_type`, `subject_token_type`, `actor_token_type`, `issued_token_type`] ... Token exchange can work with both tokens issued by other parties and tokens from the given authorization server. For the former, the token type identifier indicates the syntax (e.g., JWT or SAML 2.0) so the authorization server can parse it; for the latter, it indicates what the given authorization server issued it for (e.g., `access_token` or `refresh_token`).)))
 -->
 
-## Mapping GPM to OAuth 2.x
+## Mapping GPM to OAuth 2.x {#mapping-to}

@@ -12,7 +12,7 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - RFC 9767 (*GNAP Resource Server Connections*)
 
 
-## Mapping GNAP to GPM
+## Mapping GNAP to GPM {#mapping-from}
 
 The GNAP framework defines request parameters for several sequences for requesting and negotiation authorization. This document specifies GPM mappings for the GNAP **authorization request** at the *grant endpoint* of the AS. These requests are JSON objects consisting of five different aspects:
 
@@ -295,4 +295,4 @@ The `hints` property is *optional*. Its value is a JSON object, providing additi
  -->
 
 
-## Mapping GPM to GNAP
+## Mapping GPM to GNAP {#mapping-to}

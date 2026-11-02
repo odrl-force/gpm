@@ -12,7 +12,7 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - *Federated Authorization for UMA*
 
 
-## Mapping UMA to GPM
+## Mapping UMA to GPM {#mapping-from}
 
 The UMA framework defines request parameters for several protocol endpoints. This document specifies GPM mappings for the **ticket request**~[@map-ticket] and the **token request**~[@map-token].
 
@@ -103,6 +103,6 @@ An UMA token request maps to a single Policy, which *extends* the one resulting 
 <!-- TODO: integrate additional scope values -->
 
 
-## Mapping GPM to UMA
+## Mapping GPM to UMA {#mapping-to}
 
 ...
