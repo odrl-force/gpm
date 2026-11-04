@@ -2,133 +2,157 @@
 title: Generalized Policy Management profile for the Dataspace Protocol
 ---
 
-## ...
+## Introduction
+
+*This section is not normative.*
+
+This document provides a mapping profile for Generalized Policy Management (GPM), targeting the Eclipse Foundation's *Dataspace Protocol* (DSP), developed by the International Data Spaces Association (IDSA) and maintained by the Eclipse Dataspace Working Group (EDWG). In particular, it maps parameters of the following specifications on the GPM model.
+
+  - Eclipse Dataspace Protocol v1.0.2/2025-1-err2 (10 Sep 2026)
+
+The DSP model is not bound to a single serialization. The mappings provided in this GPM profile refer to its RDF representation in JSON-LD.
+
+## Mapping DSP to GPM {#mapping-from}
+
+The DSP includes a [Contract Negotiation Protocol](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#negotiation-protocol), which sets out a framework for two parties to reach an agreement on a policy that defines the terms for the one (the consumer) to use a dataset of the other (the provider). It specifies the format of [request](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-request-message) and [offer](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-offer-message) messages, amongst others.
+
+The following subsection maps a DSP request or offer message onto a GPM request.
 
 
-### ...
+### DSP Request/Offer Message {#map-request}
 
-...
+A DSP request or offer message MUST be mapped to a GPM Request, which contains the mapping of the message offer.
 
-
-#### `...`
-
+The following properties can occur in an DSP request or offer message.
 
 
+#### `@context`
 
-ID:
-  - Data Spaces: `iri("offer.@id")` (absent if derived from dataset; opt. unique)
+The `@context` property is defined as *required* in DSP. Its value is an array of IRIs, which contains at least the IRI `https://w3id.org/dspace/2025/1/context.jsonld`.
 
-Target:
-  - Data Spaces (absent if derived from dataset):
-    - `Assets("offer.target")` (shared; opt. unique)
+**Mappings**:
 
-Action:
-  - Data Spaces (absent if derived from dataset):
-    - `Actions("offer.<rule>[*].action")` (opt. unique)
+The JSON-LD contexts listed in the `@context` array of a DSP message SHOULD be used to interpret the terms it contains, but are not mapped themselves.
+
+<!--
+#### `@type`
+
+The `@type` property is defined as *required* in DSP. Its value is the string `ContractRequestMessage` in case of a request message, and the string `ContractOfferMessage` in case of a offer message.
+
+**Mappings**:
+
+The `@type` property of a DSP message is ignored in its GPM mapping.
+-->
+<!--
+#### `@id`
+
+The `@id` property ...
+
+**Mappings**:
+
+The `@id` property of a DSP message is ignored in its GPM mapping.
+-->
+<!--
+#### `callbackAddress`
+
+The `callbackAddress` property is defined as *optional* in DSP. Its value is a URL indicating where messages to the consumer should be sent.
+
+**Mappings**:
+-->
+
+#### `providerPid`
+
+The `providerPid` property is defined as *required* for offer messages, but as *optional* for request messages in DSP. Its value is a string that uniquely identifies the provider within the dataspace.
+
+**Mappings**:
+
+If a DSP message contains the `providerPid` property, each GPM rule in its mapping MUST have a *provider* with the value of this property as *identifier*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
+#### `consumerPid`
 
-<!-- ODRL profile: https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/HEAD/message/schema/odrl.jsonld -->
+The `consumerPid` property is defined as *required* for request messages, but as *optional* for offer messages in DSP. Its value is a string that uniquely identifies the consumer within the dataspace.
 
-`@context`
-: REQUIRED \[https://w3id.org/dspace/2025/1/context.jsonld]. JSON-LD context to serialize data structures and Message types ... The JSON-LD context is designed to produce Message serializations using compaction that validate against the JSON Schema for the given Message type. This allows implementations to choose whether to process messages as plain JSON or as JSON-LD and maintain interoperability between those approaches. Profiles that use JSON-LD are encouraged to provide similar contexts that facilitate this approach to interoperability. As this specification's JSON-LD objects are @protected, Profile authors are advised to define their custom terms as protected to spot term redefinition early.
+**Mappings**:
 
-`@type`
-: REQUIRED. `ContractRequestMessage` or `ContractOfferMessage`.
-
-`callbackAddress`
-: OPTIONAL. A URL indicating where messages to the consumer should be sent.
-
-`providerPid`
-: REQUIRED \[for a ContractOfferMessage]. string
-
-`consumerPid`
-: REQUIRED \[for a ContractOfferMessage]. string
+If a DSP message contains the `consumerPid` property, each GPM rule in its mapping MUST have a *consumer* with the value of this property as *identifier*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
-`assigner`
-`assignee` (or other Function property; ODRL only ?)
-: OPTIONAL. \[SHARED] \[An array containing] values of type Party. (`assigner` indicates the Party that is issuing the Rule; `assignee` indicates that the Party that is the recipient of the Rule.)
+#### `offer`
 
-`action` (ODRL only ?)
-: OPTIONAL. \[SHARED] action \[IRI (ODRL) or string (Data Spaces)].
+The `offer` property is defined as *required* by DSP. Its value is a  message offer (regardless of the type of message)
 
-`target` (or other Relation property; ODRL only ?)
-: OPTIONAL. \[SHARED] asset.
 
-`constraint` (ODRL only ?)
-: OPTIONAL. \[SHARED] \[An array containing] values of type Constraint/LogicalConstraint.
+  #### `@type`
 
-`failure` (ODRL only ?)
-: OPTIONAL. \[SHARED] \[An array containing] values of type Rule.
+  The `@type` property is defined as *required* by DSP. Its value is string `Offer`.
 
-`offer`
-: REQUIRED. A MessageOffer \[i.e., ODRL Offer: a Policy that supports offerings of Rules from assigner Parties].
+  **Mappings**:
 
-  `@id` (Data Spaces only ?)
-  `uid` (ODRL only ?)
-  : REQUIRED. \[An IRI] to identify the Policy.
+  This property is ignored.
 
-  `@type`
-  : REQUIRED. `(Message)Offer`
 
-  `profile`
-  : OPTIONAL. \[An IRI or array of IRIs] to identify the ODRL Profile that this Policy conforms to.
+  #### `@id`
 
-  `inheritFrom` (ODRL only ?)
-  : OPTIONAL \[in ODRL]. \[An IRI or array of IRIs] to identify the parent Policy from which this child Policy inherits from.
+  The `@id` property is defined as *required* by DSP. Its value is an IRI identifying the message offer.
 
-  `conflict` (ODRL only ?)
-  : OPTIONAL \[in ODRL]. \[A string] (of type ConflictTerm) for Conflict Strategy Preferences indicating how to handle Policy conflicts.
+  **Mappings**:
 
-  `assigner` (ODRL only ?)
-  : REQUIRED \[in ODRL]. A  property value \[object] (of type Party) to indicate the functional role in the same Rules.
+  The mapping of a message offer MUST have the value of the `@id` property as *identifier*.
 
-  `obligation`
-  `permission`
-  `prohibition`
-  : OPTIONAL \[REQUIRED in ODRL]. \[An array containing] at least one permission, prohibition, or obligation ... Rule.
+  <!--
+  #### `profile`
 
-    `@type`
-    : REQUIRED. Permission | Prohibition | Duty
+  The `profile` property is defined as *optional* in DSP. Its value is an IRI or an array of IRIs, identifying the ODRL profile(s) to which the message offer conforms.
 
-    `uid` (ODRL only ?)
-    : OPTIONAL \[in ODRL]. \[IRI] to identify the Rule so it may be referenced by other Rules.
+  **Mappings**:
+  -->
 
-    `action`
-    : REQUIRED. Action \[IRI (ODRL) or string (Dataspaces)].
+  #### `target`
 
-    `target` (or other Relation property)
-    : OPTIONAL. Asset.
+  The `target` property is defined as *required* in DSP. Its value is a string that uniquely identifies the dataset to which the message offer pertains.
 
-    `assigner`
-    `assignee` (or other Function property; ODRL only ?)
-    : OPTIONAL. \[An array containing] values of type Party. (`assigner` indicates the Party that is issuing the Rule; `assignee` indicates that the Party that is the recipient the of Rule.)
+  **Mappings**:
 
-    `duty`
-    `remedy`
-    `consequence` (or other Failure property; ODRL only ?)
-    : OPTIONAL. \[An array containing] values of type Rule.
+  The mapping of each rule (`obligation`, `permission`, or `prohibition`) in the message offer MUST have as *target* of its *operation* the value of the `target` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
-    `constraint`
-    : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
 
-      `@type`
-      : REQUIRED. Constraint
+  #### `permission`, `obligation`, `prohibition`
 
-      `operator`
-      : REQUIRED. Operator
+  The properties `permission`, `obligation`, and `prohibition` are defined as *optional* by DSP. Their values are arrays of DSP rules.
 
-      `leftOperand`
-      : REQUIRED. LeftOperand
-      `rightOperand`
-      : REQUIRED. RightOperand
+  **Mappings**:
 
-      `and`
-      : OPTIONAL. array[Constraint]
-      `andSequence`
-      : OPTIONAL. array[Constraint]
-      `or`
-      : OPTIONAL. array[Constraint]
-      `xone`
-      : OPTIONAL. array[Constraint]
+  For each rule in an DSP message offer, its mapping MUST contain a GPM *rule*, the *class* of which is the class IRI corresponding to the property that links the message offer to the rule: `dsp:Permission` for `permission`, `dsp:Duty` for `obligation`, and `dsp:Prohibition` for `prohibition`.
+
+  A rule's properties are then mapped as follows.
+
+
+  ##### `action`
+
+  The `action` property is defined as *required* by DSP. Its value is a string identifying the action to which the rule pertains.
+
+  **Mappings**:
+
+  The mapping of a DSP rule MUST have an *action*, the *class* of which is the value of rule's `action` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+
+
+  ##### `constraint`
+
+  ...
+
+  <!--
+  The `constraint` property is defined as *optional* in DSP. Its value is an array of DSP constraints.
+
+  **Mappings**:
+
+  leftOperand	REQUIRED	odrl:LeftOperand
+  operator	REQUIRED	odrl:Operator
+  rightOperand	REQUIRED	odrl:RightOperand
+  and	OPTIONAL	array[Constraint]
+  andSequence	OPTIONAL	array[Constraint]
+  or	OPTIONAL	array[Constraint]
+  xone	OPTIONAL	array[Constraint]
+  -->
+
+## Mapping GPM to ODRL {#mapping-to}

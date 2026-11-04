@@ -2,125 +2,197 @@
 title: Generalized Policy Management profile for the Open Digital Rights Language
 ---
 
+## Introduction
 
-### ...
+*This section is not normative.*
 
-...
+This document provides a mapping profile for Generalized Policy Management (GPM), targeting the W3C's *Open Digital Rights Language* (ODRL). In particular, it maps parameters of the following specifications on the GPM model.
 
+  - ODRL Information Model 2.2 (W3C Recommendation, 15 Feb 2018)
+  - ODRL Vocabulary & Expression 2.2 (W3C Recommendation, 15 Feb 2018)
 
-#### `...`
-
-
-
-
-  - ODRL (Policy): `iri("uid")` (req. unique)
-
-  - ODRL (Policy):
-    - `Assets("target")` (shared short; opt. unique)
-    - `Assets("target.uid")` (shared; opt. unique)
-    - `Assets("<rule>[*].target")` (short; opt. unique)
-    - `Assets("<rule>[*].target.uid")` (req. unique)
-
-  - ODRL (Policy):
-    - `Actions("action")` (shared short; opt. unique)
-    - `Actions("action.uid")` (shared; opt. unique)
-    - `Actions("<rule>.action")` (short; opt. unique)
-    - `Actions("<rule>.action.uid")` (req. unique)
+The ODRL model is not bound to a single serialization. The mappings provided in this GPM profile refer to its RDF representation in JSON-LD, as put forward in the ODRL Vocabulary & Expression specification.
 
 
+## Mapping ODRL to GPM {#mapping-from}
+
+The ODRL Information Model provides a semantic framework for describing digital rights policies. In its Common Vocabulary, it defines a [request](https://www.w3.org/TR/odrl-vocab/#term-Request) as "a policy that proposes a rule over an asset from an *assignee*," and an [offer](https://www.w3.org/TR/odrl-vocab/#term-Offer) as "a policy that proposes a rule over an asset from an *assigner*."
+
+An ODRL policy can be serialized in a *compact form*, in which properties that are shared by all its rules are instead declared at the policy-level. Before mapping an ODRL policy to GPM according to this profile, it MUST be expanded to its normative *atomic form*.
+
+The following subsection maps an ODRL request or offer onto a GPM request.
 
 
-<!-- ODRL profile: https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/HEAD/message/schema/odrl.jsonld -->
+### ODRL Request/Offer {#map-request}
 
-`@context`
-: REQUIRED \[https://w3id.org/dspace/2025/1/context.jsonld]. JSON-LD context to serialize data structures and Message types ... The JSON-LD context is designed to produce Message serializations using compaction that validate against the JSON Schema for the given Message type. This allows implementations to choose whether to process messages as plain JSON or as JSON-LD and maintain interoperability between those approaches. Profiles that use JSON-LD are encouraged to provide similar contexts that facilitate this approach to interoperability. As this specification's JSON-LD objects are @protected, Profile authors are advised to define their custom terms as protected to spot term redefinition early.
+The GPM model considers Operations, Rules, Policies, and Requests to constitute different layers of information. In ODRL, however, requests and offers are subclasses of policies, and rules -- at least in their atomic form -- contain data which GPM considers Policy-level.
 
-`@type`
-: REQUIRED. `ContractRequestMessage` or `ContractOfferMessage`.
+Therefore, to maintain the correct semantics while mapping an ODRL request or offer onto a GPM Request, the former MUST first be processed as follows:
 
-`assigner`
-`assignee` (or other Function property; ODRL only ?)
-: OPTIONAL. \[SHARED] \[An array containing] values of type Party. (`assigner` indicates the Party that is issuing the Rule; `assignee` indicates that the Party that is the recipient of the Rule.)
+  1. Starting from a single atomic ODRL policy, group all rules that have both an identical assigner and an identical assignee party.
 
-`action` (ODRL only ?)
-: OPTIONAL. \[SHARED] action \[IRI (ODRL) or string (Data Spaces)].
+  1. For each of the groups, make a clone of the original ODRL policy that only includes the rules of that group. Discard the original policy.
 
-`target` (or other Relation property; ODRL only ?)
-: OPTIONAL. \[SHARED] asset.
+  1. In each cloned policy, lift the assigner and assignee from the rule-level to the policy-level -- selectively re-compacting them.
 
-`constraint` (ODRL only ?)
-: OPTIONAL. \[SHARED] \[An array containing] values of type Constraint/LogicalConstraint.
+The mapping of the original ODRL policy MUST then be a single GPM Request, containing the mappings of all cloned policies according to the rest of this section.
 
-`failure` (ODRL only ?)
-: OPTIONAL. \[SHARED] \[An array containing] values of type Rule.
+<!--
+#### `@type`
 
-`offer`
-: REQUIRED. A MessageOffer \[i.e., ODRL Offer: a Policy that supports offerings of Rules from assigner Parties].
+The `@type` property ...
 
-  `@id` (Data Spaces only ?)
-  `uid` (ODRL only ?)
-  : REQUIRED. \[An IRI] to identify the Policy.
+**Mappings**:
+
+The `@type` property of an ODRL policy is ignored in its GPM mapping.
+-->
+<!--
+#### `@id`
+The `@id` property ...
+
+**Mappings**:
+
+The `@id` property of an ODRL policy is ignored in its GPM mapping.
+-->
+
+<!--
+`profile`
+: OPTIONAL. \[An IRI or array of IRIs] to identify the ODRL Profile that this Policy conforms to.
+
+`inheritFrom` (ODRL only ?)
+: OPTIONAL \[in ODRL]. \[An IRI or array of IRIs] to identify the parent Policy from which this child Policy inherits from.
+
+`conflict` (ODRL only ?)
+: OPTIONAL \[in ODRL]. \[A string] (of type ConflictTerm) for Conflict Strategy Preferences indicating how to handle Policy conflicts.
+-->
+
+#### `odrl:uid` (of a policy)
+
+The `odrl:uid` property is defined as *required* in ODRL. Its value is an IRI that identifies the policy.
+
+**Mappings**:
+
+The mapping of an ODRL policy MUST have as *identifier* the value of the policy's `odrl:uid` property.
+
+<!-- ISSUE: this clashes if the original policy is split; perhaps take this as the overal request identifier instead, or add a standardized distinction for each policy -->
+
+
+#### `odrl:assigner`
+
+The `odrl:assigner` property is defined as *required* for offers, but as *optional* for requests in ODRL. Its value is (the IRI of) the ODRL party that is issuing the rules.
+
+**Mappings**:
+
+If an ODRL policy has an `odrl:assigner` property, the policy's mapping MUST have an *owner*, the *identifier* of which is determined as follows.
+
+- If the value of the `odrl:assigner` property is an IRI, it is this IRI.
+
+- If the value of the `odrl:assigner` property is a node with a `odrl:uid` field, it is the IRI value of this field.
+
+<!-- - If the value of the `odrl:assigner` property is a node without a `odrl:uid` field, it is a newly minted blank node identifier. -->
+
+
+#### `odrl:assignee`
+
+The `odrl:assignee` property is defined as *required* for requests, and as *optional* for offers in ODRL. Its value is (the IRI of) the ODRL party that is the recipient of the rules.
+
+**Mappings**:
+
+If an ODRL policy has an `odrl:assignee` property, the policy's mapping MUST have a *user*, the *identifier* of which is determined as follows.
+
+- If the value of the `odrl:assignee` property is an IRI, it is this IRI.
+
+- If the value of the `odrl:assignee` property is a node with a `odrl:uid` field, it is the IRI value of this field.
+
+<!-- - If the value of the `odrl:assignee` property is a node without a `odrl:uid` field, it is a newly minted blank node identifier. -->
+
+
+#### `odrl:permission`, `odrl:duty`, `odrl:prohibition`
+
+The properties `odrl:permission`, `odrl:duty`, and `odrl:prohibition` are defined in ODRL; at least one of them is *required* in an ODRL policy. Their values are the (IRIs of) ODRL rules to which the policy pertains.
+
+**Mappings**:
+
+For each (atomic) rule in an ODRL policy, its mapping MUST contain a GPM *rule*, the *class* of which is the class IRI corresponding to the property that links the policy to the rule: `odrl:Permission` for `odrl:permission`, `odrl:Duty` for `odrl:duty`, and `odrl:Prohibition` for `odrl:prohibition`.
+
+A rule's properties are then mapped as follows.
+
+
+  #### `odrl:uid` (of a rule)
+
+  The `odrl:uid` property is defined as *optional* in ODRL. Its value is an IRI that identifies the rule.
+
+  **Mappings**:
+
+  The mapping of an ODRL rule MUST have as *identifier* the value of the rule's `odrl:uid` property.
+
+
+  #### `odrl:action`
+
+  The `odrl:action` property is defined as *required* and *unique* in ODRL. Its value is (the IRI of) the ODRL action to which the rule pertains.
+
+  **Mappings**:
+
+  The mapping of an ODRL rule MUST have an *action*, the *class* of which is determined as follows.
+
+  - If the value of the `odrl:action` property is an IRI, it is this IRI.
+
+  - If the value of the `odrl:action` property is a node with an `rdf:value` field, it is the IRI value of this field.
+
+
+  #### `odrl:target`
+
+  The `odrl:target` property is defined as *optional* in ODRL. Its value is (the IRI of) the ODRL asset that is the target of the rule's action.
+
+  **Mappings**:
+
+  If an ODRL rule has an `odrl:target` property, the rule's mapping MUST have a *target*, the *identifier* of which is determined as follows.
+
+  - If the value of the `odrl:target` property is an IRI, it is this IRI.
+
+  - If the value of the `odrl:target` property is a node with a `odrl:uid` field, it is the IRI value of this field.
+
+  <!-- - If the value of the `odrl:target` property is a node without a `odrl:uid` field, it is a newly minted blank node identifier. -->
+
+
+  #### `odrl:obligation`, `odrl:remedy`, `odrl:consequence`
+
+  The properties `odrl:obligation`, `odrl:remedy`, and `odrl:consequence` are defined as *optional*. Their values are (the IRIs of) other ODRL rules of the type `odrl:Duty`.
+
+  **Mappings**:
+
+  ...
+
+
+  #### `odrl:constraint`
+
+  ...
+
+  <!--
+  The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
+
+  **Mappings**:
 
   `@type`
-  : REQUIRED. `(Message)Offer`
+  : REQUIRED. Constraint
 
-  `profile`
-  : OPTIONAL. \[An IRI or array of IRIs] to identify the ODRL Profile that this Policy conforms to.
+  `operator`
+  : REQUIRED. Operator
 
-  `inheritFrom` (ODRL only ?)
-  : OPTIONAL \[in ODRL]. \[An IRI or array of IRIs] to identify the parent Policy from which this child Policy inherits from.
+  `leftOperand`
+  : REQUIRED. LeftOperand
+  `rightOperand`
+  : REQUIRED. RightOperand
 
-  `conflict` (ODRL only ?)
-  : OPTIONAL \[in ODRL]. \[A string] (of type ConflictTerm) for Conflict Strategy Preferences indicating how to handle Policy conflicts.
+  `and`
+  : OPTIONAL. array[Constraint]
+  `andSequence`
+  : OPTIONAL. array[Constraint]
+  `or`
+  : OPTIONAL. array[Constraint]
+  `xone`
+  : OPTIONAL. array[Constraint]
 
-  `assigner` (ODRL only ?)
-  : REQUIRED \[in ODRL]. A  property value \[object] (of type Party) to indicate the functional role in the same Rules.
+  -->
 
-  `obligation`
-  `permission`
-  `prohibition`
-  : OPTIONAL \[REQUIRED in ODRL]. \[An array containing] at least one permission, prohibition, or obligation ... Rule.
-
-    `@type`
-    : REQUIRED. Permission | Prohibition | Duty
-
-    `uid` (ODRL only ?)
-    : OPTIONAL \[in ODRL]. \[IRI] to identify the Rule so it may be referenced by other Rules.
-
-    `action`
-    : REQUIRED. Action \[IRI (ODRL) or string (Dataspaces)].
-
-    `target` (or other Relation property)
-    : OPTIONAL. Asset.
-
-    `assigner`
-    `assignee` (or other Function property; ODRL only ?)
-    : OPTIONAL. \[An array containing] values of type Party. (`assigner` indicates the Party that is issuing the Rule; `assignee` indicates that the Party that is the recipient the of Rule.)
-
-    `duty`
-    `remedy`
-    `consequence` (or other Failure property; ODRL only ?)
-    : OPTIONAL. \[An array containing] values of type Rule.
-
-    `constraint`
-    : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
-
-      `@type`
-      : REQUIRED. Constraint
-
-      `operator`
-      : REQUIRED. Operator
-
-      `leftOperand`
-      : REQUIRED. LeftOperand
-      `rightOperand`
-      : REQUIRED. RightOperand
-
-      `and`
-      : OPTIONAL. array[Constraint]
-      `andSequence`
-      : OPTIONAL. array[Constraint]
-      `or`
-      : OPTIONAL. array[Constraint]
-      `xone`
-      : OPTIONAL. array[Constraint]
+## Mapping GPM to ODRL {#mapping-to}
