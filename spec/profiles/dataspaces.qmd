@@ -83,76 +83,76 @@ If a DSP message contains the `consumerPid` property, each GPM rule in its mappi
 The `offer` property is defined as *required* by DSP. Its value is a  message offer (regardless of the type of message)
 
 
-  #### `@type`
+#### `@type`
 
-  The `@type` property is defined as *required* by DSP. Its value is string `Offer`.
+The `@type` property is defined as *required* by DSP. Its value is string `Offer`.
 
-  **Mappings**:
+**Mappings**:
 
-  This property is ignored.
-
-
-  #### `@id`
-
-  The `@id` property is defined as *required* by DSP. Its value is an IRI identifying the message offer.
-
-  **Mappings**:
-
-  The mapping of a message offer MUST have the value of the `@id` property as *identifier*.
-
-  <!--
-  #### `profile`
-
-  The `profile` property is defined as *optional* in DSP. Its value is an IRI or an array of IRIs, identifying the ODRL profile(s) to which the message offer conforms.
-
-  **Mappings**:
-  -->
-
-  #### `target`
-
-  The `target` property is defined as *required* in DSP. Its value is a string that uniquely identifies the dataset to which the message offer pertains.
-
-  **Mappings**:
-
-  The mapping of each rule (`obligation`, `permission`, or `prohibition`) in the message offer MUST have as *target* of its *operation* the value of the `target` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+This property is ignored.
 
 
-  #### `permission`, `obligation`, `prohibition`
+#### `@id`
 
-  The properties `permission`, `obligation`, and `prohibition` are defined as *optional* by DSP. Their values are arrays of DSP rules.
+The `@id` property is defined as *required* by DSP. Its value is an IRI identifying the message offer.
 
-  **Mappings**:
+**Mappings**:
 
-  For each rule in an DSP message offer, its mapping MUST contain a GPM *rule*, the *class* of which is the class IRI corresponding to the property that links the message offer to the rule: `dsp:Permission` for `permission`, `dsp:Duty` for `obligation`, and `dsp:Prohibition` for `prohibition`.
+The mapping of a message offer MUST have the value of the `@id` property as *identifier*.
 
-  A rule's properties are then mapped as follows.
+<!--
+#### `profile`
+
+The `profile` property is defined as *optional* in DSP. Its value is an IRI or an array of IRIs, identifying the ODRL profile(s) to which the message offer conforms.
+
+**Mappings**:
+-->
+
+#### `target`
+
+The `target` property is defined as *required* in DSP. Its value is a string that uniquely identifies the dataset to which the message offer pertains.
+
+**Mappings**:
+
+The mapping of each rule (`obligation`, `permission`, or `prohibition`) in the message offer MUST have as *target* of its *operation* the value of the `target` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
-  ##### `action`
+#### `permission`, `obligation`, `prohibition`
 
-  The `action` property is defined as *required* by DSP. Its value is a string identifying the action to which the rule pertains.
+The properties `permission`, `obligation`, and `prohibition` are defined as *optional* by DSP. Their values are arrays of DSP rules.
 
-  **Mappings**:
+**Mappings**:
 
-  The mapping of a DSP rule MUST have an *action*, the *class* of which is the value of rule's `action` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+For each rule in an DSP message offer, its mapping MUST contain a GPM *rule*, the *class* of which is the class IRI corresponding to the property that links the message offer to the rule: `dsp:Permission` for `permission`, `dsp:Duty` for `obligation`, and `dsp:Prohibition` for `prohibition`.
+
+A rule's properties are then mapped as follows.
 
 
-  ##### `constraint`
+##### `action`
 
-  ...
+The `action` property is defined as *required* by DSP. Its value is a string identifying the action to which the rule pertains.
 
-  <!--
-  The `constraint` property is defined as *optional* in DSP. Its value is an array of DSP constraints.
+**Mappings**:
 
-  **Mappings**:
+The mapping of a DSP rule MUST have an *action*, the *class* of which is the value of rule's `action` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
-  leftOperand	REQUIRED	odrl:LeftOperand
-  operator	REQUIRED	odrl:Operator
-  rightOperand	REQUIRED	odrl:RightOperand
-  and	OPTIONAL	array[Constraint]
-  andSequence	OPTIONAL	array[Constraint]
-  or	OPTIONAL	array[Constraint]
-  xone	OPTIONAL	array[Constraint]
-  -->
+
+##### `constraint`
+
+...
+
+<!--
+The `constraint` property is defined as *optional* in DSP. Its value is an array of DSP constraints.
+
+**Mappings**:
+
+leftOperand	REQUIRED	odrl:LeftOperand
+operator	REQUIRED	odrl:Operator
+rightOperand	REQUIRED	odrl:RightOperand
+and	OPTIONAL	array[Constraint]
+andSequence	OPTIONAL	array[Constraint]
+or	OPTIONAL	array[Constraint]
+xone	OPTIONAL	array[Constraint]
+-->
 
 ## Mapping GPM to ODRL {#mapping-to}

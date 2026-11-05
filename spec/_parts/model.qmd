@@ -98,14 +98,20 @@ This section introduces the generalized conceptual model for policy requests. It
   **`server`** (*optional*)
   : The software Agent through which the holder manages the authorization decision(s). (Since this is usually the system to which the request is sent, it is typically not explicitly identified.)
 
-  <!-- **`interaction`** (*optional*)
-  : InteractionMethod iri -->
+  <!--
+  **`interaction`** (*optional*)
+  : InteractionMethod iri
+  -->
 
-  <!-- **`notification`** (*optional*)
-  : NotificationMethod iri, NotificationURI iri -->
+  <!--
+  **`notification`** (*optional*)
+  : NotificationMethod iri, NotificationURI iri
+  -->
 
-  <!-- **`security`** (*recommended*)
-  : HashAlgorithm iri, Challenge string, Nonce string -->
+  <!--
+  **`security`** (*recommended*)
+  : HashAlgorithm iri, Challenge string, Nonce string
+  -->
 
 
 ### Identification & authentication
@@ -121,19 +127,25 @@ The information pertaining different roles primarily serves to identify the enti
   **<dfn>key</dfn>**
   : A formatted value (authoritatively) representing one or more cryptographic keys of the entity.
 
-  <!-- **<dfn>assertion</dfn>**
-  : A formatted value (authoritatively) representing one or more verifiable claims about the entity. -->
+  <!--
+  **<dfn>assertion</dfn>**
+  : A formatted value (authoritatively) representing one or more verifiable claims about the entity.
+  -->
 
-  <!-- **<dfn>display</dfn>**
-  : A formatted value (informally) providing human-readable material representing the entity. -->
+  <!--
+  **<dfn>display</dfn>**
+  : A formatted value (informally) providing human-readable material representing the entity.
+  -->
 
-  <!-- **<dfn>link</dfn>**
-  : A formatted value (informally) linking to further information about the entity. -->
+  <!--
+  **<dfn>link</dfn>**
+  : A formatted value (informally) linking to further information about the entity.
+  -->
 
-<!-- #### Keys
-
+<!--
+#### Keys
   Usage iri
   JWK node
   Certificate node
   Thumbprint string
-   -->
+-->

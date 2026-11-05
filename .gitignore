@@ -1,6 +1,7 @@
 .venv/
 .vale/
 !.vale/config/
+.vscode/
 .quarto/
 *.quarto_ipynb
 *_files/
@@ -12,6 +13,7 @@
 *.log
 *.nq
 *.nt
+lib
 out
 output
 /lua

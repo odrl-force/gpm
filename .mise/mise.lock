@@ -34,6 +34,7 @@ url = "https://github.com/dashjoin/jsonata-cli/releases/download/v0.4/jsonata-cl
 url_api = "https://api.github.com/repos/dashjoin/jsonata-cli/releases/assets/140688574"
 
 [tools.jsonata."platforms.macos-x64"]
+checksum = "blake3:7580eaca318acc118a1c5213aa24cbd2e5c4fd53f8707a71b427ed47580c6914"
 url = "https://github.com/dashjoin/jsonata-cli/releases/download/v0.4/jsonata-cli-macos-latest.zip"
 url_api = "https://api.github.com/repos/dashjoin/jsonata-cli/releases/assets/140688579"
 
@@ -134,9 +135,24 @@ backend = "pipx:quarto-cli"
 specifiers = ["latest"]
 
 [[tools.tinytex]]
-version = "2026.05"
-backend = "asdf:tinytex"
+version = "latest"
+backend = "vfox:jdx/vfox-tinytex"
 specifiers = ["latest"]
+
+[tools.tinytex."platforms.linux-x64"]
+url = "https://github.com/rstudio/tinytex-releases/releases/download/vlatest/TinyTeX-vlatest.tar.gz"
+
+[tools.tinytex."platforms.linux-x64-musl"]
+url = "https://github.com/rstudio/tinytex-releases/releases/download/vlatest/TinyTeX-vlatest.tar.gz"
+
+[tools.tinytex."platforms.macos-arm64"]
+url = "https://github.com/rstudio/tinytex-releases/releases/download/vlatest/TinyTeX-vlatest.tgz"
+
+[tools.tinytex."platforms.macos-x64"]
+url = "https://github.com/rstudio/tinytex-releases/releases/download/vlatest/TinyTeX-vlatest.tgz"
+
+[tools.tinytex."platforms.windows-x64"]
+url = "https://github.com/rstudio/tinytex-releases/releases/download/vlatest/TinyTeX-vlatest.tar.gz"
 
 [[tools.treefmt]]
 version = "2.6.0"

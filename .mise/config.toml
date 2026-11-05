@@ -5,25 +5,15 @@ experimental = true
 disable_backends = ["asdf"]
 github.oauth_client_id = "Iv23liLU5VXPnQQ9ONos" # apps/dev-gpm
 
-[env]
-
-[deps.pip]
-auto = true
-
 [tool_alias]
 jfq = "npm:jfq"
 jsonata = "github:dashjoin/jsonata-cli"
 mustache = "aqua:cbroglie/mustache"
-treefmt = "aqua:numtide/treefmt"
 quarto = "pipx:quarto-cli"
 
 [tools]
-tinytex = "latest"
-pandoc = "latest"
-quarto = "latest"
-treefmt = "latest"
-vale = { version = "latest", postinstall = "vale sync" }
-uv = "latest"
-mustache = "latest"
 jfq = "latest"
 jsonata = "latest"
+mustache = "latest"
+quarto = { version = "latest", postinstall = "quarto install tinytex" }
+vale = { version = "latest", postinstall = "vale sync" }

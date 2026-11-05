@@ -118,81 +118,81 @@ For each (atomic) rule in an ODRL policy, its mapping MUST contain a GPM *rule*,
 A rule's properties are then mapped as follows.
 
 
-  #### `odrl:uid` (of a rule)
+#### `odrl:uid` (of a rule)
 
-  The `odrl:uid` property is defined as *optional* in ODRL. Its value is an IRI that identifies the rule.
+The `odrl:uid` property is defined as *optional* in ODRL. Its value is an IRI that identifies the rule.
 
-  **Mappings**:
+**Mappings**:
 
-  The mapping of an ODRL rule MUST have as *identifier* the value of the rule's `odrl:uid` property.
-
-
-  #### `odrl:action`
-
-  The `odrl:action` property is defined as *required* and *unique* in ODRL. Its value is (the IRI of) the ODRL action to which the rule pertains.
-
-  **Mappings**:
-
-  The mapping of an ODRL rule MUST have an *action*, the *class* of which is determined as follows.
-
-  - If the value of the `odrl:action` property is an IRI, it is this IRI.
-
-  - If the value of the `odrl:action` property is a node with an `rdf:value` field, it is the IRI value of this field.
+The mapping of an ODRL rule MUST have as *identifier* the value of the rule's `odrl:uid` property.
 
 
-  #### `odrl:target`
+#### `odrl:action`
 
-  The `odrl:target` property is defined as *optional* in ODRL. Its value is (the IRI of) the ODRL asset that is the target of the rule's action.
+The `odrl:action` property is defined as *required* and *unique* in ODRL. Its value is (the IRI of) the ODRL action to which the rule pertains.
 
-  **Mappings**:
+**Mappings**:
 
-  If an ODRL rule has an `odrl:target` property, the rule's mapping MUST have a *target*, the *identifier* of which is determined as follows.
+The mapping of an ODRL rule MUST have an *action*, the *class* of which is determined as follows.
 
-  - If the value of the `odrl:target` property is an IRI, it is this IRI.
+- If the value of the `odrl:action` property is an IRI, it is this IRI.
 
-  - If the value of the `odrl:target` property is a node with a `odrl:uid` field, it is the IRI value of this field.
-
-  <!-- - If the value of the `odrl:target` property is a node without a `odrl:uid` field, it is a newly minted blank node identifier. -->
+- If the value of the `odrl:action` property is a node with an `rdf:value` field, it is the IRI value of this field.
 
 
-  #### `odrl:obligation`, `odrl:remedy`, `odrl:consequence`
+#### `odrl:target`
 
-  The properties `odrl:obligation`, `odrl:remedy`, and `odrl:consequence` are defined as *optional*. Their values are (the IRIs of) other ODRL rules of the type `odrl:Duty`.
+The `odrl:target` property is defined as *optional* in ODRL. Its value is (the IRI of) the ODRL asset that is the target of the rule's action.
 
-  **Mappings**:
+**Mappings**:
 
-  ...
+If an ODRL rule has an `odrl:target` property, the rule's mapping MUST have a *target*, the *identifier* of which is determined as follows.
+
+- If the value of the `odrl:target` property is an IRI, it is this IRI.
+
+- If the value of the `odrl:target` property is a node with a `odrl:uid` field, it is the IRI value of this field.
+
+<!-- - If the value of the `odrl:target` property is a node without a `odrl:uid` field, it is a newly minted blank node identifier. -->
 
 
-  #### `odrl:constraint`
+#### `odrl:obligation`, `odrl:remedy`, `odrl:consequence`
 
-  ...
+The properties `odrl:obligation`, `odrl:remedy`, and `odrl:consequence` are defined as *optional*. Their values are (the IRIs of) other ODRL rules of the type `odrl:Duty`.
 
-  <!--
-  The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
+**Mappings**:
 
-  **Mappings**:
+...
 
-  `@type`
-  : REQUIRED. Constraint
 
-  `operator`
-  : REQUIRED. Operator
+#### `odrl:constraint`
 
-  `leftOperand`
-  : REQUIRED. LeftOperand
-  `rightOperand`
-  : REQUIRED. RightOperand
+...
 
-  `and`
-  : OPTIONAL. array[Constraint]
-  `andSequence`
-  : OPTIONAL. array[Constraint]
-  `or`
-  : OPTIONAL. array[Constraint]
-  `xone`
-  : OPTIONAL. array[Constraint]
+<!--
+The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
 
-  -->
+**Mappings**:
+
+`@type`
+: REQUIRED. Constraint
+
+`operator`
+: REQUIRED. Operator
+
+`leftOperand`
+: REQUIRED. LeftOperand
+`rightOperand`
+: REQUIRED. RightOperand
+
+`and`
+: OPTIONAL. array[Constraint]
+`andSequence`
+: OPTIONAL. array[Constraint]
+`or`
+: OPTIONAL. array[Constraint]
+`xone`
+: OPTIONAL. array[Constraint]
+
+-->
 
 ## Mapping GPM to ODRL {#mapping-to}

@@ -4,8 +4,8 @@
   - [OAuth 2.x profile](spec/profiles/oauth.html) (draft)
   - [UMA profile](spec/profiles/uma.html) (draft)
   - [GNAP profile](spec/profiles/gnap.html) (draft)
-  - [OIDC profile](spec/profiles/oidc.html) (draft)
-  - [OpenID profile](spec/profiles/openid.html) (draft)
+  <!-- - [OIDC profile](spec/profiles/oidc.html) (draft) -->
+  <!-- - [OpenID profile](spec/profiles/openid.html) (draft) -->
   - [ODRL profile](spec/profiles/odrl.html) (draft)
   - [Dataspaces profile](spec/profiles/dataspaces.html) (draft)
 - [Mapping examples](spec/index.html)

@@ -44,7 +44,7 @@ Two roles that are not explicitly distinguished by any specification, are the **
 
 ### Abstract syntax {-}
 
-The syntax for specifying the parties and agents involved in an authorization request (and the requested actions), as discussed above, is summarized in~[@tbl-roles]. Based on this information, we distinguish the following semantic aspects that can be communicated by (the union of) these formats.
+The syntax for specifying the parties and agents involved in an authorization request (and the requested actions), as discussed above, is summarized in <!--[@tbl-roles]--> ... Based on this information, we distinguish the following semantic aspects that can be communicated by (the union of) these formats.
 
 - The **subject**:
   - arbitrary assertions (`subject_token` with `subject_token_type`)
