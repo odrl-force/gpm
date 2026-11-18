@@ -63,42 +63,47 @@ state
 
 ### Token request {#map-token}
 
-UMA token requests are OAuth 2.0 token requests. Their mapping therefore depends on the GPM OAuth 2.x profile<!--, in particular for the (required) `grant_type` and (optional) `scope` properties-->.
+UMA token requests are OAuth 2.0 token requests. Their mapping therefore depends on the GPM OAuth 2.x profile.
 
-In addition, the requests can contain the following parameters, defined in *User-Managed Access Grant for OAuth 2.0*.
+An UMA token request maps to a single Policy, which *extends* the one resulting from applying the *ticket request* mapping to the parameters of the request corresponding to the value of the `ticket` property.
 
+The requests can contain the following parameters, defined in *User-Managed Access Grant for OAuth 2.0*.
 
 #### `ticket`
 
-The `ticket` property is required, with as value an AS-defined *unique string* handle, identifying a set of *request objects* defined in an earlier *ticket request*. the most recent permission ticket received by the client as part of this authorization process.
+The `ticket` property is *required*. Its value is a *unique string* within the scope of the AS, which is returned to the client -- by way of the RS -- in response to an earlier *ticket request*, and serves as a handle that identifies the latter's *request objects*.
 
-<!--
-#### `claim_token`
+**Mappings**:
 
-The `claim_token` property is defined by the User-Managed Access Grant for OAuth 2.0, as optional.
-: OPTIONAL \[always with `claim_token_format`]. A string containing directly pushed claim information in the indicated format.
+The `ticket` property of an UMA token request MUST be mapped to the request parameters of the request object identified by its value.
 
 
-#### `claim_token_format`
+#### `claim_token` \& `claim_token_format`
 
-The `claim_token_format` property is defined by the User-Managed Access Grant for OAuth 2.0, as optional.
-: OPTIONAL \[always with `claim_token`]. A string specifying the format of the claim token in which the client is directly pushing claims to the authorization server.
+The `claim_token` and `claim_token_format` properties are *optional*, but require each other when present. The value of the former is a string, representating claim information provided by the client; the value of the latter is a string, indicating the format of the former.
+
+**Mappings**:
+
+If an UMA request contains the `claim_token` and `claim_token_format` properties, the *recipient* of the mapping's *negotiate* block MUST have an *assertion* that has the value of the `claim_token_format` property as *datatype*, and the value of the `claim_token` property as literal value.
 
 
 #### `pct`
 
-The `pct` property is defined by the User-Managed Access Grant for OAuth 2.0, as optional.
-: OPTIONAL. The Persistent Claim Token \[previously returned by the authorization server] in order to optimize the process of seeking a new Requesting Party Token \[i.e., access token].
+The `pct` property is *optional*. Its value is a *unique string* within the scope of the AS, which is returned to the client in response to an earlier *token request*, and serves as a handle that identifies a *persistent claim token*, saved by the AS to optimize the process.
+
+**Mappings**:
+
+If an UMA request contains the `pct` property, then the parameters of the persistent claim token -- identified by the property's value -- MUST be added as *assertions* to the *recipient* of the mapping's *negotiate* block.
 
 
 #### `rpt`
 
-The `rpt` property is defined by the User-Managed Access Grant for OAuth 2.0, as optional.
-: OPTIONAL. An existing Requesting Party Token \[i.e., access token] (which MAY be expired) \[which] gives the authorization server the option of upgrading that Requesting Party Token \[i.e., access token] instead of issuing a new one. -->
+The `rpt` property is *optional*. Its value is a string, namely an existing *requesting party token* (i.e., access token) issued by the AS.^[The purpose of this property is to give the AS the option of upgrading the token, i.e., revoking the existing one and including its permissions in a newly issued one.]
 
 **Mappings**:
 
-An UMA token request maps to a single Policy, which *extends* the one resulting from applying the *ticket request* mapping to the parameters of the request corresponding to the value of the `ticket` property.
+If an UMA request contains the `rpt` property, then its value MUST be added as (the *value* of) an *assertion* of the *negotiation client* in the mapping, with `urn:example:gpm:fallback:rpt` as its class.
+
 
 <!-- TODO: integrate additional scope values -->
 

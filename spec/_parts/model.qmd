@@ -127,10 +127,9 @@ The information pertaining different roles primarily serves to identify the enti
   **<dfn>key</dfn>**
   : A formatted value (authoritatively) representing one or more cryptographic keys of the entity.
 
-  <!--
   **<dfn>assertion</dfn>**
   : A formatted value (authoritatively) representing one or more verifiable claims about the entity.
-  -->
+
 
   <!--
   **<dfn>display</dfn>**

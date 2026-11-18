@@ -12,11 +12,11 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - draft-ietf-oauth-v2-1
 
   - RFC 7521
-  <!-- - RFC 7523 -->
+  - RFC 7523
   - RFC 7636
   <!-- - RFC 8485 -->
-  <!-- - RFC 8628 -->
-  <!-- - RFC 8693 -->
+  - RFC 8628
+  - RFC 8693
   - RFC 8707
   - RFC 9101
   - RFC 9126
@@ -28,7 +28,6 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
 
   - @oauth-client-id-metadata-document
 
-  - @draft-ietf-oauth-transaction-tokens-07
   - @draft-ietf-oauth-identity-chaining
   <!-- - @draft-ietf-oauth-browser-based-apps -->
   <!-- - @draft-ietf-oauth-first-party-apps -->
@@ -147,7 +146,7 @@ The `client_id` property is defined in RFC 6749 as required -- at least as far a
 
 **Mappings**:
 
-If an OAuth 2.x request contains the `client_id` property, the *recipient* in its mapping MUST be an object with the value of the `client_id` property as *client*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+If an OAuth 2.x request contains the `client_id` property, the *negotiation client* in its mapping MUST be an object with the value of the `client_id` property as *identifier*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
 ### Authorization request parameters {#map-authz}
@@ -217,14 +216,17 @@ RFC 7636 defines two such methods, i.e., `S256` and `plain`, and specifies that 
 If an OAuth 2.x authorization request contains the `code_challenge_method` property, the *negotiate* object in the request's mapping MUST contain the property's value as *hash algorithm*.
 
 <!--
+#### `requested_expiry`
+
+The `requested_expiry` property is defined in RFC 8693 as *optional*. Its value is a positive integer, indicating the client's preferred `expires_in` value for the `auth_req_id` the server will return, which might influence the lifetime of the authentication request to improve user experience.
+
+**Mappings**:
+
+If an OAuth 2.x authorization request contains the `requested_expiry` property, ... -->
+
+<!--
 `dpop_jkt` (RFC 7636; RFC 9449)
 : RECOMMENDED. The JWK Thumbprint of the proof-of-possession public key using the SHA-256 hash function, which is the same value as used for the `jkt` confirmation method \[i.e., `cnf` in the access token] ... binding the authorization code issued to the client's proof-of-possession key \[in order to] enable end-to-end binding of the entire authorization flow.
-
-??? `delegation` (@draft-li-oauth-delegated-authorization)
-: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
-
-`auth_session` (@draft-ietf-oauth-first-party-apps)
-: OPTIONAL. \[A dynamic, opaque, client-bound value] the authorization server issues in order to be able to associate subsequent requests from the same client ... \[and] which the client is expected to include on any subsequent requests to the authorization challenge endpoint ... \[The client] must store \[it] beyond the issuance of the authorization code to be able to use it in future requests ... Including the `auth_session` parameter in the token response enables flows such as step-up authentication, so that the authorization server can restore the context of a previous session and prompt only for the needed step-up factors.
 
 `vtr` (RFC 8485)
 : OPTIONAL. A partial set of acceptable Vector of Trust values. The value of this field is a JSON array of strings, each string identifying an acceptable set of vector components. The component values within each vector are AND-ed together while the separate vectors are OR-ed together. Vector request values may omit components, indicating that any value is acceptable for that component category, including omission of that component in the response vector.
@@ -236,20 +238,17 @@ If an OAuth 2.x authorization request contains the `code_challenge_method` prope
 `max_auth_age` (sOpenID PAPE)
 : OPTIONAL. Maximum Authentication Age. Specifies the allowable elapsed time in seconds since the last time the End-User was actively authenticated by the OP. If the elapsed time is greater than this value, the OP MUST attempt to actively re-authenticate the End-User ... When `max_age` is used, the ID Token returned must include an `auth_time` Claim Value. Note that `max_age=0` is equivalent to `prompt=login`. (RFC 9470: This value indicates the allowable elapsed time in seconds since the last active authentication event associated with the access token. An active authentication event entails a user interacting with the authorization server in response to an authentication prompt.)
 
-`requested_expiry` (RFC 8693)
-: OPTIONAL. A positive integer allowing the client to request the `expires_in` value for the `auth_req_id` the server will return. The server MAY use this value to influence the lifetime of the authentication request and is encouraged to do so where it will improve the user experience. -->
+`auth_session` (@draft-ietf-oauth-first-party-apps)
+: OPTIONAL. \[A dynamic, opaque, client-bound value] the authorization server issues in order to be able to associate subsequent requests from the same client ... \[and] which the client is expected to include on any subsequent requests to the authorization challenge endpoint ... \[The client] must store \[it] beyond the issuance of the authorization code to be able to use it in future requests ... Including the `auth_session` parameter in the token response enables flows such as step-up authentication, so that the authorization server can restore the context of a previous session and prompt only for the needed step-up factors.
+
+??? `delegation` (@draft-li-oauth-delegated-authorization)
+: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
+-->
 
 
 ### Token request parameters {#map-token}
 
 The following additional parameters can occur in OAuth 2.x **token requests**. They MUST be processed together with the mappings defined in~[@map-common], resulting in a single Policy containing only `authorization` Rules.
-
-
-#### `grant_type`
-
-The `grant_type` property is defined in RFC 6749 as *required*.^[One exception to this is RFC 9201, for which the parameter is *optional*, and falls back to `client_credentials` as a default value.] Its value is a string, representing the type of authorization grant the client provides in this request, which determines further requirements the request needs to conform to.
-
-**Mappings**:
 
 
 #### `audience`
@@ -258,7 +257,7 @@ The `audience` property is defined in RFC 8693 (*OAuth 2.0 Token Exchange*) as r
 
 **Mappings**:
 
-If an OAuth 2.x request contains the `token` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed audience, such that the *provider* of the rule's *operation* is an object with as *id* the value of the `audience` property, prefixed with `urn:example:gpm:fallback:` if it is not a valid IRI.
+If an OAuth 2.x request contains the `audience` property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed audience, such that the *provider* of the rule's *operation* is an object with as *id* the value of the `audience` property, prefixed with `urn:example:gpm:fallback:` if it is not a valid IRI.
 
 
 #### `redirect_uri`
@@ -279,70 +278,100 @@ The `code_verifier` property is defined in RFC 7636 as *required*, and is taken 
 If an OAuth 2.x token request contains the `code_verifier` property, the *negotiate* object in the request's mapping MUST contain the property's value as *verifer*.
 
 
-#### `code`
+#### `grant_type`
+
+The `grant_type` property is defined in RFC 6749 as *required*.^[One exception to this is RFC 9201, for which the parameter is *optional*, and falls back to `client_credentials` as a default value.] Its value is a string, representing the type of authorization grant the client provides in this request, which determines further requirements the request needs to conform to.
+
+**Mappings**:
+
+The authorization grant provided in an OAuth 2.x request MUST be mapped to an *assertion* about the *negotiation client*, the *class* of which MUST be the value of the request's `grant_type` property, prefixed with `urn:example:gpm:fallback:` if it is not a valid IRI.
+
+
+##### `code`
 
 The `code` property is defined in RFC 6749 as *required* if the `grant_type` is `authorization_code`. Its value is a string, namely the authorization code the client has received from the AS in response to a successful authorization request.
 
 **Mappings**:
 
+For OAuth 2.x requests with `authorization_code` as `grant_type`, the *assertion* of the *negotiation client* in the mapping (cf. supra) MUST have as *value* the `code` provided by the request.
 
 
-#### `refresh_token`
+##### `refresh_token`
 
 The `refresh_token` property is defined in RFC 6749 as *required* if the `grant_type` is `refresh_token`. Its value is a string, namely the latest refresh token the client has received from the AS in response to a successful token request.
 
 **Mappings**:
 
+For OAuth 2.x requests with `refresh_token` as `grant_type`, the *assertion* of the *negotiation client* in the mapping (cf. supra) MUST have as *value* the `refresh_token` provided by the request.
 
-#### `client_secret`
+
+##### `client_secret`
 
 The `client_secret` property is defined in RFC 6749 as *required* if the `grant_type` is `client_credentials`. Its value is a secret string, which the client provides as a password to authenticate itself with.
 
 **Mappings**:
 
+For OAuth 2.x requests with `client_credentials` as `grant_type`, the *assertion* of the *negotiation client* in the mapping (cf. supra) MUST have as *value* the `client_secret` provided by the request.
+
+
+##### `device_code`
+
+The `device_code` property is defined in RFC 8628 as *required*, with the `grant_type` being `device_code`. Its value is a secret string, which the client provides as a *device verification code*, received during the device authorization flow.
+
+**Mappings**:
+
+For OAuth 2.x requests with `device_code` as `grant_type`, the *assertion* of the *negotiation client* in the mapping (cf. supra) MUST have as *value* the `device_code` provided by the request.
+
+
+##### `assertion`
+
+The `assertion` property is defined in RFC 7521 as *required* when using assertions as authorization grants, with the `grant_type` property indicating its serialization. Its value is the assertion provided as authorization grant, in the indicated serialization. In particular, in RFC 7523, the `grant_type` needs to be `urn:ietf:params:oauth:grant-type:jwt-bearer`, with the assertion being a JSON Web Token (JWT).
+
+**Mappings**:
+
+For OAuth 2.x requests containing an `assertion` property, the *assertion* of the *negotiation client* in the mapping (cf. supra) MUST have as *value* the `assertion` provided by the request.
+
+
+#### `client_assertion` \& `client_assertion_type`
+
+The `client_assertion` and `client_assertion_type` properties are defined in RFC 7521 as *required* when using assertions for client authentication. The value of the former is an assertion provided as client authentication; the value of the latter is an absolute URI, indicating the former's serialization. In particular, in RFC 7523, the `client_assertion_type` needs to be `urn:ietf:params:oauth:grant-type:jwt-bearer`, in which case the value of `client_assertion` needs to be a JSON Web Token (JWT).
+
+**Mappings**:
+
+For OAuth 2.x requests containing the `client_assertion` and `client_assertion_type` properties, an additional *assertion* MUST be added to the *negotiation client* in the mapping MUST have as *value* the value of the former, and as *class* the value of the latter.
+
+
+#### `subject_token` \& `subject_token_type`
+
+The `subject_token` and `subject_token_type` properties are defined in RFC 8693 as *required*. The value of the former is a token that represents the identity of the *subject party* -- on whose behalf the authorization request is being made, an on whose behalf the requested token will be used; the value of the latter is a URI, indicating the serialization of the former.
+
+**Mappings**:
+
+For OAuth 2.x requests containing the `subject_token` and `subject_token_type` properties, the *consumer* of each *rule* in its mapping MUST contain an *assertion*, the *value* of which is the value of the former, and the *class* of which the value of the latter.
+
+
+#### `actor_token` \& `actor_token_type`
+
+The `actor_token` and `actor_token_type` properties are defined in RFC 8693 as *optional*. The value of the former is a token that represents the identity of the *acting party* -- who will be authorized to use the requested token to act on behalf of the subject; the value of the latter is a URI, indicating the serialization of the former.
+
+**Mappings**:
+
+For OAuth 2.x requests containing the `actor_token` and `actor_token_type` properties, the *consumer* of each *rule* in its mapping MUST contain an *assertion*, the *value* of which is the value of the former, and the *class* of which the value of the latter.
+
+<!--
+#### `requested_token_type`
+
+The `requested_token_type` property is defined in RFC 8693 as *optional*.^[It is proposed to be required in the drafts of @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-transaction-tokens.] Its value is a URI, indicating the type (i.e., serialization and/or intended use) of the token being requested.
+
+**Mappings**:
+
+For OAuth 2.x requests containing a `requested_token_type` property, ... -->
+<!-- and `issued_token_type` in response -->
 
 <!--
 
-`assertion` (RFC 7521)
-: REQUIRED \[for assertions as authorization grants]. The assertion being used as an authorization grant. Specific serialization of the assertion is defined by profile documents. (RFC 7523: The value of the `client_assertion` parameter must contain a single JWT.)
-
-`client_assertion` (RFC 7521; RFC 7523)
-: REQUIRED \[for assertions as client authentication]. The assertion being used to authenticate the client. Specific serialization of the assertion is defined by profile documents. (RFC 7523: The value of the `client_assertion` parameter contains a single JWT.)
-
-`client_assertion_type` (RFC 7521)
-: REQUIRED \[for assertions as client authentication]. The format of the assertion as defined by the authorization server.  The value will be an absolute URI.
-
-`device_code` (RFC 8628)
-: REQUIRED \[as device authorization grant].  The device verification code, `device_code` from the device authorization response.
-
-`requested_token_type` (RFC 8693)
-: OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-transaction-tokens-07]. An identifier ... for the type of the requested security token.
-
-`actor_token` (RFC 8693)
-: OPTIONAL \[with `actor_token_type`]. A security token that represents the identity of the acting party. Typically, this will be the party that is authorized to use the requested security token and act on behalf of the subject.
-
-`actor_token_type` (RFC 8693)
-: OPTIONAL \[with `actor_token_type`]. An identifier ... that indicates the type of the security token in the `actor_token` parameter.
-
-`subject_token` (RFC 8693)
-: REQUIRED. A security token that represents the identity of the party on behalf of whom the request is being made. Typically, the subject of this token will be the subject of the security token issued in response to the request.
-
-`subject_token_type` (RFC 8693)
-: REQUIRED. An identifier ... that indicates the type of the security token in the `subject_token` parameter.
-
-`delegation` (@draft-li-oauth-delegated-authorization)
-: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
-
-`delegation_key` (@draft-li-oauth-delegated-authorization)
-: REQUIRED \[for delegation token requests]. The value of the delegation key \[e.g. a public key or shared secret].
-
-`request_context`
-: RECOMMENDED \[for transaction token requests]. A JSON object which represents the context of this transaction.
-
-`request_details`
-: RECOMMENDED \[for transaction token requests]. A JSON object which contains additional details about the request ... \[that] the requester would like to pass to the TTS \[e.g., API parameters, authorization criteria]. The TTS uses this data along with other information at its disposal to construct the `txct` JSON object (if required).
-
 `vtr` (RFC 8485)
+
 
 `ace_profile` (RFC 9200)
 : OPTIONAL. that \[the client] wants the AS to include the `ace_profile` parameter in the response. (Profiles define the communication protocol and the communication security protocol between the client and the RS. The security protocol must provide encryption, integrity, and replay protection, \[as well as] a binding between requests and responses, \[and] a list of allowed proof-of-possession methods if they support proof-of-possession tokens.)
@@ -354,7 +383,19 @@ The `client_secret` property is defined in RFC 6749 as *required* if the `grant_
 : REQUIRED if the RS provided a client-nonce in the AS Request Creation Hints message ... It must copy the value from the `cnonce` parameter in the AS Request Creation Hints.
 
 
-(((Token type identifiers are URIs ... \[used] as the value to describe the token in question [e.g., `requested_token_type`, `subject_token_type`, `actor_token_type`, `issued_token_type`] ... Token exchange can work with both tokens issued by other parties and tokens from the given authorization server. For the former, the token type identifier indicates the syntax (e.g., JWT or SAML 2.0) so the authorization server can parse it; for the latter, it indicates what the given authorization server issued it for (e.g., `access_token` or `refresh_token`).)))
+
+`delegation` (@draft-li-oauth-delegated-authorization)
+: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
+
+`delegation_key` (@draft-li-oauth-delegated-authorization)
+: REQUIRED \[for delegation token requests]. The value of the delegation key \[e.g. a public key or shared secret].
+
+`request_context` (@draft-ietf-oauth-transaction-tokens)
+: RECOMMENDED \[for transaction token requests]. A JSON object which represents the context of this transaction.
+
+`request_details` (@draft-ietf-oauth-transaction-tokens)
+: RECOMMENDED \[for transaction token requests]. A JSON object which contains additional details about the request ... \[that] the requester would like to pass to the TTS \[e.g., API parameters, authorization criteria]. The TTS uses this data along with other information at its disposal to construct the `txct` JSON object (if required).
+
 -->
 
 ## Mapping GPM to OAuth 2.x {#mapping-to}
