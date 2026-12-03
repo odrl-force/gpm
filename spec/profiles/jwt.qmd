@@ -27,7 +27,7 @@ alg
 : RECOMMENDED \[REQUIRED in RFC 7523 and @draft-ietf-oauth-identity-assertion-authz-grant; @openid-heart]. An array of case-sensitive strings, each containing a `StringOrURI` value (\[or], when the JWT has one audience ... a single case-sensitive string containing a `StringOrURI` value) ... \[that] identifies the recipients that the JWT \[i.e., Request Object] is intended for. (RFC 7523: For the authorization grant, the client is responsible for ensuring that the audience of the JWT assertion is appropriate for the authorization server to which it is sent \[e.g. its issuer identifier or its token endpoint URL]; for client authentication ... \[the client] must use the issuer identifier of the authorization server as its sole value ... There must be no value other than the issuer identifier of the intended authorization server used as the audience of the JWT; this includes that the token endpoint URL of the authorization server must not be used as an audience value.)
 
 `sub` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, @draft-ietf-oauth-identity-assertion-authz-grant, and @draft-ietf-oauth-attestation-based-client-auth; @openid-federation-connect-1_1@openid-heart)
-: OPTIONAL \[REQUIRED in RFC 7523 and @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-attestation-based-client-auth; @openid-heart]. A case-sensitive string containing a `StringOrURI` value \[that] identifies the principal that is the subject of the JWT \[i.e., Request Object] ...  The subject value must ... be locally unique in the context of the issuer or be globally unique. (RFC 7523: For client authentication, the subject must be the `client_id` of the OAuth client; for the authorization grant, the subject typically identifies an authorized accessor for which the access token is being requested (i.e., the resource owner or an authorized delegate), but in some cases, may be a pseudonymous identifier or other value denoting an anonymous user.) (@draft-ietf-oauth-identity-assertion-authz-grant: The subject identifier ... of the resource owner at the Resource Authorization Server) (@draft-ietf-oauth-attestation-based-client-auth: The sub (subject) claim MUST specify `client_id` value of the OAuth Client.) (@openid-federation-connect-1_1: must not be present \[since] this prevents reuse of the statement for `private_key_jwt` client authentication.) (@openid-sharedsignals-framework-1_0: Must not be present)
+: OPTIONAL \[REQUIRED in RFC 7523 and @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-attestation-based-client-auth; @openid-heart]. A case-sensitive string containing a `StringOrURI` value \[that] identifies the principal that is the subject of the JWT \[i.e., Request Object] ... The subject value must ... be locally unique in the context of the issuer or be globally unique. (RFC 7523: For client authentication, the subject must be the `client_id` of the OAuth client; for the authorization grant, the subject typically identifies an authorized accessor for which the access token is being requested (i.e., the resource owner or an authorized delegate), but in some cases, may be a pseudonymous identifier or other value denoting an anonymous user.) (@draft-ietf-oauth-identity-assertion-authz-grant: The subject identifier ... of the resource owner at the Resource Authorization Server) (@draft-ietf-oauth-attestation-based-client-auth: The sub (subject) claim MUST specify `client_id` value of the OAuth Client.) (@openid-federation-connect-1_1: must not be present \[since] this prevents reuse of the statement for `private_key_jwt` client authentication.) (@openid-sharedsignals-framework-1_0: Must not be present)
 
 `iat` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, and @draft-ietf-oauth-identity-assertion-authz-grant; @openid-federation-connect-1_1)
 : OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant)]. A number containing a `NumericDate` value ... \[that] identifies the time at which the JWT \[i.e., Request Object] was issued.
@@ -39,7 +39,7 @@ alg
 : OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-attestation-based-client-auth)]. A number containing a `NumericDate` value ... \[that] identifies the time before which the JWT \[i.e., Request Object] must not be accepted for processing.
 
 `jti` (RFC 9101; from RFC 7519; also see RFC 7521, RFC 7523, and @draft-ietf-oauth-identity-assertion-authz-grant; @openid-federation-connect-1_1)
-: OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant)]. A case-sensitive string \[that] provides a unique identifier for the JWT \[i.e., Request Object] /[to prevent the JWT from being replayed]. The identifier value must be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different data object; if the application uses multiple issuers, collisions must be prevented among values produced by different issuers as well.
+: OPTIONAL \[REQUIRED in @draft-ietf-oauth-identity-assertion-authz-grant)]. A case-sensitive string \[that] provides a unique identifier for the JWT \[i.e., Request Object] \[to prevent the JWT from being replayed]. The identifier value must be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different data object; if the application uses multiple issuers, collisions must be prevented among values produced by different issuers as well.
 
 `cnf` (@draft-ietf-oauth-attestation-based-client-auth; from RFC 7800)
 : REQUIRED. The `cnf` (confirmation) claim ... that is used by the Client Instance to generate the Client Attestation PoP JWT for client authentication with an authorization server. The key MUST be expressed using the `jwk` representation.
@@ -105,7 +105,7 @@ OPTIONAL \[REQUIRED in implicit or hybrid flows]. Code hash value. Its value is 
 : RECOMMENDED. \[A value set by the transmitter, which] must be unique to the underlying event that caused the transmitter to generate the Security Event Token (SET) \[but may be] the same value in the `txn` claim across different Security Event Tokens (SETs), such as session revoked and credential change, to indicate that the SETs originated from the same underlying cause or reason.
 
 `events` (@openid-sharedsignals-framework-1_0)
-: REQUIRED. \[A JSON array containing] only one event. Multiple event type URIs are permitted only if they are alternative URIs defining the exact same event type. The type of the event is specified by the key in the value of the events claim. The value of this field is the event object.
+: REQUIRED. \[A JSON array containing] only one event. Multiple event type URIs are permitted only if they are alternative URIs defining the (exact) same event type. The type of the event is specified by the key in the value of the events claim. The value of this field is the event object.
 
 
 
@@ -171,10 +171,43 @@ This specification defines a set of standard Claims ... Human-readable Claim Val
   : True if the End-User's phone number has been verified \[i.e.] the OP took affirmative steps to ensure that this phone number was controlled by the End-User at the time the verification was performed.
 
   `address` (JSON)
-  : object 	End-User's preferred postal address. The value of the address member is a JSON [RFC8259] structure containing some or all of the members \[below]. Implementations may return only a subset of the fields of an address.
+  : object 	End-User's preferred postal address. The value of the address member is a JSON (RFC 8259) structure containing some or all of the members \[below]. Implementations may return only a subset of the fields of an address.
 
     `formatted`
     : Full mailing address, formatted for display or use on a mailing label. This field may contain multiple lines, separated by newlines ... represented either as a carriage return/line feed pair ("\\r\\n") or as a single line feed character ("\\n").
+
+
+
+
+JWT ??
+
+
+(@openid-connect-core-1_0: Three representations of Claim Values are defined by this specification: Normal Claims ... that are directly asserted by the OpenID Provider; Aggregated Claims ... that are asserted by a Claims Provider other than the OpenID Provider but are returned by OpenID Provider; Distributed Claims ... that are asserted by a Claims Provider other than the OpenID Provider but are returned as references by the OpenID Provider. Normal Claims must be supported. Support for Aggregated Claims and Distributed Claims is optional ... Normal Claims are represented as members in a JSON object. The Claim Name is the member name and the Claim Value is the member value ... Aggregated and distributed Claims are represented by using special `_claim_names` and `_claim_sources` members of the JSON object containing the Claims.)
+
+`_claim_names` (OIDC)
+: OPTIONAL. JSON object whose member names are the Claim Names for the Aggregated and Distributed Claims. The member values are references to the member names in the `_claim_sources` member from which the actual Claim Values can be retrieved.
+
+`_claim_sources` (OIDC)
+: OPTIONAL. JSON object whose member names are referenced by the member values of the `_claim_names` member. The member values contain sets of Aggregated Claims or reference locations for Distributed Claims. The member values can have one of the following formats depending on whether it is providing Aggregated or Distributed Claims:
+
+  - Aggregated Claims: \[A] JSON object that must contain the `JWT` member ... Other members may be present.
+
+    `JWT`
+    : REQUIRED. A JWT that must contain all the Claims in the `_claim_names` object that references the corresponding `_claim_sources` member.
+
+  - Distributed Claims: \[A] JSON object that contains the following members and values.
+
+    `endpoint`
+    : REQUIRED. \[An] OAuth 2.0 resource endpoint \[URL] from which the associated Claim can be retrieved ... as a JWT. (@openid-connect-4-identity-assurance: The URL that is the value of the endpoint element in any distributed `_claim_source` sub-element shall use the `https` URI scheme and the JWT returned should not be accessible via any other URI scheme.)
+
+    `access_token`
+    : OPTIONAL. \[An] access token enabling retrieval of the Claims from the endpoint URL by using the OAuth 2.0 Bearer Token Usage \[RFC6750] protocol. Claims should be requested using the Authorization Request header field and Claims Providers must support this method. If the Access Token is not available, RPs may need to retrieve the Access Token out of band or use an Access Token that was pre-negotiated between the Claims Provider and RP, or the Claims Provider may reauthenticate the End-User and/or reauthorize the RP.
+
+  A `sub` (subject) Claim should not be returned from the Claims Provider \[or contained in the JWT] unless its value is an identifier for the End-User at the Claims Provider (and not for the OpenID Provider or another party). An `iss` (issuer) Claim should be included in any JWT issued by a Claims Provider so that the Claims Provider's keys can be retrieved for signature validation of the JWT. (@openid-connect-4-identity-assurance: For aggregated or distributed claims, every assertion provided by the external claims source shall contain: a `typ` header parameter with the value `provided-claims+jwt`, an `iss` claim identifying the claims source, a `sub` claim identifying the end-user in the context of the claim source, and a `verified_claims` element containing one or more `verified_claims` objects. To ensure that assertions cannot be confused with OpenID Connect ID Tokens, assertions shall not contain: an `exp` claim, or an `aud` claim.)
+
+`verified_claims` (@openid-connect-4-identity-assurance-1_0; cf. request)
+: OPTIONAL. \[An] element in an aggregated or distributed claims object \[which has] one of the following forms: a JSON string referring to a certain claim source (as defined in OpenID); a JSON array of strings referring to the different claim sources; a JSON object composed of sub-elements formatted with the syntax as defined for requesting `verified_claims` where the name of each object is a name for the respective claim source. Every such named object contains sub-objects called `claims` and `verification` expressing data provided by the respective claims source. This allows the RP to look ahead before it actually requests distributed claims in order to prevent extra time, cost, data collisions, etc. caused by these requests. -->
+
 
     `street_address`
     : Full street address component ... This field may contain multiple lines, separated by newlines ... represented either as a carriage return/line feed pair ("\\r\\n") or as a single line feed character ("\\n").
