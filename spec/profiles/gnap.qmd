@@ -36,7 +36,7 @@ GNAP defines the following properties that can occur in an access token object.
 
 The `access` property is *required* to obtain an access token. Its value is either a JSON object conforming to the structure of the `authorization_details` property of RFC9396 (*OAuth 2.0 Rich Authorization Requests*); or a JSON array, consisting of such objects, or strings, or both.
 
-**Mappings**:
+**Mapping**:
 
 These objects MUST be processed in accordance with the GPM profile for OAuth 2.x. In the case of strings, the elements need to be interpreted as authorization details objects with the string's value as type, and no other explicit fields, which must be processed in the same way.
 
@@ -45,7 +45,7 @@ These objects MUST be processed in accordance with the GPM profile for OAuth 2.x
 
 The `label` property is required as soon as multiple tokens are requested. Its value is a client-defined *unique string* handle for the corresponding resulting access token.
 
-**Mappings**:
+**Mapping**:
 
 The *identifier* of each Policy MUST be set to the value of the `label` property of the corresponding `access_token` object -- prefixed with the client identifier if the value is not a valid IRI. If the request consists of a single Policy, and no `label` is given, an identifier SHOULD be minted.
 
@@ -54,9 +54,9 @@ The *identifier* of each Policy MUST be set to the value of the `label` property
 
 The `flags` property is optional. Its value is an array of strings, which represent attributes or behavior required of the corresponding access token.
 
-**Mappings**:
+**Mapping**:
 
-For each string in the `flags` array of an `access_token` object, a *type* MUST be added to the corresponding Policy, prefixed with `urn:example:gpm:fallback:` if the string is not a valid IRI.
+For each string in the `flags` array of an `access_token` object, a *class* MUST be added to the corresponding Policy, prefixed with `urn:example:gpm:fallback:` if the string is not a valid IRI.
 
 <!--
 
@@ -69,21 +69,21 @@ The `subject` block is *required* to directly obtain identity information about 
 
 The `sub_id_formats` property is *required* to obtain *identifiers* of the end-user. Its value is an array of strings, representing the expected \[RFC 9493] *Subject Identifier format(s)*.
 
-**Mappings**:
+**Mapping**:
 
 
 #### `assertion_formats`
 
 The `assertion_formats` property is *required* to obtain *assertions* about the end-user. Its value is an array of strings, representing the expected *assertion format(s)*; e.g., `id_token`, `saml2`.
 
-**Mappings**:
+**Mapping**:
 
 
 #### `sub_ids`
 
 The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing known \[RFC 9493] Subject Identifiers of the (single) end-user about which additional information is being requested.
 
-**Mappings**:
+**Mapping**:
 
 -->
 
@@ -91,7 +91,7 @@ The `sub_ids` property is *optional*. Its value is an array of JSON objects, rep
 
 The `client` block is *required*. Its value is either a string or a JSON object, which describes the client application (instance) that is making the authorization request.
 
-**Mappings**:
+**Mapping**:
 
   - If the value of the `client` property of a GNAP request is a string, it MUST be used to identify a previously registered client instance. If this identification succeeds, the *client* of the request's mapping MUST be the identified instance. Otherwise, the request MUST fail.
 
@@ -102,7 +102,7 @@ The `client` block is *required*. Its value is either a string or a JSON object,
 
 The `key` property is *required*. Its value is either a *key object*, or a string referencing one, which represents the public key that the client will use during this interaction. The key object contains the following fields.
 
-**Mappings**:
+**Mapping**:
 
 The *key* of the *client* of the *recipient* in the mapping of a GNAP request MUST be the key identified by the value of the request's `key` property.
 
@@ -118,7 +118,7 @@ GNAP defines the following methods:
   - `jwsd` (string) for detached JWS signature headers;
   - `jws` (string) for attached JWS Payloads.
 
-**Mappings**:
+**Mapping**:
 
 The *usage* of the *key* in the mapping of a GNAP request MUST be the value of the `proof` field of the request's `client` block, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
@@ -127,7 +127,7 @@ The *usage* of the *key* in the mapping of a GNAP request MUST be the value of t
 
 The `jwk` field is *optional*. Its value is a JSON object, representing the public key as a JSON Web Key (JWK), the `alg` value of which cannot be `none`.
 
-**Mappings**:
+**Mapping**:
 
 If the `key` property of a GNAP request's `client` block contains a `jwk` field, the corresponding *key* in the request's mapping MUST contain a *jwk*, the value of which is that of the field.
 
@@ -136,16 +136,16 @@ If the `key` property of a GNAP request's `client` block contains a `jwk` field,
 
 The `cert` field is *optional*. Its value is a string, representing the certificate used to sign the request, serialized as a Privacy-Enhanced Mail (PEM) value with optional header, footer, and internal whitespace.
 
-**Mappings**:
+**Mapping**:
 
 If the `key` property of a GNAP request's `client` block contains a `cert` field, the corresponding *key* in the request's mapping MUST contain a *certificate*, the value of which is that of the field's.
 
 
 ##### `cert#S256`
 
-The `cert#S256` field is *optional* . Its value is a string, representing the thumbprint of certificate used to sign the request, serialized per MTLS for OAuth [RFC8705], in base64url encoding.
+The `cert#S256` field is *optional*. Its value is a string, representing the thumbprint of certificate used to sign the request, serialized per MTLS for OAuth (RFC 8705), in base64url encoding.
 
-**Mappings**:
+**Mapping**:
 
 If the `key` property of a GNAP request's `client` block contains a `cert#S256` field, the corresponding *key* in the request's mapping MUST contain a *thumbprint*, the value of which is that of the field's.
 
@@ -155,14 +155,14 @@ If the `key` property of a GNAP request's `client` block contains a `cert#S256` 
 
 The `class_id` field is *optional*. Its value is a string, representing the software of which this client is an instance.
 
-**Mappings**:
+**Mapping**:
 
 
 #### `display`
 
 The `display` field is *optional*. Its value is a JSON object, containing additional information, which the AS can display as human-readable representation(s) of the client during this interaction.
 
-**Mappings**:
+**Mapping**:
 
     `name`
     : RECOMMENDED. Display name \[string] of the client software.
@@ -183,7 +183,7 @@ The `user` block is *optional*. Its value is either a string or a JSON object, w
 
 The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing the \[RFC 9493] *Subject Identifier(s)* of the end user.
 
-**Mappings**:
+**Mapping**:
 
 If a GNAP request contains a `user` block with a `sub_ids` array, then for each of its elements, the *recipient* of the mapping's *negotiate* block MUST have an *identifier* that has the value of the element's `format` field as *class*, and the element's remaining properties as additional parameters.
 
@@ -192,7 +192,7 @@ If a GNAP request contains a `user` block with a `sub_ids` array, then for each 
 
 The `assertions` property is *optional*. Its value is an array of JSON objects, representing (verifiable) *assertions* about the end-user, as pairs of `format` and `value` fields, of which the latter is a representation of the assertion -- serialized as a JSON string -- and the former a string that indicates the representation's structure.
 
-**Mappings**:
+**Mapping**:
 
 If a GNAP request contains a `user` block with an `assertions` array, then for each of its elements, the *recipient* of the mapping's *negotiate* block MUST have an *assertion* that has the value of the element's `format` field as *datatype*, and the element's `value` as literal value.
 
@@ -211,7 +211,7 @@ The `interact` block is *required* if interaction is supported. Its value is a J
 
 The `start` property is *required*. Its value is a JSON array of strings, objects, or both, which indicate the modes and parameters supported by the client application to *start* the interaction. It includes the following field, which in turn determines which additional parameters are needed (if any).
 
-**Mappings**:
+**Mapping**:
 
 The `start` property of a GNAP request MUST be mapped according to the following subsections.
 
@@ -222,7 +222,7 @@ The `mode` field is *required*. Its value is a string, representing one of the m
 
 The GNAP specification defines the following start modes: `redirect`, `app`, `user_code`, `user_code_uri`.
 
-**Mappings**:
+**Mapping**:
 
 The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `mode` field as *interaction method*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
@@ -231,7 +231,7 @@ The *negotiate* object in the mapping of a GNAP request MUST contain the value o
 
 The `finish` property is *optional*. Its value is a JSON object, indicating the mode and parameters supported by the client application to receive an indication that interaction has *finished*. It includes the following fields.
 
-**Mappings**:
+**Mapping**:
 
 If the `interact` block of a GNAP request contains the `finish` property, its fields MUST be mapped according to the following subsections.
 
@@ -242,7 +242,7 @@ The `method` field is *required*. Its value is a string, indicating the *callbac
 
 The GNAP specification defines the following methods: `redirect`, `push`.
 
-**Mappings**:
+**Mapping**:
 
 The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `method` field as *notification method*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI
 
@@ -251,7 +251,7 @@ The *negotiate* object in the mapping of a GNAP request MUST contain the value o
 
 The `uri` field is *required* if the `method` is `redirect` or `push`. Its value is a string that is an absolute URI without a fragment component, which the AS will use to signal the client instance that interaction has finished.
 
-**Mappings**:
+**Mapping**:
 
 The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `uri` field as *notification uri*.
 
@@ -260,7 +260,7 @@ The *negotiate* object in the mapping of a GNAP request MUST contain the value o
 
 The `nonce` field is *required*. Its value is a string of ASCII characters that is unique and unguessable within the context of the AS, which will be used to calculate the `hash` parameter used in the callback.
 
-**Mappings**:
+**Mapping**:
 
 The *negotiate* object in the mapping of a GNAP request MUST contain the value of the `nonce` field as *nonce*.
 
@@ -271,7 +271,7 @@ The `hash_method` field is *optional*. Its value is a string, representing the h
 
 The GNAP specification defines the default value to be `sha-256`.
 
-**Mappings**:
+**Mapping**:
 
 If the `interact` object of a GNAP request contains the `hash_method` field, the *negotiate* object in the request's mapping MUST contain the field's value as *hash algorithm*.
 
@@ -281,15 +281,15 @@ If the `interact` object of a GNAP request contains the `hash_method` field, the
 
 The `hints` property is *optional*. Its value is a JSON object, providing additional information concerning the interaction process. It can include the following field.
 
-**Mappings**:
+**Mapping**:
 
 
 ##### `ui_locales`
 
 The `ui_locales` field is *optional*. Its value is an array of strings, indicating the end-user's preferred locales for the interaction.
 
-**Mappings**:
+**Mapping**:
 -->
 
 
-## Mapping GPM to GNAP {#mapping-to}
+<!-- ## Mapping GPM to GNAP {#mapping-to} -->

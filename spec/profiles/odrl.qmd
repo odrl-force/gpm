@@ -42,7 +42,7 @@ The mapping of the original ODRL policy MUST then be a single GPM Request, conta
 
 The `@type` property ...
 
-**Mappings**:
+**Mapping**:
 
 The `@type` property of an ODRL policy is ignored in its GPM mapping.
 -->
@@ -50,7 +50,7 @@ The `@type` property of an ODRL policy is ignored in its GPM mapping.
 #### `@id`
 The `@id` property ...
 
-**Mappings**:
+**Mapping**:
 
 The `@id` property of an ODRL policy is ignored in its GPM mapping.
 -->
@@ -70,18 +70,18 @@ The `@id` property of an ODRL policy is ignored in its GPM mapping.
 
 The `odrl:uid` property is defined as *required* in ODRL. Its value is an IRI that identifies the policy.
 
-**Mappings**:
+**Mapping**:
 
 The mapping of an ODRL policy MUST have as *identifier* the value of the policy's `odrl:uid` property.
 
-<!-- ISSUE: this clashes if the original policy is split; perhaps take this as the overal request identifier instead, or add a standardized distinction for each policy -->
+<!-- ISSUE: this clashes if the original policy is split; perhaps take this as the overall request identifier instead, or add a standardized distinction for each policy -->
 
 
 #### `odrl:assigner`
 
 The `odrl:assigner` property is defined as *required* for offers, but as *optional* for requests in ODRL. Its value is (the IRI of) the ODRL party that is issuing the rules.
 
-**Mappings**:
+**Mapping**:
 
 If an ODRL policy has an `odrl:assigner` property, the policy's mapping MUST have an *owner*, the *identifier* of which is determined as follows.
 
@@ -96,7 +96,7 @@ If an ODRL policy has an `odrl:assigner` property, the policy's mapping MUST hav
 
 The `odrl:assignee` property is defined as *required* for requests, and as *optional* for offers in ODRL. Its value is (the IRI of) the ODRL party that is the recipient of the rules.
 
-**Mappings**:
+**Mapping**:
 
 If an ODRL policy has an `odrl:assignee` property, the policy's mapping MUST have a *user*, the *identifier* of which is determined as follows.
 
@@ -111,7 +111,7 @@ If an ODRL policy has an `odrl:assignee` property, the policy's mapping MUST hav
 
 The properties `odrl:permission`, `odrl:duty`, and `odrl:prohibition` are defined in ODRL; at least one of them is *required* in an ODRL policy. Their values are the (IRIs of) ODRL rules to which the policy pertains.
 
-**Mappings**:
+**Mapping**:
 
 For each (atomic) rule in an ODRL policy, its mapping MUST contain a GPM *rule*, the *class* of which is the class IRI corresponding to the property that links the policy to the rule: `odrl:Permission` for `odrl:permission`, `odrl:Duty` for `odrl:duty`, and `odrl:Prohibition` for `odrl:prohibition`.
 
@@ -122,7 +122,7 @@ A rule's properties are then mapped as follows.
 
 The `odrl:uid` property is defined as *optional* in ODRL. Its value is an IRI that identifies the rule.
 
-**Mappings**:
+**Mapping**:
 
 The mapping of an ODRL rule MUST have as *identifier* the value of the rule's `odrl:uid` property.
 
@@ -131,7 +131,7 @@ The mapping of an ODRL rule MUST have as *identifier* the value of the rule's `o
 
 The `odrl:action` property is defined as *required* and *unique* in ODRL. Its value is (the IRI of) the ODRL action to which the rule pertains.
 
-**Mappings**:
+**Mapping**:
 
 The mapping of an ODRL rule MUST have an *action*, the *class* of which is determined as follows.
 
@@ -144,7 +144,7 @@ The mapping of an ODRL rule MUST have an *action*, the *class* of which is deter
 
 The `odrl:target` property is defined as *optional* in ODRL. Its value is (the IRI of) the ODRL asset that is the target of the rule's action.
 
-**Mappings**:
+**Mapping**:
 
 If an ODRL rule has an `odrl:target` property, the rule's mapping MUST have a *target*, the *identifier* of which is determined as follows.
 
@@ -159,7 +159,7 @@ If an ODRL rule has an `odrl:target` property, the rule's mapping MUST have a *t
 
 The properties `odrl:obligation`, `odrl:remedy`, and `odrl:consequence` are defined as *optional*. Their values are (the IRIs of) other ODRL rules of the type `odrl:Duty`.
 
-**Mappings**:
+**Mapping**:
 
 ...
 
@@ -171,7 +171,7 @@ The properties `odrl:obligation`, `odrl:remedy`, and `odrl:consequence` are defi
 <!--
 The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
 
-**Mappings**:
+**Mapping**:
 
 `@type`
 : REQUIRED. Constraint
@@ -195,4 +195,4 @@ The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containi
 
 -->
 
-## Mapping GPM to ODRL {#mapping-to}
+<!-- ## Mapping GPM to ODRL {#mapping-to} -->
