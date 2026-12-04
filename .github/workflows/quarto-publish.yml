@@ -68,61 +68,68 @@ jobs:
         with:
           tinytex: true
 
-      - name: Render dataspaces
+      - name: Render core GPM spec
         if: ${{ steps.filter.outputs.dataspaces == 'true' || github.event.inputs.document == 'dataspaces' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
           path: 'spec/profiles/dataspaces.qmd'
 
-      - name: Render gnap
+      - name: Render DataSpaces profile
+        if: ${{ steps.filter.outputs.dataspaces == 'true' || github.event.inputs.document == 'dataspaces' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/dataspaces.qmd'
+
+      - name: Render GNAP profile
         if: ${{ steps.filter.outputs.gnap == 'true' || github.event.inputs.document == 'gnap' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
           path: 'spec/profiles/gnap.qmd'
 
-      - name: Render jwt
-        if: ${{ steps.filter.outputs.jwt == 'true' || github.event.inputs.document == 'jwt' || github.event.inputs.document == 'all' }}
-        uses: quarto-dev/quarto-actions/render@v2
-        with:
-          to: all
-          path: 'spec/profiles/jwt.qmd'
-
-      - name: Render oauth
+      - name: Render OAuth profile
         if: ${{ steps.filter.outputs.oauth == 'true' || github.event.inputs.document == 'oauth' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
           path: 'spec/profiles/oauth.qmd'
 
-      - name: Render odrl
+      - name: Render ODRL profile
         if: ${{ steps.filter.outputs.odrl == 'true' || github.event.inputs.document == 'odrl' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
           path: 'spec/profiles/odrl.qmd'
 
-      - name: Render oidc
+      - name: Render OIDC profile
         if: ${{ steps.filter.outputs.oidc == 'true' || github.event.inputs.document == 'oidc' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
           path: 'spec/profiles/oidc.qmd'
 
-      - name: Render openid
+      - name: Render OpenID profile
         if: ${{ steps.filter.outputs.openid == 'true' || github.event.inputs.document == 'openid' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
           path: 'spec/profiles/openid.qmd'
 
-      - name: Render uma
+      - name: Render UMA profile
         if: ${{ steps.filter.outputs.uma == 'true' || github.event.inputs.document == 'uma' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
           path: 'spec/profiles/uma.qmd'
+
+      # - name: Render JWT profile
+      #   if: ${{ steps.filter.outputs.jwt == 'true' || github.event.inputs.document == 'jwt' || github.event.inputs.document == 'all' }}
+      #   uses: quarto-dev/quarto-actions/render@v2
+      #   with:
+      #     to: all
+      #     path: 'spec/profiles/jwt.qmd'
 
       # - name: Process example mappings
       #   run: |
