@@ -11,7 +11,7 @@ on:
     inputs:
       document:
         description: 'Which document? (all, core, dataspaces, gnap, jwt, oauth, odrl, oidc, openid, uma)'
-        default: 'core'
+        default: 'all'
         required: true
 
 permissions:
@@ -51,11 +51,11 @@ jobs:
             uma: 'spec/profiles/uma.qmd'
         id: filter
 
-      # - name: Set up build environment
-      #   run: |
-      #     mkdir -p out/{core,dataspaces,gnap,jwt,oauth,odrl,oidc,openid,uma}
-      #     echo "timestamp=$(date +"%Y%m%d%H%M%S")" >> "$GITHUB_OUTPUT"
-      #   id: setup
+      - name: Set up build environment
+        run: |
+          # mkdir -p out/{core,dataspaces,gnap,jwt,oauth,odrl,oidc,openid,uma}
+          echo "timestamp=$(date +"%Y%m%d%H%M%S")" >> "$GITHUB_OUTPUT"
+        id: setup
 
       - name: Set up Mise
         run: |
@@ -150,7 +150,7 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: out
-          target-folder: "specs"
+          # target-folder: "specs"
           commit-message: "publish: changes at ${{ steps.setup.outputs.timestamp }}"
           branch: gh-pages
           tag: "v${{ steps.setup.outputs.timestamp }}"
