@@ -43,18 +43,16 @@ jobs:
             core: [ 'spec/index.qmd', 'spec/_parts/**' ]
             dataspaces: 'spec/profiles/dataspaces.qmd'
             gnap: 'spec/profiles/gnap.qmd'
-            jwt: 'spec/profiles/jwt.qmd'
             oauth: 'spec/profiles/oauth.qmd'
             odrl: 'spec/profiles/odrl.qmd'
             oidc: 'spec/profiles/oidc.qmd'
             openid: 'spec/profiles/openid.qmd'
             uma: 'spec/profiles/uma.qmd'
+            # jwt: 'spec/profiles/jwt.qmd'
         id: filter
 
-      - name: Set up build environment
-        run: |
-          mkdir -p out
-          echo "timestamp=$(date +"%Y%m%d%H%M%S")" >> "$GITHUB_OUTPUT"
+      - name: Create timestamp
+        run: echo "timestamp=$(date +"%Y%m%d%H%M%S")" >> "$GITHUB_OUTPUT"
         id: setup
 
       - name: Set up Mise
@@ -68,12 +66,24 @@ jobs:
         with:
           tinytex: true
 
-      - name: Render core GPM spec
-        if: ${{ steps.filter.outputs.dataspaces == 'true' || github.event.inputs.document == 'dataspaces' || github.event.inputs.document == 'all' }}
+      - name: Render index page
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
-          path: 'spec/profiles/dataspaces.qmd'
+          path: 'index.qmd'
+
+      - name: Render paper
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'paper/index.qmd'
+
+      - name: Render core GPM spec
+        if: ${{ steps.filter.outputs.core == 'true' || github.event.inputs.document == 'core' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/index.qmd'
 
       - name: Render DataSpaces profile
         if: ${{ steps.filter.outputs.dataspaces == 'true' || github.event.inputs.document == 'dataspaces' || github.event.inputs.document == 'all' }}
@@ -131,6 +141,20 @@ jobs:
       #     to: all
       #     path: 'spec/profiles/jwt.qmd'
 
+      - name: Rename rendered files
+        run: |
+          mkdir -p out/spec/profiles/ ; cd out/spec/profiles/
+          mkdir -p core dataspaces gnap oauth odrl oidc openid uma jwt
+          mv dataspaces.html dataspaces/index.html
+          mv gnap.html gnap/index.html
+          mv oauth.html oauth/index.html
+          mv odrl.html odrl/index.html
+          mv oidc.html oidc/index.html
+          mv openid.html openid/index.html
+          mv uma.html uma/index.html
+          # mv jwt.html jwt/index.html
+          # mv ../core.html ../index.html
+
       # - name: Process example mappings
       #   run: |
       #     mise test oauth_core
@@ -142,22 +166,10 @@ jobs:
       #   with:
       #     FOLDER: ./out/mappings
 
-      # - name: Configure GitHub Pages
-      #   uses: actions/configure-pages@v5
-
-      # - name: Upload GitHub Pages artifact
-      #   uses: actions/upload-pages-artifact@v4
-      #   with:
-      #     path: ./out
-
-      # - name: Deploy to GitHub Pages
-      #   uses: actions/deploy-pages@v4
-
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: out
-          # target-folder: "specs"
           commit-message: "publish: changes at ${{ steps.setup.outputs.timestamp }}"
           branch: gh-pages
           tag: "v${{ steps.setup.outputs.timestamp }}"

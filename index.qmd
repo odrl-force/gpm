@@ -1,12 +1,13 @@
 
 - [Paper](paper/index.pdf) (draft)
 - [Core specification](spec/index.html) (draft)
-  - [OAuth 2.x profile](spec/profiles/oauth.html) (draft)
-  - [UMA profile](spec/profiles/uma.html) (draft)
-  - [GNAP profile](spec/profiles/gnap.html) (draft)
-  <!-- - [OIDC profile](spec/profiles/oidc.html) (draft) -->
-  <!-- - [OpenID profile](spec/profiles/openid.html) (draft) -->
-  - [ODRL profile](spec/profiles/odrl.html) (draft)
-  - [Dataspaces profile](spec/profiles/dataspaces.html) (draft)
-- [Mapping examples](spec/index.html)
+  - [OAuth 2.x profile](spec/profiles/oauth/index.html) (draft)
+  - [UMA profile](spec/profiles/uma/index.html) (draft)
+  - [GNAP profile](spec/profiles/gnap/index.html) (draft)
+  - [OpenID Connect profile](spec/profiles/oidc/index.html) (draft)
+  - [OpenID Digital Credentials profile](spec/profiles/openid/index.html) (draft)
+  - [Dataspaces profile](spec/profiles/dataspaces/index.html) (draft)
+  - [ODRL profile](spec/profiles/odrl/index.html) (draft)
+  <!-- - [JWT profile](spec/profiles/jwt/index.html) (draft) -->
+<!-- - [Mapping examples](spec/index.html) -->
 - [Repository](https://github.com/odrl-force/gpm)
