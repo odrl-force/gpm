@@ -145,15 +145,15 @@ jobs:
         run: |
           mkdir -p out/spec/profiles/ ; cd out/spec/profiles/
           mkdir -p core dataspaces gnap oauth odrl oidc openid uma jwt
-          mv dataspaces.html dataspaces/index.html
-          mv gnap.html gnap/index.html
-          mv oauth.html oauth/index.html
-          mv odrl.html odrl/index.html
-          mv oidc.html oidc/index.html
-          mv openid.html openid/index.html
-          mv uma.html uma/index.html
-          # mv jwt.html jwt/index.html
-          # mv ../core.html ../index.html
+          mv dataspaces.html dataspaces/index.html || true
+          mv gnap.html gnap/index.html || true
+          mv oauth.html oauth/index.html || true
+          mv odrl.html odrl/index.html || true
+          mv oidc.html oidc/index.html || true
+          mv openid.html openid/index.html || true
+          mv uma.html uma/index.html || true
+          # mv jwt.html jwt/index.html || true
+          # mv ../core.html ../index.html || true
 
       # - name: Process example mappings
       #   run: |
