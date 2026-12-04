@@ -53,7 +53,7 @@ jobs:
 
       - name: Set up build environment
         run: |
-          # mkdir -p out/{core,dataspaces,gnap,jwt,oauth,odrl,oidc,openid,uma}
+          mkdir -p out
           echo "timestamp=$(date +"%Y%m%d%H%M%S")" >> "$GITHUB_OUTPUT"
         id: setup
 
@@ -130,10 +130,10 @@ jobs:
       #     mkdir -p out/mappings
       #     cp -R mappings/oauth_core out/mappings
 
-      - name: Generate index to browse examples
-        uses: jayanta525/github-pages-directory-listing@v4.0.0
-        with:
-          FOLDER: ./out/mappings
+      # - name: Generate index to browse examples
+      #   uses: jayanta525/github-pages-directory-listing@v4.0.0
+      #   with:
+      #     FOLDER: ./out/mappings
 
       # - name: Configure GitHub Pages
       #   uses: actions/configure-pages@v5
