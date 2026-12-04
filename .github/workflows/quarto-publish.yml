@@ -1,11 +1,18 @@
+##
+# This workflow renders a new version of each changed spec for GitHub Pages.
+##
 
-name: Render and Publish
+name: Render & Publish to Pages
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
+    branches: [ main ]
+  workflow_dispatch: # for manual runs
+    inputs:
+      document:
+        description: 'Which document? (all, core, dataspaces, gnap, jwt, oauth, odrl, oidc, openid, uma)'
+        default: 'core'
+        required: true
 
 permissions:
   id-token: write
@@ -18,11 +25,37 @@ env:
 jobs:
 
   build-deploy:
+    name: Build & deploy changed specs
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
 
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Detect changed specs
+        uses: dorny/paths-filter@v3
+        with:
+          base: ${{ github.ref }}
+          ref: ${{ github.ref }}
+          filters: |
+            core: [ 'spec/index.qmd', 'spec/_parts/**' ]
+            dataspaces: 'spec/profiles/dataspaces.qmd'
+            gnap: 'spec/profiles/gnap.qmd'
+            jwt: 'spec/profiles/jwt.qmd'
+            oauth: 'spec/profiles/oauth.qmd'
+            odrl: 'spec/profiles/odrl.qmd'
+            oidc: 'spec/profiles/oidc.qmd'
+            openid: 'spec/profiles/openid.qmd'
+            uma: 'spec/profiles/uma.qmd'
+        id: filter
+
+      # - name: Set up build environment
+      #   run: |
+      #     mkdir -p out/{core,dataspaces,gnap,jwt,oauth,odrl,oidc,openid,uma}
+      #     echo "timestamp=$(date +"%Y%m%d%H%M%S")" >> "$GITHUB_OUTPUT"
+      #   id: setup
 
       - name: Set up Mise
         run: |
@@ -35,10 +68,61 @@ jobs:
         with:
           tinytex: true
 
-      - name: Render project
+      - name: Render dataspaces
+        if: ${{ steps.filter.outputs.dataspaces == 'true' || github.event.inputs.document == 'dataspaces' || github.event.inputs.document == 'all' }}
         uses: quarto-dev/quarto-actions/render@v2
         with:
           to: all
+          path: 'spec/profiles/dataspaces.qmd'
+
+      - name: Render gnap
+        if: ${{ steps.filter.outputs.gnap == 'true' || github.event.inputs.document == 'gnap' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/gnap.qmd'
+
+      - name: Render jwt
+        if: ${{ steps.filter.outputs.jwt == 'true' || github.event.inputs.document == 'jwt' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/jwt.qmd'
+
+      - name: Render oauth
+        if: ${{ steps.filter.outputs.oauth == 'true' || github.event.inputs.document == 'oauth' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/oauth.qmd'
+
+      - name: Render odrl
+        if: ${{ steps.filter.outputs.odrl == 'true' || github.event.inputs.document == 'odrl' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/odrl.qmd'
+
+      - name: Render oidc
+        if: ${{ steps.filter.outputs.oidc == 'true' || github.event.inputs.document == 'oidc' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/oidc.qmd'
+
+      - name: Render openid
+        if: ${{ steps.filter.outputs.openid == 'true' || github.event.inputs.document == 'openid' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/openid.qmd'
+
+      - name: Render uma
+        if: ${{ steps.filter.outputs.uma == 'true' || github.event.inputs.document == 'uma' || github.event.inputs.document == 'all' }}
+        uses: quarto-dev/quarto-actions/render@v2
+        with:
+          to: all
+          path: 'spec/profiles/uma.qmd'
 
       # - name: Process example mappings
       #   run: |
@@ -51,13 +135,23 @@ jobs:
         with:
           FOLDER: ./out/mappings
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+      # - name: Configure GitHub Pages
+      #   uses: actions/configure-pages@v5
 
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: ./out
+      # - name: Upload GitHub Pages artifact
+      #   uses: actions/upload-pages-artifact@v4
+      #   with:
+      #     path: ./out
+
+      # - name: Deploy to GitHub Pages
+      #   uses: actions/deploy-pages@v4
 
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: out
+          target-folder: "specs"
+          commit-message: "publish: changes at ${{ steps.setup.outputs.timestamp }}"
+          branch: gh-pages
+          tag: "v${{ steps.setup.outputs.timestamp }}"
+          clean: false

@@ -1,0 +1,186 @@
+{
+  "id": "gpm",
+  "root": "GPM",
+  "name": "Generalized Policy Management (GPM)",
+  "repo": "https://github.com/odrl-force/gpm",
+  "skip-failed-commits": true,
+  "content-dir": "/specs",
+  "publications": [
+    {
+      "enabled": true,
+      "id": "core-latest",
+      "name": "Core specification (latest)",
+      "comment": "Redirects to latest commit of the GPM core spec",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "core-commits"
+      },
+      "path": "/core/latest"
+    },
+    {
+      "enabled": true,
+      "id": "core-commits",
+      "name": "Core specification (commits)",
+      "comment": "Lists all commits of the GPM core spec",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec",
+      "path": "/core"
+    },
+    {
+      "enabled": true,
+      "id": "oauth-latest",
+      "name": "OAuth profile (latest)",
+      "comment": "Redirects to latest commit of the Oauth profile",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "oauth-commits"
+      },
+      "path": "/profiles/oauth/latest"
+    },
+    {
+      "enabled": true,
+      "id": "oauth-commits",
+      "name": "OAuth profile (commits)",
+      "comment": "Lists all commits of the OAuth profile",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec/profiles/oauth",
+      "path": "/profiles/oauth"
+    },
+    {
+      "enabled": true,
+      "id": "uma-latest",
+      "name": "UMA profile (latest)",
+      "comment": "Redirects to latest commit of the UMA profile",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "uma-commits"
+      },
+      "path": "/profiles/uma/latest"
+    },
+    {
+      "enabled": true,
+      "id": "uma-commits",
+      "name": "UMA profile (commits)",
+      "comment": "Lists all commits of the UMA profile",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec/profiles/uma",
+      "path": "/profiles/uma"
+    },
+    {
+      "enabled": true,
+      "id": "gnap-latest",
+      "name": "GNAP profile (latest)",
+      "comment": "Redirects to latest commit of the GNAP profile",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "gnap-commits"
+      },
+      "path": "/profiles/gnap/latest"
+    },
+    {
+      "enabled": true,
+      "id": "gnap-commits",
+      "name": "GNAP profile (commits)",
+      "comment": "Lists all commits of the GNAP profile",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec/profiles/gnap",
+      "path": "/profiles/gnap"
+    },
+    {
+      "enabled": true,
+      "id": "odrl-latest",
+      "name": "ODRL profile (latest)",
+      "comment": "Redirects to latest commit of the ODRL profile",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "odrl-commits"
+      },
+      "path": "/profiles/odrl/latest"
+    },
+    {
+      "enabled": true,
+      "id": "odrl-commits",
+      "name": "ODRL profile (commits)",
+      "comment": "Lists all commits of the ODRL profile",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec/profiles/odrl",
+      "path": "/profiles/odrl"
+    },
+    {
+      "enabled": true,
+      "id": "dataspaces-latest",
+      "name": "DataSpaces profile (latest)",
+      "comment": "Redirects to latest commit of the DataSpaces profile",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "dataspaces-commits"
+      },
+      "path": "/profiles/dataspaces/latest"
+    },
+    {
+      "enabled": true,
+      "id": "dataspaces-commits",
+      "name": "DataSpaces profile (commits)",
+      "comment": "Lists all commits of the DataSpaces profile",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec/profiles/dataspaces",
+      "path": "/profiles/dataspaces"
+    },
+    {
+      "enabled": true,
+      "id": "oidc-latest",
+      "name": "OpenID Connect profile (latest)",
+      "comment": "Redirects to latest commit of the OpenID Connect profile",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "oidc-commits"
+      },
+      "path": "/profiles/oidc/latest"
+    },
+    {
+      "enabled": true,
+      "id": "oidc-commits",
+      "name": "OpenID Connect profile (commits)",
+      "comment": "Lists all commits of the OpenID Connect profile",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec/profiles/oidc",
+      "path": "/profiles/oidc"
+    },
+    {
+      "enabled": true,
+      "id": "openid-latest",
+      "name": "OpenID Digital Credentials profile (latest)",
+      "comment": "Redirects to latest commit of the OpenID Digital Credentials profile",
+      "type": "redirect",
+      "redirect-to": {
+        "type": "latest",
+        "publication": "openid-commits"
+      },
+      "path": "/profiles/openid/latest"
+    },
+    {
+      "enabled": true,
+      "id": "openid-commits",
+      "name": "OpenID Digital Credentials profile (commits)",
+      "comment": "Lists all commits of the OpenID Digital Credentials profile",
+      "type": "all-commits",
+      "branch": "gh-pages",
+      "content-dir": "/spec/profiles/openid",
+      "path": "/profiles/openid"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 
 ## Introduction {-}
 
-Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely-used standards, including XACML (3.0), OAuth (2.0) and OpenID Connect (2.0). However, after years of patchwork, an overload of extensions, and multiple attempted evolutions -- OAuth 2.1, the Grant Negotiation and Authorization Protocol, OpenID's specifications around Digital Credential, multiple Data Spaces approaches -- their age has begun to show:
+Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely used standards, including XACML (3.0), OAuth (2.0) and OpenID Connect (2.0). However, after years of patchwork, an overload of extensions, and multiple attempted evolutions -- OAuth 2.1, the Grant Negotiation and Authorization Protocol, OpenID's specifications around Digital Credential, multiple Data Spaces approaches -- their age has begun to show:
 
   - While some of these alternatives are somewhat compatible from afar, most are far from interoperable.
   - Many of them fail to adhere to basic principles of Web standards, such as the orthogonality between authentication and authorization.

@@ -8,14 +8,12 @@ project:
 
   render: [ "**/*.qmd" ]
 
-resource-path: [ assets ]
-
 from: markdown+abbreviations+all_symbols_escapable+auto_identifiers+autolink_bare_uris+backtick_code_blocks+bracketed_spans+definition_lists+emoji+escaped_line_breaks+fenced_code_attributes+fenced_divs+footnotes+header_attributes+implicit_figures+implicit_header_references+inline_code_attributes+line_blocks+link_attributes+multiline_tables+pipe_tables+raw_html+raw_tex+strikeout+subscript+superscript+table_captions+task_lists+tex_math_dollars+yaml_metadata_block-smart
 
-format:
-
-  html:
-
-    css: style.scss
-    embed-resources: true
-    number-sections: true
+css: style.scss
+resource-path: [ assets ]
+number-sections: true
+embed-resources: true
+self-contained-math: true
+keep-tex: false
+keep-md: false
