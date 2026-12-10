@@ -37,6 +37,7 @@ This section introduces the generalized conceptual model for policy requests. It
   : The Party on whose behalf the Policy will be accepted or rejected -- i.e., who ultimately grants or denies authorization.
   <!-- When not explicitly identified, this role is subsumed by the User. -->
 
+
 ### Rules
 
 **<dfn>Rules</dfn>** are *modal statements* about an Operation. They consist of the following properties.
@@ -51,12 +52,9 @@ This section introduces the generalized conceptual model for policy requests. It
   **`operation`** (*required*)
   : The Operation which forms the content of the statement.
 
-  **`consumer`** (*recommended*)
-  : The Operator who would execute the Operation on behalf of the User.
-    <!-- When not explicitly identified, this role is subsumed by the requesting party. -->
+  **`importance`** (*optional*)
+  : The level of importance this Rule has within the Policy it is part of.
 
-  **`provider`** (*recommended*)
-  : The Operator who provides a service on behalf of the Owner, and with whom the Consumer will interact in order to execute the Operation.
 
 ### Operations
 
@@ -73,9 +71,16 @@ This section introduces the generalized conceptual model for policy requests. It
   **`action`** (*required*)
   : The Action the operation would perform.
 
+  **`consumer`** (*recommended*)
+  : The Operator who would execute the Operation on behalf of the User.
+    <!-- When not explicitly identified, this role is subsumed by the requesting party. -->
+
   **`client`** (*recommended*)
   : The software Agent (instance) though which the Consumer makes use of the service.
     <!-- When not explicitly identified, this role is subsumed by the requesting client (user agent). -->
+
+  **`provider`** (*recommended*)
+  : The Operator who provides a service on behalf of the Owner, and with whom the Consumer will interact in order to execute the Operation.
 
   **`server`** (*recommended*)
   : The software Agent (instance) through which the Provider offers the service.
