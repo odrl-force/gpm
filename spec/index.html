@@ -2304,13 +2304,9 @@ The type of Rule; in particular, the modality of the statement. This specificati
 <dd>
 The Operation which forms the content of the statement.
 </dd>
-<dt><strong><code>consumer</code></strong> (<em>recommended</em>)</dt>
+<dt><strong><code>importance</code></strong> (<em>optional</em>)</dt>
 <dd>
-The Operator who would execute the Operation on behalf of the User. <!-- When not explicitly identified, this role is subsumed by the requesting party. -->
-</dd>
-<dt><strong><code>provider</code></strong> (<em>recommended</em>)</dt>
-<dd>
-The Operator who provides a service on behalf of the Owner, and with whom the Consumer will interact in order to execute the Operation.
+The level of importance this Rule has within the Policy it is part of.
 </dd>
 </dl>
 </section>
@@ -2330,9 +2326,17 @@ The type of Operation. <!-- A formatted value (informally) representing a type o
 <dd>
 The Action the operation would perform.
 </dd>
+<dt><strong><code>consumer</code></strong> (<em>recommended</em>)</dt>
+<dd>
+The Operator who would execute the Operation on behalf of the User. <!-- When not explicitly identified, this role is subsumed by the requesting party. -->
+</dd>
 <dt><strong><code>client</code></strong> (<em>recommended</em>)</dt>
 <dd>
 The software Agent (instance) though which the Consumer makes use of the service. <!-- When not explicitly identified, this role is subsumed by the requesting client (user agent). -->
+</dd>
+<dt><strong><code>provider</code></strong> (<em>recommended</em>)</dt>
+<dd>
+The Operator who provides a service on behalf of the Owner, and with whom the Consumer will interact in order to execute the Operation.
 </dd>
 <dt><strong><code>server</code></strong> (<em>recommended</em>)</dt>
 <dd>

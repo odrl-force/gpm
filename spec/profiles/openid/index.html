@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Generalized Policy Management profile for OpenID</title>
+<title>Generalized Policy Management profile for OpenID Digital Credentials</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -2188,7 +2188,7 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Generalized Policy Management profile for OpenID</h1>
+<h1 class="title">Generalized Policy Management profile for OpenID Digital Credentials</h1>
 </div>
 
 
@@ -2208,188 +2208,206 @@ vertical-align: -.125em;
 <section id="introduction" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
 <p><em>This section is not normative.</em></p>
-<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OpenID framework. In particular, it maps parameters of the following specifications on the GPM model.</p>
+<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OpenID Digital Credentials ecosystem. In particular, it maps parameters of the following specifications on the GPM model.</p>
 <ul>
-<li>...</li>
+<li>OpenID for Verifiable Credentials Issuance</li>
+<li>OpenID for Verifiable Presentations</li>
 </ul>
 </section>
 <section id="mapping-from" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="mapping-from"><span class="header-section-number">2</span> Mapping OpenID to GPM</h2>
-<section id="core-information" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="core-information"><span class="header-section-number">2.1</span> Core information</h3>
-<p>... shared between authorization request and token request.</p>
-<section id="scope" class="level4" data-number="2.1.1">
-<h4 data-number="2.1.1" class="anchored" data-anchor-id="scope"><span class="header-section-number">2.1.1</span> <code>scope</code></h4>
-<p>The <code>scope</code> property is defined in RFC6749 as optional, but required by several OAuth 2.0 extensions.</p>
-<p>!! OPTIONAL for OpenID4VP; REQUIRED for OpenID4VP (when no <code>dcql_query</code>).</p>
-</section>
-<section id="resource" class="level4" data-number="2.1.2">
-<h4 data-number="2.1.2" class="anchored" data-anchor-id="resource"><span class="header-section-number">2.1.2</span> <code>resource</code></h4>
-<p>The <code>resource</code> property is defined in RFC8707 (<em>Resource Indicators for OAuth 2.0</em>) as optional.</p>
-<p>!! RECOMMENDED for OpenID4VCI (when <code>authorization_servers</code> in Credential Issuer Metadata). <!-- to use a `resource` parameter whose value is the Credential Issuer's identifier value to allow the Authorization Server to differentiate Credential Issuers.) --></p>
-</section>
-<section id="authorization_details" class="level4" data-number="2.1.3">
-<h4 data-number="2.1.3" class="anchored" data-anchor-id="authorization_details"><span class="header-section-number">2.1.3</span> <code>authorization_details</code></h4>
-<p>The <code>authorization_details</code> property is defined in RFC9396 (<em>Rich Authorization Requests</em>) as optional.</p>
-<p>!! OPTIONAL for OpenID4VCI (with object of type <code>openid_credential</code>).</p>
+<h2 data-number="2" class="anchored" data-anchor-id="mapping-from"><span class="header-section-number">2</span> Mapping OpenID Digital Credentials to GPM</h2>
+<p>OpenID Digital Credentials specifications overload the protocol flows and endpoints of OAuth 2.0, to enable access to verifiable subject information.</p>
+<p>This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the <strong>OpenID4VCI authorization request</strong>~<span class="citation" data-cites="map-vci-authz">[@map-vci-authz]</span>, <strong>OpenID4VCI token request</strong>~<span class="citation" data-cites="map-vci-token">[@map-vci-token]</span>, the <strong>OpenID4VP authorization request</strong>~<span class="citation" data-cites="map-vp-authz">[@map-vp-authz]</span>, and the <strong>OpenID4VP token request</strong>~<span class="citation" data-cites="map-vpv-token">[@map-vpv-token]</span>.</p>
+<!-- All OpenID DC requests map to a single Policy, which MUST only contain `authorization` Rules. -->
+<section id="map-vci-authz" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="map-vci-authz"><span class="header-section-number">2.1</span> OpenID4VCI authorization request parameters</h3>
+<p>OpenID for Verifiable Credentials Issuance <strong>authorization requests</strong> MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x, in particular for the <em>required</em> properties <code>client_id</code>, <code>redirect_uri</code>, and <code>response_type</code>, as well as the <em>recommended</em> <code>state</code>, and the <em>optional</em> <code>response_mode</code>. The following additional parameters can occur in the requests.</p>
+<section id="scope-resource" class="level4" data-number="2.1.1">
+<h4 data-number="2.1.1" class="anchored" data-anchor-id="scope-resource"><span class="header-section-number">2.1.1</span> <code>scope</code> &amp; <code>resource</code></h4>
+<p>The <code>scope</code> property, as defined in OAuth 2.0 (RFC 6749), is <em>optional</em> for OpenID4VCI. Its value is a string of space-separated identifiers of <em>credential configurations</em>, each identifying a credential type requested to be issued at a credential endpoint.</p>
+<p>The <code>resource</code> property, as defined in RFC 8707 (<em>Resource Indicators for OAuth 2.0</em>), is <em>recommended</em> for OpenID4VCI when the AS supports multiple Credential Issuers -- indicated by the presence of the <code>authorization_servers</code> parameter in the issuer&#39;s metadata. Its value is an identifier for the issuer in question.</p>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VCI authorization request contains the <code>scope</code> property, then each identifier in its space-separated value MUST be mapped as follows, paired with the value of the <code>resource</code> property, if any.</p>
 <ul>
-<li><p>The <code>type</code> field ...</p></li>
-<li><p>The optional <code>locations</code> field ... !! OpenID4VCI: If the Credential Issuer metadata contains an <code>authorization_servers</code> parameter, the authorization detail&#39;s <code>locations</code> common data field MUST be set to the Credential Issuer Identifier value.</p></li>
+<li><p>If the request contains an <code>authorization_details</code> array, containing a request object of the type <code>openid_credential</code>, that has the same identifier as value of its <code>credential_configuration_id</code> field, and the value of its <code>location</code> property equals that of the request&#39;s <code>resource</code> property, then this particular scope SHOULD be ignored -- i.e., the existing request object takes priority.</p></li>
+<li><p>Otherwise, the pair MUST be processed as if it were an additional request object of the type <code>openid_credential</code> (cf. infra), with the request&#39;s <code>resource</code> identifier as value of its <code>credential_configuration_id</code> field, and the value of the request&#39;s <code>resource</code> property as its <code>location</code>.</p></li>
 </ul>
-<dl>
-<dt><code>credential_configuration_id</code></dt>
-<dd>
-REQUIRED for OpenID4VCI (authorization request).
-</dd>
-<dd>
-String specifying a unique identifier of the Credential being described in the <code>credential_configurations_supported</code> map in the Credential Issuer Metadata ... [which] conveys the details of the requested Credential, such as the format and format-specific parameters.
-</dd>
-<dt><code>claims</code></dt>
-<dd>
-OPTIONAL for OpenID4VCI (authorization request).
-</dd>
-<dd>
-A non-empty array of claims description objects ... The order of claims description objects in the claims array is used ... to determine the order in which the claims are displayed to the End-User ... When a repeated or contradictory claim description is provided, the processing MUST be aborted.
-<dl>
-<dt><code>path</code></dt>
-<dd>
-REQUIRED for OpenID4VCI.
-</dd>
-<dd>
-A non-empty array representing a claims path pointer that specifies the path to a claim within the credential.
-</dd>
-<dt><code>mandatory</code></dt>
-<dd>
-OPTIONAL for OpenID4VCI.
-</dd>
-<dd>
-Boolean which, when set to true, indicates that the Wallet will only accept a Credential that includes this claim. If set to false, the claim is not required to be included in the Credential ... [In issuer metadata, it] indicates that the Credential Issuer will always include this claim in the issued Credential. If set to false, the claim is not included in the issued Credential if the wallet did not request the inclusion of the claim, and/or if the Credential Issuer chose to not include the claim ... If the mandatory parameter is omitted, the default value is false. &lt;!-- <code>display</code>
-</dd>
-<dd>
-OPTIONAL for OpenID4VCI.
-</dd>
-<dd>
-A non-empty array of objects, where each object contains display properties of a certain claim in the Credential for a certain language.
-<dl>
-<dt><code>name</code></dt>
-<dd>
-OPTIONAL for OpenID4VCI.
-</dd>
-<dd>
-String value of a display name for the claim.
-</dd>
-<dt><code>locale</code></dt>
-<dd>
-OPTIONAL for OpenID4VCI.
-</dd>
-<dd>
-String value that identifies the language of this object, represented as language tag values defined in BCP47. There MUST be only one object for each language identifier. --&gt;
-</dd>
-</dl>
-</dd>
-</dl>
-</dd>
-</dl>
-<p>Target: - OpenID4VCI: - <code>Assets(&quot;credential_configuration_id&quot;)</code> (req. unique) - <code>Assets(&quot;authorization_details[*].claims[*]&quot;)</code> (opt.) - OpenID4VP: - <code>Assets(&quot;dcql_query.credentials[*]&quot;)</code> (opt.) - <code>Assets(&quot;dcql_query.credentials[*].claims[*]&quot;)</code> (opt.)</p>
-<p>Action: OIDC, OpenID4VCI, OpenID4VP: `static({ <span class="citation" data-cites="id">@id</span>: &quot;openid:read&quot; })</p>
 </section>
-<section id="dcql_query" class="level4" data-number="2.1.4">
-<h4 data-number="2.1.4" class="anchored" data-anchor-id="dcql_query"><span class="header-section-number">2.1.4</span> <code>dcql_query</code></h4>
-<dl>
-<dt><code>dcql_query</code> (OpenID4VP)</dt>
-<dd>
-REQUIRED [in OpenID4VP without <code>scope</code>; and not both].
-<dl>
-<dt><code>credentials</code></dt>
-<dd>
-REQUIRED. A non-empty array of Credential Queries ... that specify the requested Credentials.
-<dl>
-<dt><code>id</code></dt>
-<dd>
-REQUIRED. A [non-empty string consisting of alphanumeric characters, underscores, or hyphens] identifying the Credential in the response and, if provided, the constraints in <code>credential_sets</code> ... Within the Authorization Request, the same id MUST NOT be present more than once.
-</dd>
-<dt><code>format</code></dt>
-<dd>
-REQUIRED. A string that specifies the format of the requested Credential.
-</dd>
-<dt><code>multiple</code></dt>
-<dd>
-OPTIONAL. A boolean which indicates whether multiple Credentials can be returned for this Credential Query. If omitted, the default value is false.
-</dd>
-<dt><code>meta</code></dt>
-<dd>
-REQUIRED. An object defining additional properties requested by the Verifier that apply to the metadata and validity data of the Credential. The properties of this object are defined per Credential Format. If empty, no specific constraints are placed on the metadata or validity of the requested Credential.
-</dd>
-<dt><code>trusted_authorities</code></dt>
-<dd>
-OPTIONAL. A non-empty array of objects ... that specifies expected authorities or trust frameworks that certify Issuers, that the Verifier will accept. Every Credential returned by the Wallet SHOULD match at least one of the conditions present in the corresponding <code>trusted_authorities</code> array if present.
-<dl>
-<dt><code>type</code></dt>
-<dd>
-REQUIRED. A string uniquely identifying the type of information about the issuer trust framework. [E.g., <code>aki</code>, <code>etsi_tl</code>, <code>openid_federation</code>.]
-</dd>
-<dt><code>values</code></dt>
-<dd>
-REQUIRED. A non-empty array of strings, where each string (value) contains information specific to the used Trusted Authorities Query type that allows the identification of an issuer, a trust framework, or a federation that an issuer belongs to.
-</dd>
-</dl>
-</dd>
-<dt><code>require_cryptographic_holder_binding</code></dt>
-<dd>
-OPTIONAL. A boolean which indicates whether the Verifier requires a Cryptographic Holder Binding proof. The default value is true.
-</dd>
-<dt><code>claims</code></dt>
-<dd>
-OPTIONAL. A non-empty array of objects ... that specifies claims in the requested Credential. Verifiers MUST NOT point to the same claim more than once in a single query. Wallets SHOULD ignore such duplicate claim queries.
-<dl>
-<dt><code>id</code></dt>
-<dd>
-REQUIRED if <code>claim_sets</code> is present in the Credential Query; OPTIONAL otherwise. A [non-empty string consisting of alphanumeric characters, underscores, or hyphens] identifying the particular claim ... Within the particular claims array, the same id MUST NOT be present more than once.
-</dd>
-<dt><code>path</code></dt>
-<dd>
-REQUIRED. The value MUST be a non-empty array representing a claims path pointer that specifies the path to a claim within the Credential.
-</dd>
-<dt><code>values</code></dt>
-<dd>
-OPTIONAL. A non-empty array of strings, integers or boolean values that specifies the expected values of the claim. If the values property is present, the Wallet SHOULD return the claim only if the type and value of the claim both match exactly for at least one of the elements in the array.
-</dd>
-</dl>
-</dd>
-<dt><code>claim_sets</code></dt>
-<dd>
-OPTIONAL. A non-empty array containing arrays of identifiers for elements in claims that specifies which combinations of claims for the Credential are requested.
-</dd>
-</dl>
-</dd>
-<dt><code>credential_sets</code></dt>
-<dd>
-OPTIONAL. A non-empty array of Credential Set Queries ... that specifies additional constraints on which of the requested Credentials to return.
-<dl>
-<dt><code>options</code></dt>
-<dd>
-REQUIRED. A non-empty array, where each value in the array is a list of Credential Query identifiers representing one set of Credentials that satisfies the use case. The value of each element in the options array is a non-empty array of identifiers which reference elements in credentials.
-</dd>
-<dt><code>required</code></dt>
-<dd>
-OPTIONAL A boolean which indicates whether this set of Credentials is required to satisfy the particular use case at the Verifier. If omitted, the default value is true.
-</dd>
-</dl>
-</dd>
-</dl>
-</dd>
-</dl>
+<section id="authorization_details" class="level4" data-number="2.1.2">
+<h4 data-number="2.1.2" class="anchored" data-anchor-id="authorization_details"><span class="header-section-number">2.1.2</span> <code>authorization_details</code></h4>
+<p>The <code>authorization_details</code> property, as defined in RFC 9396 (<em>Rich Authorization Requests</em>) is <em>optional</em> for OpenID4VCI. If it is present, at least one of its request objects (cf. the GPM profile for OAuth 2.x) need to have as <code>type</code> the value <code>openid_credential</code>.</p>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VCI authorization requests contains the <code>authorization_details</code> property, each of the request objects the array contains MUST be mapped in accordance with the corresponding section of the GPM profile for OAuth 2.x. In addition, request objects of the type <code>openid_credential</code> MUST adhere to the mappings in the following subsections.</p>
+<section id="locations" class="level5" data-number="2.1.2.1">
+<h5 data-number="2.1.2.1" class="anchored" data-anchor-id="locations"><span class="header-section-number">2.1.2.1</span> <code>locations</code></h5>
+<p>The <code>locations</code> field, as defined in RFC 9396 (<em>Rich Authorization Requests</em>) is <em>required</em> for OpenID4VCI request objects when the AS supports multiple Credential Issuers -- indicated by the presence of the <code>authorization_servers</code> parameter in the issuer&#39;s metadata. Its value is an identifier for the issuer in question.</p>
+<p><strong>Mapping</strong>:</p>
+<p>The <code>location</code> field of a request object is mapped as specified by the corresponding section in the GPM profile for OAuth, i.e., its value is mapped to the <em>identifier</em> of the <em>provider</em> of the rule&#39;s <em>operation</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
+</section>
+<section id="credential_configuration_id" class="level5" data-number="2.1.2.2">
+<h5 data-number="2.1.2.2" class="anchored" data-anchor-id="credential_configuration_id"><span class="header-section-number">2.1.2.2</span> <code>credential_configuration_id</code></h5>
+<p>The <code>credential_configuration_id</code> field is defined in OpenID4VCI as <em>required</em> for OpenID4VCI request objects. Its value is a string that uniquely identifies a <em>credential configuration</em> requested to be issued at a credential endpoint -- i.e., it is an identifier of one of the credential types listed in the <code>credential_configurations_supported</code> property of the issuer metadata.</p>
+<p><strong>Mapping</strong>:</p>
+<p>The <code>credential_configuration_id</code> field of a request object MUST be mapped to the <em>class</em> of the <em>target</em> of the rule&#39;s <em>operation</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
+</section>
+<section id="claims" class="level5" data-number="2.1.2.3">
+<h5 data-number="2.1.2.3" class="anchored" data-anchor-id="claims"><span class="header-section-number">2.1.2.3</span> <code>claims</code></h5>
+<p>The <code>claims</code> field is defined in OpenID4VCI as <em>optional</em>. Its value is a non-empty array of <em>claims description objects</em>, indicating which claims of the <em>credential configuration</em> are requested:</p>
+<ul>
+<li><p>The <code>path</code> (sub)field is defined in OpenID4VCI as <em>required</em> in <em>claim descriptions objects</em>. Its value is a non-empty array of strings, representing the <em>claims path pointer</em> segments of the path to the claim within the requested credential.</p></li>
+<li><p>The <code>mandatory</code> (sub)field is defined in OpenID4VCI as <em>optional</em> in <em>claim descriptions objects</em>. Its boolean value indicates whether the client will accept a credential that without this claim (<code>false</code>, the default) or not (<code>true</code>). <!-- In issuer metadata, it indicates that the this claim will always be included in each credential. --></p></li>
+</ul>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VCI <em>request object</em> contains the <code>claims</code> field, each of the <em>claim description objects</em> the array contains MUST be mapped to a <em>part</em> of the mappings <em>target</em>.</p>
 </section>
 </section>
-<section id="authorization-request" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="authorization-request"><span class="header-section-number">2.2</span> Authorization request</h3>
-<!-- `client_id` (RFC 6749, OIDC ... OpenID4VP defines additional requirements to enable the use of Client Identifier Prefixes ... The Client Identifier can be created by parties other than the Wallet and it is considered unique within the context of the Wallet when used in combination with the Client Identifier Prefix. -->
-<!-- `response_mode` OPTIONAL in RFC 6749, OIDC ... REQUIRED in OpenID4VP + new Response Mode `direct_post`\[indicates] the Wallet to send the response to the Verifier via an HTTPS connection ... It can also be used to request that the resulting response be encrypted. -->
-<!-- `state` RECOMMENDED in RFC 6749, OIDC ... REQUIRED in OpenID4VP without Holder Binding Proofs (since then `nonce` is not returned in the response). An opaque value used by the client to maintain state between the request and callback. The authorization server includes this value when redirecting the user agent back to the client. (OIDC: Typically, Cross-Site Request Forgery (CSRF, XSRF) mitigation is done by cryptographically binding the value of this parameter with a browser cookie.) (OpenID4VP: `state` values MUST only contain ASCII URL safe characters.) -->
-<dl>
-<dt><code>client_metadata</code> (OpenID4VP)</dt>
-<dd>
-OPTIONAL. A JSON object containing the Verifier metadata values. It MUST be UTF-8 encoded. The following metadata parameters MAY be used:
+</section>
+<section id="map-vp-authz" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="map-vp-authz"><span class="header-section-number">2.2</span> OpenID4VP authorization request parameters</h3>
+<section id="scope" class="level4" data-number="2.2.1">
+<h4 data-number="2.2.1" class="anchored" data-anchor-id="scope"><span class="header-section-number">2.2.1</span> <code>scope</code></h4>
+<p>The <code>scope</code> property, as defined in OAuth 2.0 (RFC 6749), is <em>required</em> for OpenID4VP when the authorization request does not contain the <code>dcql_query</code> parameter -- only one of them is allowed per request. Its value is a string of space-separated identifiers of <em>credential configurations</em>, each identifying a credential type requested to be issued at a credential endpoint.</p>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VP authorization request contains the <code>scope</code> property, then it MUST be processed as follows.</p>
+<ul>
+<li><p>If the request also contains the <code>dcql_query</code> property, the mapping SHOULD fail.</p></li>
+<li><p>If its space-separated value contains scopes that the AS does <strong>not</strong> recognize as an alias for a well-defined DCQL query, the mapping SHOULD faile.</p></li>
+<li><p>Otherwise, the scopes MUST be processed together, as if the request instead contained a <code>dcql</code> property with the concatenated <code>credentials</code> and <code>credential_sets</code> (sub)properties of the DCQL queries represented by the scope names.</p></li>
+</ul>
+</section>
+<section id="dcql_query" class="level4" data-number="2.2.2">
+<h4 data-number="2.2.2" class="anchored" data-anchor-id="dcql_query"><span class="header-section-number">2.2.2</span> <code>dcql_query</code></h4>
+<p>The <code>dcql_query</code> property is defined in OpenID4VP as <em>required</em> when the authorization request does not contain the <code>scope</code> parameter -- only one of them is allowed per request. Its value is a DCQL query indicating the requested credentials and credential sets.</p>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VP authorization request contains the <code>dcql_query</code> property, then it MUST be mapped in accordance with the following subsections.</p>
+<!--
+##### `credentials`
+
+The `credentials` (sub)property is defined in OpenID4VP as *required* in a DCQL query. Its value is a non-empty array of *credential queries*, specifying the requested Credentials.
+
+**Mapping**:
+
+Each credential query in the `credentials` (sub)property of a DCQL query MUST be mapped to a separate *rule*, in accordance with the following subsections.
+
+
+###### `id`
+
+The `id` field is defined in OpenID4VP as *required* for DCQL credential queries. Its value is a string handle, to be used in `credential_sets` constraints and/or eventual responses to refer to this credential query.
+
+**Mapping**:
+
+The `id` field of a request object MUST be mapped to the *identifier* of the *target* of the rule's *operation*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+
+
+###### `format`
+
+The `format` field is defined in OpenID4VP as *required* for DCQL credential queries. Its value is a string, specifying the requested *credential format*.
+
+
+###### `meta`
+
+The `meta` field is defined in OpenID4VP as *required* for DCQL credential queries. Its value is a JSON object, defining additional constraints posed by the client, that apply to the credential's format-specific metadata, rather than its content.
+
+
+###### `multiple`
+
+The `multiple` field is defined in OpenID4VP as *optional* for DCQL credential queries. Its boolean value indicates whether the requested credential is expected to be unique (`false`, the default), or not (`true`).
+
+
+###### `trusted_authorities`
+
+The `trusted_authorities` field is defined in OpenID4VP as *optional* for DCQL credential queries. Its value is an array of JSON objects, specifying the authoritative structures which the client expects the requested credentials to comply with.
+
+
+####### `type`
+
+The `type` (sub)field is defined in OpenID4VP as *required* when specifying trusted authorities. Its value is a unique string, indicating the type of trust information described by this object.
+
+
+####### `values`
+
+The `values` (sub)field is defined in OpenID4VP as *required* when specifying trusted authorities. Its value is a non-empty array of strings, providing the information of the type in question.
+
+
+###### `require_cryptographic_holder_binding`
+
+The `require_cryptographic_holder_binding` field is defined in OpenID4VP as *optional* for DCQL credential queries. Its boolean value indicates whether the client requests proof of cryptographic holder binding (`true`, the default), or not (`false`).
+
+
+###### `claims`
+
+The `claims` field is defined in OpenID4VP as *optional* for DCQL credential queries. Its value is an array of JSON objects, indicating which claims in the requested credential the client needs.
+
+
+####### `id`
+
+The `id` (sub)field is defined in OpenID4VP as *required* for DCQL claims objects if the credential query contains the `claim_sets` property. Its value is a string handle, to be used to refer to this particular claim in `claim_sets` constraints.
+
+
+####### `path`
+
+The `path` (sub)field is defined in OpenID4VP as *required* for DCQL credential queries' claims objects. Its value is a non-empty array of strings, representing the *claims path pointer* segments of the path to the claim within the requested credential.
+
+
+####### `values`
+
+The `values` (sub)field is defined in OpenID4VP as *optional* for DCQL credential queries' claims objects. Its value is an array of simple JSON values, providing the expected values of the claim.
+
+
+###### `claim_sets`
+
+The `claim_sets` field is defined in OpenID4VP as *optional* for DCQL credential queries. Its value is an array of arrays of strings, identifying the claims that the client requests to combine to satisfy its use case.
+
+
+##### `credential_sets`
+
+The `credential_sets` (sub)property is defined in OpenID4VP as *optional* in a DCQL query. Its value is a non-empty array of *credential **set** queries*, specifying additional constraints on the requested credentials.
+
+**Mapping**:
+
+If a DCQL query contains the `credential_sets` (sub)property, it MUST be mapped in accordance with the following subsections.
+
+
+###### `options`
+
+The `options` field is defined in OpenID4VP as *required* for DCQL credential set queries. Its value is a non-empty array of arrays of strings, identifying the credentials that the client requests to combine to satisfy its use case.
+
+
+###### `required`
+
+The `required` field is defined in OpenID4VP as *optional* for DCQL credential set queries. Its boolean value indicates whether this set of credentials is necessary to satisfy the client's use case (`true`, the default), or not (`false`). -->
+</section>
+<section id="response_mode" class="level4" data-number="2.2.3">
+<h4 data-number="2.2.3" class="anchored" data-anchor-id="response_mode"><span class="header-section-number">2.2.3</span> <code>response_mode</code></h4>
+<p>The <code>response_mode</code> property, as defined in OpenID&#39;s <em>OAuth 2.0 Multiple Response Type Encoding Practices</em>, is <em>required</em> in OpenID4VP. Its value is a string, indicating how the AS should return parameters to the client in response to authorization request.</p>
+<p>In addition to the existing values (<code>fragment</code>, <code>query</code>, <code>form_post</code>), OpenID4VP intriduces the mode <code>direct_post</code>, indicating the issuer to send its response to the client via a direct <code>POST</code> operation over an HTTPS connection.</p>
+<p><strong>Mapping</strong>:</p>
+<p>The <code>response_mode</code> property of an OpenID4VP authorization request MUST be mapped in accordance with the corresponding section of the GPM profile for OAuth 2.x, i.e., as the <em>notification method</em> of the mapping&#39;s <em>negotiate</em> object, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
+<!--
+ #### `request_uri_method`
+
+The `request_uri_method` property is defined by OpenID4VP as *optional* (and disallowed in the absecnce of the `request_uri` parameter). Its value is a string -- either `get` or `post` -- determining the HTTP method to be used to retrieve the RFC 9126 (*OAuth 2.0 Pushed Authorization Request*) request object at the `request_uri` included in the same request.
+-->
+<!--
+`nonce` (OIDC; OpenID4VP)
+: OPTIONAL \[REQUIRED for implicit or hybrid flows; and for OpenID4VP with Holder Binding Proofs]. String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. Sufficient entropy must be present in the nonce values used to prevent attackers from guessing values. (OpenID4VP: A case-sensitive String representing a value to securely bind Verifiable Presentation(s) provided by the Wallet to the particular transaction. The Verifier MUST create a fresh, cryptographically random number with sufficient entropy for every Authorization Request, store it with its current session, and pass it in the `nonce` Authorization Request Parameter to the Wallet ... Values MUST only contain ASCII URL safe characters.)
+
+`state` (RFC 6749; OIDC; OpenID4VP)
+: RECOMMENDED \[REQUIRED in OpenID4VP without Holder Binding Proofs (since then `nonce` is not returned in the response)]. An opaque value used by the client to maintain state between the request and callback. The authorization server includes this value when redirecting the user agent back to the client. (OIDC: Typically, Cross-Site Request Forgery (CSRF, XSRF) mitigation is done by cryptographically binding the value of this parameter with a browser cookie.) (OpenID4VP: `state` values MUST only contain ASCII URL safe characters.)
+-->
+</section>
+<section id="client_id" class="level4" data-number="2.2.4">
+<h4 data-number="2.2.4" class="anchored" data-anchor-id="client_id"><span class="header-section-number">2.2.4</span> <code>client_id</code></h4>
+<p>The <code>client_id</code> property, as defined in RFC 6749, is <em>required</em> in OpenID4VP. Its value is a unique string handle, identifying the client within the context of the AS.</p>
+<p>OpenID4VP explicitly supports client identifiers minted by third parties, which are prefixed with a corresponding <em>client identifier prefix</em>.</p>
+<p><strong>Mapping</strong>:</p>
+<p>The <code>client_id</code> property of an OpenID4VP authorization request MUST be mapped in accordance with the corresponding section of the GPM profile for OAuth 2.x, i.e., as the <em>identifier</em> of the mapping&#39;s <em>negotiation client</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
+</section>
+<section id="client_metadata" class="level4" data-number="2.2.5">
+<h4 data-number="2.2.5" class="anchored" data-anchor-id="client_metadata"><span class="header-section-number">2.2.5</span> <code>client_metadata</code></h4>
+<p>The <code>client_metadata</code> property is defined in OpenID4VP as <em>optional</em>. Its value is a JSON object, containing additional metadata about the client.</p>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VP authorization request contains the <code>client_metadata</code> property, it MUST be mapped in accordance with the following subsections.</p>
 <dl>
 <dt><code>jwks</code></dt>
 <dd>
@@ -2404,106 +2422,59 @@ OPTIONAL. Non-empty array of strings, where each string is a JWE <code>enc</code
 REQUIRED when not available to the Wallet via another mechanism. Authoritative data the Wallet is able to obtain about the Client from other sources ... take precedence over the values passed in <code>client_metadata</code>. Other metadata parameters MUST be ignored unless a profile of this specification explicitly defines them as usable in the <code>client_metadata</code> parameter.
 </dd>
 </dl>
-</dd>
-<dt><code>verifier_info</code> (OpenID4VP)</dt>
-<dd>
-OPTIONAL. A non-empty array of attestations about the Verifier relevant to the Credential Request. These attestations MAY include Verifier metadata, policies, trust status, or authorizations. Attestations are intended to support authorization decisions, inform Wallet policy enforcement, or enrich the End-User consent dialog.
-<dl>
-<dt><code>format</code></dt>
-<dd>
-REQUIRED. A string that identifies the format of the attestation and how it is encoded.
-</dd>
-<dt><code>data</code></dt>
-<dd>
-REQUIRED. An object or string containing an attestation (e.g. a JWT). The payload structure is defined on a per format level. It is at the discretion of the Wallet whether it uses the information from <code>verifier_info</code>. Factors that influence such Wallet&#39;s decision include, but are not limited to, trust framework the Wallet supports, specific policies defined by the Issuers or ecosystem, and profiles of this specification.
-</dd>
-<dt><code>credential_ids</code></dt>
-<dd>
-OPTIONAL. A non-empty array of strings each referencing a Credential requested by the Verifier for which the attestation is relevant. Each string matches the <code>id</code> field in a DCQL Credential Query. If omitted, the attestation is relevant to all requested Credentials.
-</dd>
-</dl>
-</dd>
-<dt><code>request_uri_method</code> (OpenID4VP)</dt>
-<dd>
-OPTIONAL [and MUST NOT be present if a <code>request_uri</code> parameter is not present.]. A string determining the HTTP method to be used when the <code>request_uri</code> parameter is included in the same request. Two case-sensitive valid values are defined in this specification: <code>get</code> and <code>post</code>. If <code>request_uri_method</code> value is <code>get</code>, the Wallet MUST send the request to retrieve the Request Object using the HTTP GET method ... If <code>request_uri_method</code> value is <code>post</code>, a supporting Wallet MUST send the request using the HTTP POST method ... If the <code>request_uri_method</code> parameter is not present, the Wallet MUST process the <code>request_uri</code> parameter as defined in RFC9101. Wallets not supporting the <code>post</code> method will send a <code>GET</code> request to the Request URI ... If the Verifier set the <code>request_uri_method</code> parameter value to <code>post</code> and there is no other means to convey its capabilities to the Wallet, it SHOULD add the <code>client_metadata</code> parameter to the Authorization Request. This enables the Wallet to assess the Verifier&#39;s capabilities, allowing it to transmit only the relevant capabilities through the <code>wallet_metadata</code> parameter in the Request URI POST request.
-</dd>
-<dt><code>response_mode</code> (<span class="citation" data-cites="oauth-responses">@oauth-responses</span>; <span class="citation" data-cites="oidc-response-type-encoding">@oidc-response-type-encoding</span>; OpenID4VP)</dt>
-<dd>
-OPTIONAL [but NOT RECOMMENDED when it is the default mode for the specified Response Type; yet REQUIRED in OpenID4VP]. Informs the Authorization Server of the mechanism to be used for returning parameters from the Authorization Endpoint. (OpenID4VP: The new Response Mode <code>direct_post</code>[indicates] the Wallet to send the response to the Verifier via an HTTPS connection ... It can also be used to request that the resulting response be encrypted.)
-</dd>
-<dt>&lt;!-- ?? <code>delegation</code> (<span class="citation" data-cites="draft-li-oauth-delegated-authorization">@draft-li-oauth-delegated-authorization</span>)</dt>
-<dd>
-REQUIRED [for delegation token requests]. A <code>true</code> [boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token. --&gt;
-</dd>
-<dt><code>state</code> (RFC 6749; OIDC; OpenID4VP)</dt>
-<dd>
-RECOMMENDED [REQUIRED in OpenID4VP without Holder Binding Proofs (since then <code>nonce</code> is not returned in the response)]. An opaque value used by the client to maintain state between the request and callback. The authorization server includes this value when redirecting the user agent back to the client. (OIDC: Typically, Cross-Site Request Forgery (CSRF, XSRF) mitigation is done by cryptographically binding the value of this parameter with a browser cookie.) (OpenID4VP: <code>state</code> values MUST only contain ASCII URL safe characters.)
-</dd>
-<dt><code>issuer_state</code> (OpenID4VCI)</dt>
-<dd>
-OPTIONAL. String value identifying a certain processing context at the Credential Issuer. A value for this parameter is typically passed in a Credential Offer from the Credential Issuer to the Wallet.
-</dd>
-<dt><code>nonce</code> (OIDC; OpenID4VP)</dt>
-<dd>
-OPTIONAL [REQUIRED for implicit or hybrid flows; and for OpenID4VP with Holder Binding Proofs]. String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. Sufficient entropy must be present in the nonce values used to prevent attackers from guessing values. (OpenID4VP: A case-sensitive String representing a value to securely bind Verifiable Presentation(s) provided by the Wallet to the particular transaction. The Verifier MUST create a fresh, cryptographically random number with sufficient entropy for every Authorization Request, store it with its current session, and pass it in the <code>nonce</code> Authorization Request Parameter to the Wallet ... Values MUST only contain ASCII URL safe characters.)
-</dd>
-<dt><code>transaction_data</code> (OpenID4VP)</dt>
-<dd>
-OPTIONAL. Non-empty array of strings, where each string is a base64url-encoded JSON object that contains a typed parameter set with details about the transaction that the Verifier is requesting the End-User to authorize.
-<dl>
-<dt><code>type</code></dt>
-<dd>
-REQUIRED. String that identifies the type of transaction data. This value determines parameters that can be included in the <code>transaction_data</code> object.
-</dd>
-<dt><code>credential_ids</code></dt>
-<dd>
-REQUIRED. Non-empty array of strings each referencing a Credential requested by the Verifier that can be used to authorize this transaction. The string matches the <code>id</code> field in the DCQL Credential Query. If there is more than one element in the array, the Wallet MUST use only one of the referenced Credentials for transaction authorization. Each document specifying details of a transaction data type defines what Credential(s) can be used to authorize those transactions. Those Credential(s) can be issued specifically for the transaction authorization use case or re-use existing Credential(s) used for user identification.
-</dd>
-</dl>
-</dd>
-</dl>
-<hr>
-<p>JWT ??</p>
-<p>(<span class="citation" data-cites="openid-connect-core-1_0">@openid-connect-core-1_0</span>: Three representations of Claim Values are defined by this specification: Normal Claims ... that are directly asserted by the OpenID Provider; Aggregated Claims ... that are asserted by a Claims Provider other than the OpenID Provider but are returned by OpenID Provider; Distributed Claims ... that are asserted by a Claims Provider other than the OpenID Provider but are returned as references by the OpenID Provider. Normal Claims must be supported. Support for Aggregated Claims and Distributed Claims is optional ... Normal Claims are represented as members in a JSON object. The Claim Name is the member name and the Claim Value is the member value ... Aggregated and distributed Claims are represented by using special <code>_claim_names</code> and <code>_claim_sources</code> members of the JSON object containing the Claims.)</p>
-<dl>
-<dt><code>_claim_names</code> (OIDC)</dt>
-<dd>
-OPTIONAL. JSON object whose member names are the Claim Names for the Aggregated and Distributed Claims. The member values are references to the member names in the <code>_claim_sources</code> member from which the actual Claim Values can be retrieved.
-</dd>
-<dt><code>_claim_sources</code> (OIDC)</dt>
-<dd>
-OPTIONAL. JSON object whose member names are referenced by the member values of the <code>_claim_names</code> member. The member values contain sets of Aggregated Claims or reference locations for Distributed Claims. The member values can have one of the following formats depending on whether it is providing Aggregated or Distributed Claims:
-<ul>
-<li><p>Aggregated Claims: [A] JSON object that must contain the <code>JWT</code> member ... Other members may be present.</p>
-<dl>
-<dt><code>JWT</code></dt>
-<dd>
-REQUIRED. A JWT that must contain all the Claims in the <code>_claim_names</code> object that references the corresponding <code>_claim_sources</code> member.
-</dd>
-</dl></li>
-<li><p>Distributed Claims: [A] JSON object that contains the following members and values.</p>
-<dl>
-<dt><code>endpoint</code></dt>
-<dd>
-REQUIRED. [An] OAuth 2.0 resource endpoint [URL] from which the associated Claim can be retrieved ... as a JWT. (<span class="citation" data-cites="openid-connect-4-identity-assurance">@openid-connect-4-identity-assurance</span>: The URL that is the value of the endpoint element in any distributed <code>_claim_source</code> sub-element shall use the <code>https</code> URI scheme and the JWT returned should not be accessible via any other URI scheme.)
-</dd>
-<dt><code>access_token</code></dt>
-<dd>
-OPTIONAL. [An] access token enabling retrieval of the Claims from the endpoint URL by using the OAuth 2.0 Bearer Token Usage [RFC6750] protocol. Claims should be requested using the Authorization Request header field and Claims Providers must support this method. If the Access Token is not available, RPs may need to retrieve the Access Token out of band or use an Access Token that was pre-negotiated between the Claims Provider and RP, or the Claims Provider may reauthenticate the End-User and/or reauthorize the RP.
-</dd>
-</dl></li>
-</ul>
-A <code>sub</code> (subject) Claim should not be returned from the Claims Provider [or contained in the JWT] unless its value is an identifier for the End-User at the Claims Provider (and not for the OpenID Provider or another party). An <code>iss</code> (issuer) Claim should be included in any JWT issued by a Claims Provider so that the Claims Provider&#39;s keys can be retrieved for signature validation of the JWT. (<span class="citation" data-cites="openid-connect-4-identity-assurance">@openid-connect-4-identity-assurance</span>: For aggregated or distributed claims, every assertion provided by the external claims source shall contain: a <code>typ</code> header parameter with the value <code>provided-claims+jwt</code>, an <code>iss</code> claim identifying the claims source, a <code>sub</code> claim identifying the end-user in the context of the claim source, and a <code>verified_claims</code> element containing one or more <code>verified_claims</code> objects. To ensure that assertions cannot be confused with OpenID Connect ID Tokens, assertions shall not contain: an <code>exp</code> claim, or an <code>aud</code> claim.)
-</dd>
-<dt><code>verified_claims</code> (<span class="citation" data-cites="openid-connect-4-identity-assurance-1_0">@openid-connect-4-identity-assurance-1_0</span>; cf. request)</dt>
-<dd>
-OPTIONAL. [An] element in an aggregated or distributed claims object [which has] one of the following forms: a JSON string referring to a certain claim source (as defined in OpenID); a JSON array of strings referring to the different claim sources; a JSON object composed of sub-elements formatted with the syntax as defined for requesting <code>verified_claims</code> where the name of each object is a name for the respective claim source. Every such named object contains sub-objects called <code>claims</code> and <code>verification</code> expressing data provided by the respective claims source. This allows the RP to look ahead before it actually requests distributed claims in order to prevent extra time, cost, data collisions, etc. caused by these requests.
-</dd>
-</dl>
+</section>
+<section id="verifier_info" class="level4" data-number="2.2.6">
+<h4 data-number="2.2.6" class="anchored" data-anchor-id="verifier_info"><span class="header-section-number">2.2.6</span> <code>verifier_info</code></h4>
+<p>The <code>verifier_info</code> property is defined in OpenID4VP as <em>optional</em>. Its value is an array of attestation objects (about the verifier), intended to support policy decisions, enforcement, or user experience.</p>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VP authorization request contains the <code>verifier_info</code> property, it MUST be mapped in accordance with the following subsections.</p>
+<section id="format" class="level5" data-number="2.2.6.1">
+<h5 data-number="2.2.6.1" class="anchored" data-anchor-id="format"><span class="header-section-number">2.2.6.1</span> <code>format</code></h5>
+<p>The <code>format</code> field is defined by OpenID4VP as <em>required</em> for attestation objects. Its value is a string, identifying the structure and serialization of the attestation.</p>
+<p><strong>Mapping</strong>:</p>
+<p>The value of the <code>format</code> property of an attestation object MUST be mapped to the <em>class</em> of ....., prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p>
+</section>
+<section id="data" class="level5" data-number="2.2.6.2">
+<h5 data-number="2.2.6.2" class="anchored" data-anchor-id="data"><span class="header-section-number">2.2.6.2</span> <code>data</code></h5>
+<p>The <code>data</code> field is defined by OpenID4VP as <em>required</em> for attestation objects. Its value is either a string or an object, containing the actual attestation, formatted in accordance with the value of the <code>format</code> property.</p>
+<p><strong>Mapping</strong>:</p>
+<p>...</p>
+</section>
+<section id="credential_ids" class="level5" data-number="2.2.6.3">
+<h5 data-number="2.2.6.3" class="anchored" data-anchor-id="credential_ids"><span class="header-section-number">2.2.6.3</span> <code>credential_ids</code></h5>
+<p>The <code>credential_ids</code> field is defined by OpenID4VP as <em>optional</em> for attestation objects. Its value is an array of strings, identifying the requested credentials (in the DCQL query) for which the attestation in question is relevant -- all requested credentials if this field is absent.</p>
+<p><strong>Mapping</strong>:</p>
+<p>...</p>
 </section>
 </section>
-<section id="mapping-to" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="mapping-to"><span class="header-section-number">3</span> Mapping GPM to OpenID</h2>
+<section id="transaction_data" class="level4" data-number="2.2.7">
+<h4 data-number="2.2.7" class="anchored" data-anchor-id="transaction_data"><span class="header-section-number">2.2.7</span> <code>transaction_data</code></h4>
+<p>The <code>transaction_data</code> property is defined in OpenID4VP as <em>optional</em>. Its value is an array of base64url-serializations of JSON objects, providing information about the transaction the verifier is requesting.</p>
+<p><strong>Mapping</strong>:</p>
+<p>If an OpenID4VP authorization request contains the <code>transaction_data</code> property, it MUST be mapped in accordance with the following subsections.</p>
+<section id="type" class="level5" data-number="2.2.7.1">
+<h5 data-number="2.2.7.1" class="anchored" data-anchor-id="type"><span class="header-section-number">2.2.7.1</span> <code>type</code></h5>
+<p>The <code>type</code> field is defined by OpenID4VP as <em>required</em> for transaction data objects. Its value is a string, identifying the type of transaction data the object in question provides.</p>
+<p><strong>Mapping</strong>:</p>
+<p>The value of the <code>type</code> property of a transaction data object MUST be mapped to the <em>class</em> of ....., prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p>
+</section>
+<section id="credential_ids-1" class="level5" data-number="2.2.7.2">
+<h5 data-number="2.2.7.2" class="anchored" data-anchor-id="credential_ids-1"><span class="header-section-number">2.2.7.2</span> <code>credential_ids</code></h5>
+<p>The <code>credential_ids</code> field is defined by OpenID4VP as <em>required</em> for transaction data objects. Its value is a non-empty array of strings, identifying the requested credential (in the DCQL query) ........ each referencing a Credential requested by the Verifier that can be used to authorize this transaction. The string matches the <code>id</code> field in the DCQL Credential Query. If there is more than one element in the array, the Wallet MUST use only one of the referenced Credentials for transaction authorization. Each document specifying details of a transaction data type defines what Credential(s) can be used to authorize those transactions. Those Credential(s) can be issued specifically for the transaction authorization use case or re-use existing Credential(s) used for user identification.</p>
+<p><strong>Mapping</strong>:</p>
+<p>...</p>
+<!--
+### OpenID4VCI token request parameters {#map-vci-token}
+
+
+### OpenID4VP token request parameters {#map-vp-token}
+
+
+## Mapping GPM to OpenID {#mapping-to}
+-->
+</section>
+</section>
+</section>
 </section>
 
 </main>
