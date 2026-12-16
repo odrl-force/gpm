@@ -15,7 +15,6 @@
 *.nt
 lib
 out
-output
 /lua
 /luarocks
 /lua_modules

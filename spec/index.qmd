@@ -1,29 +1,43 @@
 
-## Introduction {-}
+## Abstract {.abstract .unnumbered}
 
-Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely used standards, including XACML (3.0), OAuth (2.0) and OpenID Connect (2.0). However, after years of patchwork, an overload of extensions, and multiple attempted evolutions -- OAuth 2.1, the Grant Negotiation and Authorization Protocol, OpenID's specifications around Digital Credential, multiple Data Spaces approaches -- their age has begun to show:
+…
+
+
+## Status of this document {-}
+
+This document is a **draft** for a technical specification published by the Knowledge on Web Scale (KNoWS) group of the Internet Technology and Data Science Lab (IDLab), an imec-affiliated research group at Ghent University (UGent).
+
+It is a **working document**, which represents active research at its time of publication. As such, it [has NOT been publicly reviewed]{.underline}, may be subject to changes, and other documents may supersede it at any time.
+
+The specification proposed in this document forms the **core model** for a generalized policy management framework, and aims to provide the foundations for a deep interoperability between existing access control and usage control standards. The actual integration of each external standard with the framework proposed in this document will happen in additional **profile specifications** that provide the mappings between the two.
+
+*Comments regarding this document are welcome, via the [GitHub issue tracker](https://github.com/odrl-force/gpm/issues), but the editors do NOT guarantee that this feedback will be processed, or when.*
+
+
+## Introduction
+
+Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely used standards, including XACML [@oasis:xacml], OAuth [@ietf:rfc6749], and OpenID Connect [@openid:connect]. However, after years of patchwork, an overload of extensions, and multiple attempted evolutions -- OAuth 2.1 [@ietf:oauth21], the Grant Negotiation and Authorization Protocol [@ietf:rfc9635], OpenID's specifications around Digital Credentials [@openid:vci;@openid:vp], multiple Data Spaces approaches -- their age has begun to show:
 
   - While some of these alternatives are somewhat compatible from afar, most are far from interoperable.
+
   - Many of them fail to adhere to basic principles of Web standards, such as the orthogonality between authentication and authorization.
+
   - Few of them establish a link with personal digital rights in contemporary legislation.
+
   - With the exception of certain approaches to Data Spaces, none of them takes into account the current emphasis on *usage*, rather than mere *access* control.
 
-Rather than providing yet another alternative to these historical behemoths and their more recent competitors, this specification builds on top of them, by
+Rather than providing yet another alternative to these historical behemoths and their more recent competitors, this specification builds on top of them:
 
-  - extracting the shared core of information from the different messages passed within each of these frameworks;
-  - aggregating the less common aspects that are unique to one or more of them;
-  - constructing a generalized model that encompasses both kinds of data;
-  - providing mappings between the proposed model and each of the existing frameworks; and
-  - binding similar steps in the protocols to their counterpart in an generic, abstract flow.
+  - It extracts the shared core of information from the different messages passed within each of these frameworks.
 
-::: {.callout-warning}
-# To do
+  - It aggregates the less common aspects that are unique to one or more of them.
 
-List generalized specs
-:::
+  - It constructs a generalized model that encompasses both kinds of data.
 
-<!---------------------------------------------------------------------------->
+  - It provides mappings between the proposed model and each of the existing frameworks.
 
-{{< include _parts/terms.qmd >}}
+  - It binds similar steps in the protocols to their counterpart in an generic, abstract flow.
+
 
 {{< include _parts/model.qmd >}}

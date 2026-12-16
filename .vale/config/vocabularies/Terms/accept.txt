@@ -1,3 +1,6 @@
+(JWK|jwk)s?
+(SET|(S|s)et)s?
+(URI|uri)s?
 @openid
 [Aa]ccessors?
 [Bb]ooleans?
@@ -16,15 +19,13 @@ Dataspaces?
 facto
 HTTPS?
 https?:.*
+IDLab
 IETF
 IRIs
-(JWK|jwk)s?
 JWTs?
 Kantara
 mapping's
 OAuth
 OpenID
 RPs?
-(SET|(S|s)et)s?
-(URI|uri)s?
 subpropert(y|ies)

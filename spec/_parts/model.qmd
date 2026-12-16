@@ -1,155 +1,163 @@
 
-## Policy Request Model
+## Policy request model
 
-This section introduces the generalized conceptual model for policy requests. It names and describes the different informational aspects of a request message. These can be divided into two categories, which constitute the direct (i.e., top-level) properties of a request.
+This section introduces the generalized **conceptual model** for **policy request messages**: *interactions in which one party requests another to create, update, or provide proof of a mutually agreed policy*. The following subsections name and describe the different informational aspects of such requests. @fig-model visualizes the model as an entity--relationship diagram.
 
-  **`identifier`** (*optional*)
-  : A unique identifier for the Request.
+```{mermaid}
+%%| column: page
+%%| label: fig-model
+%%| fig-cap: "A visual representation of the General Policy Management model"
+%%| file: ../assets/model.mmd
+```
 
-  **`class`** (*optional*)
-  : The type of Request.
+<!--
+<dfn>display</dfn>
+: A formatted value (informally) providing human-readable material representing the entity.
+-->
 
-  **`policy`** (*required*)
-  : One or more **Policies** to which the Request pertains.
+<!--
+<dfn>link</dfn>
+: A formatted value (informally) linking to further information about the entity.
+-->
 
-  **`negotiation`** (*recommended*)
-  : The preferences and parameters needed for the continuation of the negotiation process.
+### Message
+
+At the highest level, Messages contain some general information about the interaction and their content.
+
+<dfn>identifier</dfn> [optional]{.spec}
+: A unique identifier for the Message.
+
+<dfn>class</dfn> [recommended]{.spec}
+: The type of Message.
+
+<!--
+<dfn>interaction</dfn> [optional]{.spec}
+: InteractionMethod IRI
+-->
+
+<!--
+<dfn>notification</dfn> [optional]{.spec}
+: NotificationMethod IRI, NotificationURI IRI
+-->
+
+<!--
+<dfn>security</dfn> [recommended]{.spec}
+: HashAlgorithm IRI, Challenge string, Nonce string
+-->
+
+### Request
+
+Apart from general information, a Request Message also contains the actual content which constitutes the Request.
+
+<dfn>policy</dfn> [required]{.spec}
+: One or more Policies to which the Request pertains.
+
+<dfn>recipient</dfn> [recommended]{.spec} <!-- requester -->
+: The Operator making the Request on behalf of the User(s).
+
+<dfn>client</dfn> [recommended]{.spec}
+: The software Agent (instance) used to make the Request.
+
+<dfn>holder</dfn> [optional]{.spec} <!-- manager -->
+: The Operator that makes the actual authorization decision(s) on behalf of the Owner(s). (Since this is usually not known upfront by the Requester, it is typically not explicitly identified.)
+
+<dfn>server</dfn> [optional]{.spec}
+: The software Agent through which the holder manages the authorization decision(s). (Since this is usually the system to which the request is sent, it is typically not explicitly identified.)
 
 
 ### Policies
 
-**<dfn>Policies</dfn>** bundle Rules requested and/or managed by the same parties. They constitute the *legal* perspective of the Request, and include the following properties.
+Policies bundle Rules requested and/or managed by the same parties. They constitute the *legal perspective* of the Request, and include the following properties.
 
-  **`identifier`** (*optional*)
-  : A unique identifier for the Policy.
+<dfn>identifier</dfn> [optional]{.spec}
+: A unique identifier for the Policy.
 
-  **`class`** (*optional*)
-  : The type of Policy.
+<dfn>class</dfn> [optional]{.spec}
+: The type of Policy.
 
-  **`rule`** (*required*)
-  : One or more **Rules** to which the Policy pertains.
+<dfn>rule</dfn> [required]{.spec}
+: One or more **Rules** to which the Policy pertains.
 
-  **`user`** (*recommended*)
-  : The Party on whose behalf the Policy is requested.
+<dfn>user</dfn> [recommended]{.spec}
+: The Party on whose behalf the Policy is requested.
     <!-- who bears the ultimate responsibility for adherence to an eventual agreement -->
 
-  **`owner`** (*optional*)
-  : The Party on whose behalf the Policy will be accepted or rejected -- i.e., who ultimately grants or denies authorization.
+<dfn>owner</dfn> [optional]{.spec}
+: The Party on whose behalf the Policy will be accepted or rejected -- i.e., who ultimately grants or denies authorization.
   <!-- When not explicitly identified, this role is subsumed by the User. -->
 
 
 ### Rules
 
-**<dfn>Rules</dfn>** are *modal statements* about an Operation. They consist of the following properties.
+<dfn>Rules</dfn> are *modal statements* about an Operation. They consist of the following properties.
 
-  **`identifier`** (*optional*)
-  : A unique identifier for the Rule.
+<dfn>identifier</dfn> [optional]{.spec}
+: A unique identifier for the Rule.
 
-  **`class`** (*required*)
-  : The type of Rule; in particular, the modality of the statement.
-    This specification defines three modal classes: `authorization`, `prohibition`, `obligation`.
+<dfn>class</dfn> [required]{.spec}
+: The type of Rule; in particular, the modality of the statement.
 
-  **`operation`** (*required*)
-  : The Operation which forms the content of the statement.
+  This specification defines three modal classes: <dfn>authorization</dfn>, <dfn>prohibition</dfn>, <dfn>obligation</dfn>.
 
-  **`importance`** (*optional*)
-  : The level of importance this Rule has within the Policy it is part of.
+<dfn>operation</dfn> [required]{.spec}
+: The Operation which forms the content of the statement.
+
+<dfn>importance</dfn> [optional]{.spec}
+: The level of importance this Rule has within the Policy it is part of.
 
 
 ### Operations
 
-**<dfn>Operations</dfn>** are patterns that describe events, to which Rules apply. They constitute the operational perspective of a Rule, describing actions, and the roles involved in them. Operations have the following properties.
+<dfn>Operations</dfn> are patterns that describe events, viz. those to which Rules apply. They constitute the *operational perspective* of a Rule, describing actions, and the roles involved in them. Operations have the following properties.
 
-  **`identifier`** (*optional*)
-  : A unique identifier for the Operation.
+<dfn>identifier</dfn> [optional]{.spec}
+: A unique identifier for the Operation.
     <!-- A formatted value (informally) identifying the operation. -->
 
-  **`class`** (*optional*)
-  : The type of Operation.
+<dfn>class</dfn> [optional]{.spec}
+: The type of Operation.
     <!-- A formatted value (informally) representing a type of operation. -->
 
-  **`action`** (*required*)
-  : The Action the operation would perform.
+<dfn>action</dfn> [required]{.spec}
+: The Action the operation would perform.
 
-  **`consumer`** (*recommended*)
-  : The Operator who would execute the Operation on behalf of the User.
+<dfn>consumer</dfn> [recommended]{.spec}
+: The Operator who would execute the Operation on behalf of the User.
     <!-- When not explicitly identified, this role is subsumed by the requesting party. -->
 
-  **`client`** (*recommended*)
-  : The software Agent (instance) though which the Consumer makes use of the service.
+<dfn>client</dfn> [recommended]{.spec}
+: The software Agent (instance) through which the Consumer makes use of the service.
     <!-- When not explicitly identified, this role is subsumed by the requesting client (user agent). -->
 
-  **`provider`** (*recommended*)
-  : The Operator who provides a service on behalf of the Owner, and with whom the Consumer will interact in order to execute the Operation.
+<dfn>provider</dfn> [recommended]{.spec}
+: The Operator who provides a service on behalf of the Owner, and with whom the Consumer will interact in order to execute the Operation.
 
-  **`server`** (*recommended*)
-  : The software Agent (instance) through which the Provider offers the service.
+<dfn>server</dfn> [recommended]{.spec}
+: The software Agent (instance) through which the Provider offers the service.
 
-  **`target`** (*recommended*)
-  : The Asset on which the operation would be executed.
-
-
-### Negotiation
-
-  **`recipient`** (*recommended*) <!-- requester -->
-  : The Operator making the Request on behalf of the User(s).
-
-  **`client`** (*recommended*)
-  : The software Agent (instance) used to make the Request.
-
-  **`holder`** (*optional*) <!-- manager -->
-  : The Operator that makes the actual authorization decision(s) on behalf of the Owner(s). (Since this is usually not known upfront by the Requester, it is typically not explicitly identified.)
-
-  **`server`** (*optional*)
-  : The software Agent through which the holder manages the authorization decision(s). (Since this is usually the system to which the request is sent, it is typically not explicitly identified.)
-
-  <!--
-  **`interaction`** (*optional*)
-  : InteractionMethod iri
-  -->
-
-  <!--
-  **`notification`** (*optional*)
-  : NotificationMethod iri, NotificationURI iri
-  -->
-
-  <!--
-  **`security`** (*recommended*)
-  : HashAlgorithm iri, Challenge string, Nonce string
-  -->
-
+<dfn>target</dfn> [recommended]{.spec}
+: The Asset on which the operation would be executed.
 
 ### Identification & authentication
 
 The information pertaining different roles primarily serves to identify the entities involved, by combining any of the following properties.
 
-  **<dfn>identifier</dfn>**
-  : A formatted value (informally) identifying the entity in a certain context.
+<dfn>identifier</dfn>
+: A formatted value (informally) identifying the entity in a certain context.
 
-  **<dfn>class</dfn>**
-  : A formatted value (informally) representing a group of entities to which the entity belongs.
+<dfn>class</dfn>
+: A formatted value (informally) representing a group of entities to which the entity belongs.
 
-  **<dfn>key</dfn>**
-  : A formatted value (authoritatively) representing one or more cryptographic keys of the entity.
-
-  **<dfn>assertion</dfn>**
-  : A formatted value (authoritatively) representing one or more verifiable claims about the entity.
-
+<dfn>key</dfn>
+: A formatted value (authoritatively) representing one or more cryptographic keys of the entity.
 
   <!--
-  **<dfn>display</dfn>**
-  : A formatted value (informally) providing human-readable material representing the entity.
+  #### Keys
+    Usage iri
+    JWK node
+    Certificate node
+    Thumbprint string
   -->
 
-  <!--
-  **<dfn>link</dfn>**
-  : A formatted value (informally) linking to further information about the entity.
-  -->
-
-<!--
-#### Keys
-  Usage iri
-  JWK node
-  Certificate node
-  Thumbprint string
--->
+<dfn>assertion</dfn>
+: A formatted value (authoritatively) representing one or more verifiable claims about the entity.

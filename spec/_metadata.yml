@@ -1,4 +1,63 @@
 
 title: Generalized Policy Management
 
+date: last-modified
+date-format: "DD MMMM YYYY"
+
+author:
+  - name:
+      given: Wouter
+      family: Termont
+    orcid: 0000-0002-2968-1394
+    email: wouter.termont@ugent.be
+    affiliation:
+      - name: IDLab (imec -- UGent)
+        group: KNoWS
+        address: Technologiepark-Zwijnaarde 126
+        postal-code: 9052
+        city: Ghent
+        country: Belgium
+        url: https://knows.idlab.ugent.be
+
+license:
+  type: CC BY-SA
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+  text: |
+    This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International
+
+copyright:
+  holder: IDLab (imec-UGent)
+  year: 2026
+
 format: html
+
+def-title:
+def-prefix:
+
+toc: true
+toc-depth: 4
+toc-location: left
+toc-expand: true
+anchor-sections: true
+number-sections: true
+number-depth: 3
+
+title-block-banner: "#0b7e4d"
+smooth-scroll: true
+lightbox: true
+
+include-in-header:
+  text: |
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@v13-beta/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true });</script>
+
+# max-width: 1400px
+# mainfont
+# fontsize
+# fontcolor
+# linkcolor
+# monofont
+# monobackgroundcolor
+# backgroundcolor
+# linestretch
+# margin-left, margin-right, margin-top, margin-bottom

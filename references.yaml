@@ -1,0 +1,1237 @@
+
+#@draft-li-oauth-delegated-authorization
+#@draft-zehavi-oauth-app2app-browserless
+#@openid-client-initiated-backchannel-authentication
+#@openid-connect-modrna-authentication-1_0
+#@openid-igov-oauth2
+#@draft-ietf-oauth-RFC 8725bis
+#@draft-ietf-oauth-browser-based-apps
+#@draft-ietf-oauth-security-topics-update
+#@draft-ietf-oauth-browser-based-apps
+#@draft-ietf-oauth-first-party-apps
+#@draft-ietf-oauth-identity-assertion-authz-grant
+
+- URL: https://www.rfc-editor.org/info/rfc9396/
+  title: OAuth 2.0 Rich Authorization Requests
+  short-title: Rich Authorization Requests
+  author:
+  - T. Lodderstedt
+  - J. Richer
+  - B. Campbell
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9396
+  issued: 2023-05
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc9126/
+  title: OAuth 2.0 Pushed Authorization Requests
+  short-title: Pushed Authorization Requests
+  author:
+  - T. Lodderstedt
+  - B. Campbell
+  - N. Sakimura
+  - D. Tonge
+  - F. Skokan
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9126
+  issued: 2021-09
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc9101/
+  title: 'The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)'
+  author:
+  - N. Sakimura
+  - J. Bradley
+  - M. Jones
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9101
+  issued: 2021-08
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc8707/
+  title: Resource Indicators for OAuth 2.0
+  author:
+  - B. Campbell
+  - J. Bradley
+  - H. Tschofenig
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc8707
+  issued: 2020-02
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc8693/
+  title: OAuth 2.0 Token Exchange
+  short-title: Token Exchange
+  author:
+  - M. Jones
+  - A. Nadalin
+  - B. Campbell, Ed.
+  - J. Bradley
+  - C. Mortimore
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc8693
+  issued: 2020-01
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc8628/
+  title: OAuth 2.0 Device Authorization Grant
+  short-title: Device Authorization Grant
+  author:
+  - W. Denniss
+  - J. Bradley
+  - M. Jones
+  - H. Tschofenig
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc8628
+  issued: 2019-08
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc7636/
+  title: Proof Key for Code Exchange by OAuth Public Clients
+  short-title: Proof Key for Code Exchange
+  author:
+  - N. Sakimura, Ed.
+  - J. Bradley
+  - N. Agarwal
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc7636
+  issued: 2015-09
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc7523/
+  title: JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization
+  short-title: JSON Web Token Profile for OAuth 2.0
+  author:
+  - M. Jones
+  - B. Campbell
+  - C. Mortimore
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc7523
+  issued: 2015-05
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc7521/
+  title: Assertion Framework for OAuth 2.0 Client Authentication and Authorization Grants
+  short-title: Assertion Framework for OAuth 2.0
+  author:
+  - B. Campbell
+  - C. Mortimore
+  - M. Jones
+  - Y. Goland
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc7521
+  issued: 2015-05
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc8485/
+  title: Vectors of Trust
+  author:
+  - J. Richer, Ed.
+  - L. Johansson
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc8485
+  issued: 2018-10
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc9200/
+  title: Authentication and Authorization for Constrained Environments Using the OAuth 2.0 Framework (ACE-OAuth)
+  short-title: Authentication and Authorization for Constrained Environments Using OAuth 2.0
+  author:
+  - L. Seitz
+  - G. Selander
+  - E. Wahlstroem
+  - S. Erdtman
+  - H. Tschofenig
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9200
+  issued: 2022-08
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc9201/
+  title: Additional OAuth Parameters for Authentication and Authorization for Constrained Environments (ACE)
+  short-title: Additional OAuth Parameters for ACE
+  author:
+  - L. Seitz
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9201
+  issued: 2022-08
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc9449/
+  title: OAuth 2.0 Demonstrating Proof of Possession (DPoP)
+  short-title: Demonstrating Proof of Possession
+  author:
+  - D. Fett
+  - B. Campbell
+  - J. Bradley
+  - T. Lodderstedt
+  - M. Jones
+  - D. Waite
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9449
+  issued: 2023-09
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc9470/
+  title: OAuth 2.0 Step Up Authentication Challenge Protocol
+  short-title: Step Up Authentication Challenge Protocol
+  author:
+  - V. Bertocci
+  - B. Campbell
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9470
+  issued: 2023-09
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc6819/
+  title: OAuth 2.0 Threat Model and Security Considerations
+  short-title: Threat Model and Security Considerations
+  author:
+  - T. Lodderstedt, Ed.
+  - M. McGloin
+  - P. Hunt
+  genre: Informational
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc6819
+  issued: 2013-01
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc8725/
+  title: JSON Web Token Best Current Practices
+  short-title: JSON Web Token BCP
+  author:
+  - Y. Sheffer
+  - D. Hardt
+  - M. Jones
+  genre: Best Current Practice
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc8725
+  issued: 2020-02
+  type: report
+
+- id: ietf:jsonschema
+  author:
+    - family: Wright
+      given: Austin
+    - family: Andrews
+      given: Henry
+    - family: Hutton
+      given: Ben
+    - family: Dennis
+      given: Greg
+  genre: Expired Internet-Draft
+  issued: 2022-06-16
+  publisher: Internet Engineering Task Force (IETF)
+  title:
+    main: JSON schema
+    sub: A media type for describing JSON documents
+  title-short: JSON Schema
+  type: report
+  URL: https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01
+
+- id: ietf:oauth21
+  author:
+    - family: Hardt
+      given: Dick
+    - family: Parecki
+      given: Aaron
+    - family: Lodderstedt
+      given: Torsten
+  genre: Active Internet-Draft
+  issued: 2025-10-19
+  publisher: Internet Engineering Task Force (IETF)
+  title: The OAuth 2.1 authorization framework
+  title-short: OAuth 2.1
+  type: report
+  URL: https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14
+  version: '14'
+
+- id: ietf:rfc1983
+  author:
+    - family: Malkin
+      given: Gary S.
+  DOI: 10.17487/RFC1983
+  genre: Informational
+  issued: 1996-08
+  number: RFC 1983 (FYI 18)
+  publisher: Internet Engineering Task Force (IETF)
+  title: Internet users' glossary
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc1983
+
+- id: ietf:rfc2504
+  author:
+    - family: Guttman
+      given: E.
+    - family: Leong
+      given: L.
+    - family: Malkin
+      given: Gary S.
+  DOI: 10.17487/RFC2504
+  genre: Informational
+  issued: 1999-02
+  number: RFC 2504 (FYI 34)
+  publisher: Internet Engineering Task Force (IETF)
+  title: Users' security handbook
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc2504
+
+- id: ietf:rfc2828
+  author:
+    - family: Shirey
+      given: Rob
+  DOI: 10.17487/RFC2828
+  genre: Informational
+  issued: 2000-05
+  number: RFC 2828
+  publisher: Internet Engineering Task Force (IETF)
+  title: Internet security glossary
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc2828
+
+- id: ietf:rfc3198
+  author:
+    - family: Waldbusser
+      given: Steven
+    - family: Perry
+      given: Jay
+    - family: Herzog
+      given: Shai
+    - family: Carlson
+      given: Mark A.
+    - family: Schnizlein
+      given: John M.
+    - family: Quinn
+      given: Bob
+    - family: Scherling
+      given: Mark
+    - family: Westerinen
+      given: Andrea
+    - family: Huynh
+      given: Anni
+    - family: Strassner
+      given: John
+  DOI: 10.17487/RFC3198
+  genre: Informational
+  ISSN: 2070-1721
+  issued: 2001-11
+  number: RFC 3198
+  publisher: Internet Engineering Task Force (IETF)
+  title: Terminology for policy-based management
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc3198
+
+- id: ietf:rfc3986
+  author:
+    - family: Berners-Lee
+      given: Tim
+    - family: Fielding
+      given: Roy
+    - family: Masinter
+      given: Larry M.
+  DOI: 10.17487/RFC3986
+  genre: Internet Standard
+  ISSN: 2070-1721
+  issued: 2005-01
+  number: RFC 3986
+  publisher: Internet Engineering Task Force (IETF)
+  title:
+    main: Uniform Resource Identifier (URI)
+    sub: Generic syntax
+  title-short: Uniform Resource Identifiers
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc3986
+
+- id: ietf:rfc4949
+  author:
+    - family: Shirey
+      given: Rob
+  DOI: 10.17487/RFC4949
+  genre: Informational
+  issued: 2013-07
+  number: RFC 4949 (FYI 36)
+  publisher: Internet Engineering Task Force (IETF)
+  title: Internet security glossary v2
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc4949
+
+- id: ietf:rfc5755
+  author:
+    - family: Turner
+      given: Sean
+    - family: Farrell
+      given: Stephen
+    - family: Housley
+      given: Russ
+  DOI: 10.17487/RFC5755
+  genre: Proposed Standard
+  ISSN: 2070-1721
+  issued: 2010-01
+  number: RFC 5755
+  publisher: Internet Engineering Task Force (IETF)
+  title: An internet attribute certificate profile for authorization
+  title-short: Attribute certificates for authorization
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc5755
+
+- id: ietf:rfc6749
+  DOI: 10.17487/RFC6749
+  editor:
+    - family: Hardt
+      given: D.
+  genre: Proposed Standard
+  ISSN: 2070-1721
+  issued: 2012-10
+  number: RFC 6749
+  publisher: Internet Engineering Task Force (IETF)
+  title: The OAuth 2.0 authorization framework
+  title-short: OAuth 2.0
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc6749
+
+- id: ietf:rfc6973
+  author:
+    - family: Cooper
+      given: Alissa
+    - family: Tschofenig
+      given: Hannes
+    - family: Aboba
+      given: Bernard D.
+    - family: Peterson
+      given: Jon
+    - family: Morris
+      given: John
+    - family: Hansen
+      given: Marit
+    - family: Smith
+      given: Rhys
+  DOI: 10.17487/RFC6973
+  genre: Informational
+  ISSN: 2070-1721
+  issued: 2013-07
+  number: RFC 6973
+  publisher: Internet Engineering Task Force (IETF)
+  title: Privacy considerations for internet protocols
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc6973
+
+- id: ietf:rfc7515
+  author:
+    - family: Jones
+      given: Michael B.
+    - family: Bradley
+      given: John
+    - family: Sakimura
+      given: Nat
+  DOI: 10.17487/RFC7515
+  genre: Proposed Standard
+  ISSN: 2070-1721
+  issued: 2015-05
+  number: RFC 7515
+  publisher: Internet Engineering Task Force (IETF)
+  title: JSON Web Signature (JWS)
+  title-short: JSON Web Signatures
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc7515
+
+- id: ietf:rfc7519
+  author:
+    - family: Jones
+      given: Michael B.
+    - family: Bradley
+      given: John
+    - family: Sakimura
+      given: Nat
+  DOI: 10.17487/RFC7519
+  genre: Proposed Standard
+  ISSN: 2070-1721
+  issued: 2015-05
+  number: RFC 7519
+  publisher: Internet Engineering Task Force (IETF)
+  title: JSON Web Token (JWT)
+  title-short: JSON Web Tokens
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc7519
+
+- id: ietf:rfc7642
+  author:
+    - family: Li
+      given: Kepeng
+    - family: Hunt
+      given: Phil
+    - family: Khasnabish
+      given: Bhumip
+    - family: Nadalin
+      given: Anthony
+    - family: Zeltsan
+      given: Zachary
+  DOI: 10.17487/RFC7642
+  genre: Informational
+  ISSN: 2070-1721
+  issued: 2015-09
+  number: RFC 7642
+  publisher: Internet Engineering Task Force (IETF)
+  title: System for cross-domain identity management
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc7642
+
+- id: ietf:rfc9535
+  DOI: 10.17487/RFC9535
+  editor:
+    - family: Gössner
+      given: Stefan
+    - family: Normington
+      given: Glyn
+    - family: Bormann
+      given: Carsten
+  genre: Proposed Standard
+  ISSN: 2070-1721
+  issued: 2024-02
+  number: RFC 9535
+  publisher: Internet Engineering Task Force (IETF)
+  title:
+    main: JSONPath
+    sub: Query expressions for JSON
+  title-short: JSONPath
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc9535
+
+- id: ietf:rfc9635
+  author:
+    - family: Richter
+      given: Justin
+    - family: Imbault
+      given: Fabien
+  DOI: 10.17487/RFC9635
+  editor:
+    - family: Richter
+      given: Justin
+  genre: Proposed Standard
+  ISSN: 2070-1721
+  issued: 2024-10
+  number: RFC 9635
+  publisher: Internet Engineering Task Force (IETF)
+  title: Grant Negotiation and Authorization Protocol (GNAP)
+  title-short: Grant Negotiation and Authorization Protocol
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc9635
+
+- id: ietf:rfc9700
+  author:
+    - family: Lodderstedt
+      given: T.
+    - family: Bradley
+      given: J.
+    - family: Labunets
+      given: A.
+    - family: Fett
+      given: D.
+  DOI: 10.17487/RFC9700
+  genre: Best Current Practice
+  ISSN: 2070-1721
+  issued: 2025-01
+  publisher: Internet Engineering Task Force (IETF)
+  title: Best Current Practice for OAuth 2.0 security
+  title-short: OAuth 2.0 security BCP
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc9700
+
+- id: ietf:identity-chaining
+  author:
+    - given: Arndt
+      family: Schwenkschuster
+    - givne: Pieter
+      family: Kasselman
+    - given: Kelley
+      family: Burgin
+    - given: Michael J.
+      family: Jenkins
+    - given: Brian
+      family: Campbell
+    - given: Aaron
+      family: Parecki
+  editor:
+  - B. de Medeiros
+  genre: Internet Draft
+  issued: 2026-07-19
+  publisher: Internet Engineering Task Force (IETF)
+  title: OAuth Identity and Authorization Chaining Across Domains
+  short-title: OAuth Identity Chaining
+  type: report
+  URL: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining
+
+- id: openid:post-mode
+  author:
+    - M. Scurtescu
+    - P. Tarjan
+    - M. Jones
+  editor:
+  - B. de Medeiros
+  genre: Final Specification
+  issued: 2014-02-25
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OAuth 2.0 Form Post Response Mode
+  type: report
+  URL: https://openid.net/specs/oauth-v2-form-post-response-mode-1_0.html
+
+- id: openid:response-types
+  author:
+    - M. Jones
+    - B. Campbell
+  genre: Final Specification
+  issued: 2015-04-27
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OAuth 2.0 Multiple Response Type Encoding Practices
+  short-title: OAuth 2.0 Multiple Response Types
+  type: report
+  URL: https://openid.net/specs/oauth-v2-multiple-response-types-1_0.html
+
+- id: openid:aggregation
+  author:
+    - family: Sakimura
+      given: Nat
+    - family: Jay
+      given: Edmund
+  editor:
+    - family: Group
+      given: OpenID Connect Working
+  genre: Draft Specification
+  issued: 2025-05-29
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID Connect claims aggregation 1.0
+  title-short: OIDC claims aggregation
+  type: report
+  URL: https://openid.net/specs/openid-connect-claims-aggregation-1_0.html
+  version: Draft 03
+
+- id: openid:connect
+  author:
+    - family: Sakimura
+      given: N.
+    - family: Bradley
+      given: J.
+    - family: Jones
+      given: M.
+    - family: Medeiros
+      given: B.
+      non-dropping-particle: de
+    - family: Mortimore
+      given: C.
+  editor:
+    - family: Group
+      given: OpenID Connect Working
+  genre: Final Specification
+  issued: 2023-12-15
+  original-date: 2014
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID Connect Core 1.0
+  title-short: OpenID Connect
+  type: report
+  URL: https://openid.net/specs/openid-connect-core-1_0.html
+
+- id: openid:fapi
+  author:
+    - family: Fett
+      given: D.
+    - family: Tonge
+      given: D.
+    - family: Heenan
+      given: J.
+  editor:
+    - literal: FAPI Working Group
+  genre: Final Specification
+  issued: 2025-02-22
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: FAPI 2.0 security profile
+  type: report
+  URL: https://openid.net/specs/fapi-security-profile-2_0-final.html
+
+- id: openid:govcreds
+  editor:
+    - family: Flanagan
+      given: Heather
+  genre: White paper
+  issued: 2023-08-23
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: Government-issued digital credentials and the privacy landscape
+  title-short: Government-issued credentials
+  type: report
+  URL: https://openid.net/wp-content/uploads/2023/08/Government-issued-Digital-Credentials-and-the-Privacy-Landscape-v1-1-final.pdf
+  version: '1.1'
+
+- id: openid:govdi
+  editor:
+    - family: Garber
+      given: Elisabeth
+    - family: Haine
+      given: Mark
+  genre: White paper
+  issued: 2023-10-23
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title:
+    main: Human-centric digital identity
+    sub: for government officials
+  title-short: Human-centric digital identity
+  type: report
+  URL: https://openid.net/wp-content/uploads/2023/10/Human-Centric_Digital_Identity_Final-v1.1.pdf
+  version: '1.1'
+
+- id: openid:haip
+  author:
+    - family: Yasuda
+      given: K.
+    - family: Lodderstedt
+      given: T.
+    - family: Borman
+      given: C.
+    - family: Heenan
+      given: J.
+  editor:
+    - literal: Digital Credentials Protocols Working Group
+  genre: Draft Specification
+  issued: 2025-11-20
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID4VC high assurance interoperability profile 1.0
+  title-short: OpenID4VC high assurance interoperability profile
+  type: report
+  URL: https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html
+
+- id: openid:ida
+  author:
+    - family: Lodderstedt
+      given: Torsten
+    - family: Fett
+      given: Daniel
+    - family: Haine
+      given: Mark
+    - family: Pulido
+      given: Alberto
+    - family: Lehmann
+      given: Kai
+    - family: Koiwai
+      given: Kosuke
+  editor:
+    - literal: Electronic Know-Your-Customer and Identity Assurance (eKYC & IDA) Working Group
+  genre: Final Specification
+  issued: 2024-10-01
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID Connect for identity assurance 1.0
+  title-short: OIDC for identity assurance
+  type: report
+  URL: https://openid.net/specs/openid-connect-4-identity-assurance-1_0.html
+
+- id: openid:idareg
+  author:
+    - family: Lodderstedt
+      given: Torsten
+    - family: Fett
+      given: Daniel
+    - family: Haine
+      given: Mark
+    - family: Pulido
+      given: Alberto
+    - family: Lehmann
+      given: Kai
+    - family: Koiwai
+      given: Kosuke
+  editor:
+    - literal: Electronic Know-Your-Customer and Identity Assurance (eKYC & IDA) Working Group
+  genre: Final Specification
+  issued: 2024-10-01
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID Connect for identity assurance claims registration 1.0
+  title-short: OIDC4IDA claims registration
+  type: report
+  URL: https://openid.net/specs/openid-connect-4-ida-claims-1_0-final.html
+
+- id: openid:idaschema
+  author:
+    - family: Lodderstedt
+      given: Torsten
+    - family: Fett
+      given: Daniel
+    - family: Haine
+      given: Mark
+    - family: Pulido
+      given: Alberto
+    - family: Lehmann
+      given: Kai
+    - family: Koiwai
+      given: Kosuke
+  editor:
+    - literal: Electronic Know-Your-Customer and Identity Assurance (eKYC & IDA) Working Group
+  genre: Final Specification
+  issued: 2024-10-01
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID identity assurance schema definition 1.0
+  title-short: OpenID identity assurance schema
+  type: report
+  URL: https://openid.net/specs/openid-ida-verified-claims-1_0.html
+
+- id: openid:security
+  author:
+    - family: Fett
+      given: D.
+    - family: Lodderstedt
+      given: T.
+  editor:
+    - literal: OpenID Connect Working Group
+  genre: Draft Specification
+  issued: 2024-03-14
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: Security and trust in OpenID for verifiable credentials ecosystems
+  title-short: Security and trust in OpenID4VC
+  type: report
+  URL: https://openid.github.io/OpenID4VC_SecTrust/draft-oid4vc-security-and-trust.html
+
+- id: openid:siop
+  author:
+    - family: Yasuda
+      given: K.
+    - family: Jones
+      given: M.
+    - family: Lodderstedt
+      given: T.
+  editor:
+    - literal: OpenID Connect Working Groups
+  genre: Draft Specification
+  issued: 2023-11-28
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: Self-issued OpenID provider v2
+  title-short: Self-issued OpenID provider
+  type: report
+  URL: https://openid.net/specs/openid-connect-self-issued-v2-1_0.html
+
+- id: openid:trustmodel
+  editor:
+    - family: Yasuda
+      given: Kristina
+    - family: Lodderstedt
+      given: Torsten
+    - family: Chadwick
+      given: David
+    - family: Nakamura
+      given: Kenichi
+    - family: Vercammen
+      given: Jo
+  genre: White paper
+  issued: 2022-06-23
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title:
+    main: OpenID for verifiable credentials
+    sub: A shift in the trust model brought by verifiable credentials
+  title-short: OpenID4VC trust model
+  type: report
+  URL: https://openid.net/wordpress-content/uploads/2022/06/OIDF-Whitepaper_OpenID-for-Verifiable-Credentials-V2_2022-06-23.pdf
+
+- id: openid:vci
+  author:
+    - family: Lodderstedt
+      given: T.
+    - family: Yasuda
+      given: K.
+    - family: Looker
+      given: T.
+    - family: Bastian
+      given: P.
+  editor:
+    - literal: Digital Credentials Protocols Working Group
+  genre: Final Specification
+  issued: 2025-09-16
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID for verifiable credential issuance 1.0
+  title-short: OpenID for verifiable credential issuance
+  type: report
+  URL: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html
+
+- id: openid:vp
+  author:
+    - family: Terbu
+      given: O.
+    - family: Lodderstedt
+      given: T.
+    - family: Yasuda
+      given: K.
+    - family: Fett
+      given: D.
+    - family: Heenan
+      given: J.
+  editor:
+    - literal: Digital Credentials Protocols Working Group
+  genre: Final Specification
+  issued: 2025-07-09
+  publisher: OpenID Foundation
+  publisher-place: San Ramon, CA
+  title: OpenID for verifiable presentations 1.0
+  title-short: OpenID for verifiable presentations
+  type: report
+  URL: https://openid.net/specs/openid-4-verifiable-presentations-1_0.html
+
+- id: uma:fed
+  author:
+    - family: Machulak
+      given: Maciej
+    - family: Richter
+      given: Justin
+  editor:
+    - family: Maler
+      given: Eva
+  genre: Recommendation
+  issued: 2018-01-07
+  publisher: Kantara Initiative
+  title: Federated authorization for User-Managed Access (UMA)
+  title-short: Federated authorization for UMA
+  type: report
+  URL: https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-federated-authz-2.0.html
+  version: '2.0'
+
+- id: uma:grant
+  author:
+    - family: Machulak
+      given: Maciej
+    - family: Richter
+      given: Justin
+  editor:
+    - family: Maler
+      given: Eva
+  genre: Recommendation
+  issued: 2018-01-07
+  publisher: Kantara Initiative
+  title: User-Managed Access (UMA) grant for OAuth 2.0 authorization
+  title-short: User-Managed Access grant
+  type: report
+  URL: https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-grant-2.0.html
+  version: '2.0'
+
+- id: w3c:credapi
+  editor:
+    - family: Caceres
+      given: Marcos
+    - family: Cappalli
+      given: Tim
+    - family: Yosef
+      given: Mohamed A.
+  genre: Working Draft
+  issued: 2025-11
+  publisher: Federated Identity Working Group (World Wide Web Consortium)
+  title: Digital credentials
+  type: report
+  URL: https://www.w3.org/TR/digital-credentials/
+
+- id: w3c:did
+  author:
+    - family: Sporny
+      given: Manu
+    - family: Longley
+      given: Dave
+    - family: Sabadello
+      given: Markus
+    - family: Reed
+      given: Drummond
+    - family: Steele
+      given: Orie
+    - family: Allen
+      given: Christopher
+  editor:
+    - family: Sporny
+      given: Manu
+    - family: Guy
+      given: Amy
+    - family: Sabadello
+      given: Markus
+    - family: Reed
+      given: Drummond
+  genre: Recommendation
+  issued: 2022-07
+  publisher: Decentralized Identifier Working Group (World Wide Web Consortium)
+  title: Decentralized Identifiers v1.0
+  title-short: Decentralized Identifiers
+  type: report
+  URL: http://www.w3.org/TR/did-core/
+
+- id: w3c:dpv
+  author:
+    - family: Esteves
+      given: Beatriz
+    - family: Golpayegani
+      given: Delaram
+    - family: Krog
+      given: Georg P.
+    - family: Pandit
+      given: Harshvardhan J.
+    - family: Flake
+      given: Julian
+    - family: Ryan
+      given: Paul
+  editor:
+    - family: Pandit
+      given: Harshvardhan J.
+  genre: Final Community Group Report
+  issued: 2025-10-31
+  publisher: Data Privacy Vocabularies and Controls Community Group (World Wide Web Consortium)
+  title: Data Privacy Vocabulary (DPV)
+  title-short: Data Privacy Vocabulary
+  type: report
+  URL: https://w3c.github.io/dpv/2.2/dpv/
+  version: '2.2'
+
+- id: w3c:fedcm
+  editor:
+    - family: Moreno
+      given: Nicolás P.
+  genre: First Public Working Draft
+  issued: 2024-08
+  publisher: Federated Identity Working Group (World Wide Web Consortium)
+  title: Federated credential management API
+  title-short: Federated credential management
+  type: report
+  URL: https://www.w3.org/TR/fedcm/
+
+- id: w3c:glossary
+  editor:
+    - family: Haas
+      given: Hugo
+    - family: Brown
+      given: Allen
+  genre: Working Group Note
+  issued: 2004-02
+  publisher: Web Services Architecture Working Group (World Wide Web Consortium)
+  title: Web services glossary
+  type: report
+  URL: http://www.w3.org/TR/ws-gloss/
+
+- id: w3c:identity
+  author:
+    - literal: W3C Team
+  editor:
+    - family: Onofri
+      given: Simone
+  genre: Impact Report
+  issued: 2025-02
+  publisher: World Wide Web Consortium
+  title: Identity and the Web
+  type: report
+  URL: https://www.w3.org/reports/identity-web-impact/
+
+- id: w3c:odrl
+  editor:
+    - family: Iannella
+      given: Renato
+    - family: Villata
+      given: Serena
+  genre: Recommendation
+  issued: 2018-02-15
+  publisher: Permissions and Obligations Expression Working Group (World Wide Web Consortium)
+  title:
+    main: Open Digital Rights Language (ODRL)
+    sub: Information model
+  title-short: ODRL information model
+  type: report
+  URL: https://www.w3.org/TR/odrl-model/
+  version: '2.2'
+
+- id: w3c:odrlvoc
+  editor:
+    - family: Iannella
+      given: Renato
+    - family: Steidl
+      given: Michael
+    - family: Myles
+      given: Stuart
+    - family: Rodríguez-Doncel
+      given: Víctor
+  genre: Recommendation
+  issued: 2018-02-15
+  publisher: Permissions and Obligations Expression Working Group (World Wide Web Consortium)
+  title:
+    main: Open Digital Rights Language (ODRL).
+    sub: Vocabulary and expression
+  title-short: ODRL vocabulary and expression
+  type: report
+  URL: https://www.w3.org/TR/odrl-vocab/
+  version: '2.2'
+
+- id: w3c:pdc
+  author:
+    - family: Polleres
+      given: Axel
+    - family: Esteves
+      given: Beatriz
+    - family: Krog
+      given: Georg P.
+    - family: Pandit
+      given: Harshvardhan J.
+  editor:
+    - family: Pandit
+      given: Harshvardhan J.
+  genre: Final Community Group Report
+  issued: 2025-08-01
+  publisher: Data Privacy Vocabularies and Controls Community Group (World Wide Web Consortium)
+  title: Personal Data Categories (PDC)
+  title-short: Personal Data Categories
+  type: report
+  URL: https://w3c.github.io/dpv/2.2/pd/
+  version: '2.2'
+
+- id: w3c:rdf
+  editor:
+    - family: Cyganiak
+      given: Richard
+    - family: Wood
+      given: David
+    - family: Lanthaler
+      given: Markus
+  genre: Recommendation
+  issued: 2014-02-25
+  publisher: RDF Working Group (World Wide Web Consortium)
+  title:
+    main: Resource Description Framework (RDF)
+    sub: Concepts and abstract syntax
+  title-short: Resource Description Framework
+  type: report
+  URL: http://www.w3.org/TR/rdf11-concepts/
+  version: '1.1'
+
+- id: w3c:sparql
+  editor:
+    - family: Harris
+      given: Steve
+    - family: Andy
+      given: Seaborne
+  genre: Recommendation
+  issued: 2013-03-21
+  publisher: SPARQL Working Group (World Wide Web Consortium)
+  title: SPARQL protocol and RDF query language
+  title-short: SPARQL query language
+  type: report
+  URL: http://www.w3.org/TR/sparql11-query/
+  version: '1.1'
+
+- id: w3c:vc
+  author:
+    - family: Sporny
+      given: Manu
+    - family: Thibodeau
+      given: Ted
+      suffix: Jr
+    - family: Herman
+      given: Ivan
+    - family: Cohen
+      given: Gabe
+    - family: Jones
+      given: Michael B.
+  editor:
+    - family: Sporny
+      given: Manu
+    - family: Longley
+      given: David
+    - family: Chadwick
+      given: David
+    - family: Herman
+      given: Ivan
+  genre: Recommendation
+  issued: 2022-05
+  publisher: Decentralized Identifier Working Group (World Wide Web Consortium)
+  title: Verifiable credentials data model v2.0
+  title-short: Verifiable credentials data model
+  type: report
+  URL: https://www.w3.org/TR/vc-data-model-2.0/
+
+- id: w3c:webauthn
+  editor:
+    - family: Hodges
+      given: Jeff
+    - family: Jones
+      given: J.C.
+    - family: Jones
+      given: Michael B.
+    - family: Kumar
+      given: Akshay
+    - family: Lundberg
+      given: Emil
+  genre: Recommendation
+  issued: 2021-04-08
+  publisher: Web Authentication Working Group (World Wide Web Consortium)
+  title:
+    main: Web authentication
+    sub: An API for accessing Public Key Credentials (Level 2)
+  title-short: Web Authentication
+  type: report
+  URL: https://www.w3.org/TR/webauthn/
+
+- id: oasis:xacml
+  editor:
+    - family: Rissanen
+      given: Erik
+  genre: OASIS Standard
+  issued: 2013-01-22
+  publisher: OASIS Open XACML Technical Committee
+  title: eXtensible Access Control Markup Language (XACML) Version 3.0
+  title-short: XACMLv3
+  type: report
+  URL: http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html.
+
+
+# uma-trust:
+#   authors:
+#     - Wouter Termont
+#     - Ruben Dedecker
+#     - Wout Slabbinck
+#     - Beatriz Esteves
+#     - Ben De Meester
+#     - Ruben Verborgh
+#   date: 5 November 2024
+#   href: https://arxiv.org/abs/2411.05622
+#   title: From Resource Control to Digital Trust with User-Managed Access
+#   publisher: SolidLab Flanders
+# as-meta:
+#   aliasOf: rfc8414
+# client-meta:
+#   aliasOf: rfc7591
+# resource-meta:
+#   authors:
+#     - Michael B. Jones
+#     - Phil Hunt
+#     - Aaron Parecki
+#   date: 10 January 2025
+#   href: https://datatracker.ietf.org/doc/draft-ietf-oauth-resource-metadata/
+#   title: OAuth 2.0 Protected Resource Metadata
+#   status: Active Internet-Draft
+#   publisher: IETF
+# wk-uri:
+#   aliasOf: rfc8615
+# client-id:
+#   authors:
+#     - Aaron Parecki
+#     - Emelia Smith
+#   date: 10 January 2025
+#   href: https://datatracker.ietf.org/doc/draft-parecki-oauth-client-id-metadata-document/
+#   title: OAuth Client ID Metadata Document
+#   status: Active Internet-Draft
+#   publisher: IETF
+
+- id: ietf:clientid-metadata
+  genre: Internet Draft
+  author:
+    - given: Aaron
+      family: Parecki
+    - given: Emelia
+      family: Smith
+  title: OAuth Client ID Metadata Document
+  issued: 2026-11-02
+  publisher: Internet Engineering Task Force (IETF)
+  URL: https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document

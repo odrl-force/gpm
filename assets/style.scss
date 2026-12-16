@@ -1,9 +1,99 @@
 /*-- scss:defaults --*/
+
+$font-family-sans-serif: "Titillium Web", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: Menlo, Consolas, "DejaVu Sans Mono", Monaco, monospace;;
+
+$font-size-root: 1.125rem;
+// $toc-font-size: ;
+// $h1-font-size: ;
+// $h2-font-size: ;
+// $h3-font-size: ;
+// $h4-font-size: ;
+// $h5-font-size: ;
+
+$content-padding-top: 1.65;
+
+$body-bg: white;
+$body-color: #212529;
+$link-color: #0b7e4d;
+
+// $navbar-bg
+// $navbar-fg
+
+// $sidebar-bg
+// $sidebar-fg
+
+// $footer-bg
+// $footer-fg
+
+// $toc-color
+// $toc-font-size
+// $toc-active-border
+// $toc-inactive-border
+
+$code-color: #5f6870;
+$code-block-bg: #f3f5f6;
+$code-bg: #f3f5f6;
+
 /*-- scss:rules --*/
 
-.spec {
+h1, h2, h3, h4, h5, h6 {
+  code {
+    background: none;
+    color: $link-color;
+    font-weight: bold;
+    font-variant: small-caps;
+    font-size: 1em;
+    padding: 0;
+  }
+}
+
+.nav-link > code {
+  background: none;
   font-variant: small-caps;
+  font-size: 1em;
+}
+
+.spec {
+  font-weight: normal;
+  font-variant: small-caps;
+  font-style: italic;
   color: darkred;
+}
+
+dfn {
+  color: #0b7e4d;
+  font-weight: bold;
+  font-variant: small-caps;
+  font-style: normal;
+}
+
+dl {
+}
+
+dd {
+  padding-left: 1em;
+}
+
+dt {
+  padding-left: .25em;
+
+  .spec {
+    font-size: .85em;
+    margin-left: .25em;
+  }
+}
+
+dt::before {
+  content: "▶";
+  max-width: .5em;
+  padding-right: .25em;
+  font-size: .75em;
+}
+
+.definition > p:has(.theorem-title) {
+  visibility: hidden;
+  display: none;
 }
 
 /*-- scss:mixins --*/

@@ -12,16 +12,16 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - OpenID for Verifiable Presentations
 
 
-## Mapping OpenID Digital Credentials to GPM {#mapping-from}
+## Mapping OpenID Digital Credentials to GPM {#sec-mapping-from}
 
 OpenID Digital Credentials specifications overload the protocol flows and endpoints of OAuth 2.0, to enable access to verifiable subject information.
 
-This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the **OpenID4VCI authorization request**~[@map-vci-authz], **OpenID4VCI token request**~[@map-vci-token], the **OpenID4VP authorization request**~[@map-vp-authz], and the **OpenID4VP token request**~[@map-vpv-token].
+This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the **OpenID4VCI authorization request** (@sec-map-vci-authz), **OpenID4VCI token request** (@sec-map-vci-token), the **OpenID4VP authorization request** (@sec-map-vp-authz), and the **OpenID4VP token request** (@sec-map-vp-token).
 
 <!-- All OpenID DC requests map to a single Policy, which MUST only contain `authorization` Rules. -->
 
 
-### OpenID4VCI authorization request parameters {#map-vci-authz}
+### OpenID4VCI authorization request parameters {#sec-map-vci-authz}
 
 OpenID for Verifiable Credentials Issuance **authorization requests** MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x, in particular for the *required* properties `client_id`, `redirect_uri`, and `response_type`, as well as the *recommended* `state`, and the *optional* `response_mode`. The following additional parameters can occur in the requests.
 
@@ -81,7 +81,7 @@ The `claims` field is defined in OpenID4VCI as *optional*. Its value is a non-em
 If an OpenID4VCI *request object* contains the `claims` field, each of the *claim description objects* the array contains MUST be mapped to a *part* of the mappings *target*.
 
 
-### OpenID4VP authorization request parameters {#map-vp-authz}
+### OpenID4VP authorization request parameters {#sec-map-vp-authz}
 
 
 #### `scope`
@@ -321,12 +321,15 @@ The `credential_ids` field is defined by OpenID4VP as *required* for transaction
 ...
 
 
+### OpenID4VCI token request parameters {#sec-map-vci-token}
+
+...
+
+
+### OpenID4VP token request parameters {#sec-map-vp-token}
+
+...
+
 <!--
-### OpenID4VCI token request parameters {#map-vci-token}
-
-
-### OpenID4VP token request parameters {#map-vp-token}
-
-
-## Mapping GPM to OpenID {#mapping-to}
+## Mapping GPM to OpenID {#sec-mapping-to}
 -->

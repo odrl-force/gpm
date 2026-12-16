@@ -12,14 +12,14 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
 
 The DSP model is not bound to a single serialization. The mappings provided in this GPM profile refer to its RDF representation in JSON-LD.
 
-## Mapping DSP to GPM {#mapping-from}
+## Mapping DSP to GPM {#sec-mapping-from}
 
 The DSP includes a [Contract Negotiation Protocol](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#negotiation-protocol), which sets out a framework for two parties to reach an agreement on a policy that defines the terms for the one (the consumer) to use a dataset of the other (the provider). It specifies the format of [request](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-request-message) and [offer](https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-offer-message) messages, amongst others.
 
 The following subsection maps a DSP request or offer message onto a GPM request.
 
 
-### DSP Request/Offer Message {#map-request}
+### DSP Request/Offer Message {#sec-map-request}
 
 A DSP request or offer message MUST be mapped to a GPM Request, which contains the mapping of the message offer.
 
@@ -155,4 +155,4 @@ or	OPTIONAL	array[Constraint]
 xone	OPTIONAL	array[Constraint]
 -->
 
-<!-- ## Mapping GPM to ODRL {#mapping-to} -->
+<!-- ## Mapping GPM to ODRL {#sec-mapping-to} -->

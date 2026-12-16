@@ -14,7 +14,7 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
 The ODRL model is not bound to a single serialization. The mappings provided in this GPM profile refer to its RDF representation in JSON-LD, as put forward in the ODRL Vocabulary & Expression specification.
 
 
-## Mapping ODRL to GPM {#mapping-from}
+## Mapping ODRL to GPM {#sec-mapping-from}
 
 The ODRL Information Model provides a semantic framework for describing digital rights policies. In its Common Vocabulary, it defines a [request](https://www.w3.org/TR/odrl-vocab/#term-Request) as "a policy that proposes a rule over an asset from an *assignee*," and an [offer](https://www.w3.org/TR/odrl-vocab/#term-Offer) as "a policy that proposes a rule over an asset from an *assigner*."
 
@@ -23,7 +23,7 @@ An ODRL policy can be serialized in a *compact form*, in which properties that a
 The following subsection maps an ODRL request or offer onto a GPM request.
 
 
-### ODRL Request/Offer {#map-request}
+### ODRL Request/Offer {#sec-map-request}
 
 The GPM model considers Operations, Rules, Policies, and Requests to constitute different layers of information. In ODRL, however, requests and offers are subclasses of policies, and rules -- at least in their atomic form -- contain data which GPM considers Policy-level.
 
@@ -195,4 +195,4 @@ The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containi
 
 -->
 
-<!-- ## Mapping GPM to ODRL {#mapping-to} -->
+<!-- ## Mapping GPM to ODRL {#sec-mapping-to} -->

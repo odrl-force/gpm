@@ -1,0 +1,72 @@
+erDiagram
+
+    K [ Key ] {
+    }
+
+    C [ Assertions ] {
+    }
+
+    I [ Role ] {
+        uid id
+        uid class
+    }
+
+    H [ "Party《 _role_ 》" ] {}
+    B [ "Operator _role_ 》" ] {}
+    X [ "Agent《 _role_ 》" ] {}
+
+    M [ Message ] {
+        uid id
+        uid class
+    }
+
+    P [ Policy ] {
+        uid id
+        uid class
+    }
+
+    R [ Rule ] {
+        uid id
+        uid class
+        num[0,1] importance
+    }
+
+    O [ Operation ] {
+        uid id
+        uid class
+    }
+
+    A [ Action ] {
+        uid id
+        uid class
+    }
+
+    T [ Resource ] {
+        uid id
+        uid class
+    }
+
+    direction LR
+
+    I 0+ -- 1 K : "↓ key ↓"
+    I 0+ -- 1 C : "↓ assertion ↓"
+
+    M 0+ -- 1+ P : "↓ proposes ↓"
+    P 0+ -- 1+ R : "↓ states ↓"
+    R 0+ -- 1+ O : "↓ governs ↓"
+
+    P 0+ -- 1 H : "↓ owner ↓"
+    P 0+ -- 1 H : "↓ user ↓"
+
+    M 0+ -- 1 B : "↓ holder ↓"
+    M 0+ -- 1 B : "↓ recipient ↓"
+    M 0+ -- 1 X : "↓ server ↓"
+    M 0+ -- 1 X : "↓ client ↓"
+
+    O 0+ -- 1 B : "↓ provider ↓"
+    O 0+ -- 1 B : "↓ consumer ↓"
+    O 0+ -- 1 X : "↓ server ↓"
+    O 0+ -- 1 X : "↓ client ↓"
+
+    O 0+ -- 1 A : "↓ action ↓"
+    O 0+ -- 1 T : "↓ target ↓"

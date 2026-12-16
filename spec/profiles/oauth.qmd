@@ -8,59 +8,53 @@ title: Generalized Policy Management profile for OAuth 2.x
 
 This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OAuth 2.x Authorization Framework. In particular, it maps parameters of the following specifications on the GPM model.
 
-  - RFC 6749
-  - @draft-ietf-oauth-v2-1
+  - @ietf:rfc6749
+  - @ietf:rfc7521
+  - @ietf:rfc7523
+  - @ietf:rfc7636
+  - @ietf:rfc8628
+  - @ietf:rfc8693
+  - @ietf:rfc8707
+  - @ietf:rfc9101
+  - @ietf:rfc9126
+  - @ietf:rfc9396
+  - @ietf:clientid-metadata
+  - @ietf:identity-chaining (draft)
+  - @openid:post-mode
+  - @openid:response-types
 
-  - RFC 7521
-  - RFC 7523
-  - RFC 7636
-  <!-- - RFC 8485 -->
-  - RFC 8628
-  - RFC 8693
-  - RFC 8707
-  - RFC 9101
-  - RFC 9126
-  <!-- - RFC 9200 -->
-  <!-- - RFC 9201 -->
-  - RFC 9396
-  <!-- - RFC 9449 -->
-  <!-- - RFC 9470 -->
-
-  - @oauth-client-id-metadata-document
-
-  - @draft-ietf-oauth-identity-chaining
+  <!-- - @ietf:rfc8485 -->
+  <!-- - @ietf:rfc9200 -->
+  <!-- - @ietf:rfc9201 -->
+  <!-- - @ietf:rfc9449 -->
+  <!-- - @ietf:rfc9470 -->
   <!-- - @draft-ietf-oauth-browser-based-apps -->
   <!-- - @draft-ietf-oauth-first-party-apps -->
   <!-- - @draft-ietf-oauth-identity-assertion-authz-grant -->
-
   <!-- - @draft-li-oauth-delegated-authorization -->
   <!-- - @draft-zehavi-oauth-app2app-browserless -->
-
-  - OAuth 2.0 Multiple Response Type Encoding Practices (OpenID)
-  - OAuth 2.0 Form Post Response Mode
   <!-- - @openid-client-initiated-backchannel-authentication -->
   <!-- - @openid-connect-modrna-authentication-1_0 -->
   <!-- - @openid-igov-oauth2 -->
 
 It also takes into account the considerations from the following specifications.
 
-  <!-- - RFC 6819 -->
-  <!-- - BCP 225 -->
-    <!-- - RFC 8725 -->
-    <!-- - @draft-ietf-oauth-RFC 8725bis -->
-    <!-- - @draft-ietf-oauth-browser-based-apps -->
+  - @ietf:oauth21
+  - @ietf:rfc6819
+  - @ietf:rfc9700 (BCP 240)
 
-  - BCP 240
-    - RFC 9700
-    <!-- - @draft-ietf-oauth-security-topics-update -->
-
-
-## Mapping OAuth 2.x to GPM {#mapping-from}
-
-RFC 6749 defines the request parameters for several protocol flows and endpoints. This document specifies GPM mappings for the **authorization request**~[@map-authz] and the **token request**~[@map-token]. Parameters that can occur in both kinds of requests are addressed first~[@map-common].
+  <!-- - @ietf:rfc8725 (BCP 225) -->
+  <!-- - @draft-ietf-oauth-security-topics-update -->
+  <!-- - @draft-ietf-oauth-RFC 8725bis -->
+  <!-- - @draft-ietf-oauth-browser-based-apps -->
 
 
-### Common request parameters {#map-common}
+## Mapping OAuth 2.x to GPM {#sec-mapping-from}
+
+RFC 6749 defines the request parameters for several protocol flows and endpoints. This document specifies GPM mappings for the **authorization request** (@sec-map-authz) and the **token request** (@sec-map-token). Parameters that can occur in both kinds of requests are addressed first (@sec-map-common).
+
+
+### Common request parameters {#sec-map-common}
 
 The following parameters can occur in the authorization request as well as in the token request, depending on the OAuth 2.x protocol flow.
 
@@ -145,9 +139,9 @@ The `client_id` property is defined in RFC 6749 as *required* -- at least as far
 If an OAuth 2.x request contains the `client_id` property, the *negotiation client* in its mapping MUST be an object with the value of the `client_id` property as *identifier*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
-### Authorization request parameters {#map-authz}
+### Authorization request parameters {#sec-map-authz}
 
-The following additional parameters can occur in OAuth 2.x **authorization requests**. They MUST be processed together with the mappings defined in~[@map-common], resulting in a single Policy containing only `authorization` Rules.
+The following additional parameters can occur in OAuth 2.x **authorization requests**. They MUST be processed together with the mappings defined in (@sec-map-common), resulting in a single Policy containing only `authorization` Rules.
 
 With the introduction of RFC 9101 (*OAuth 2.0 JWT-Secured Authorization Request*) and RFC 9126 (*OAuth 2.0 Pushed Authorization Request*), authorization request parameters can also be defined in a *Request Object*, transferred either as a JWT value in the `request` property, or as an absolute URI reference to a JSON document in the `request_uri` property. To process an OAuth 2.x request in which either of these properties is present, the request parameters MUST be taken from Request Object in question.
 
@@ -242,9 +236,9 @@ If an OAuth 2.x authorization request contains the `requested_expiry` property, 
 -->
 
 
-### Token request parameters {#map-token}
+### Token request parameters {#sec-map-token}
 
-The following additional parameters can occur in OAuth 2.x **token requests**. They MUST be processed together with the mappings defined in~[@map-common], resulting in a single Policy containing only `authorization` Rules.
+The following additional parameters can occur in OAuth 2.x **token requests**. They MUST be processed together with the mappings defined in (@sec-map-common), resulting in a single Policy containing only `authorization` Rules.
 
 
 #### `audience`
@@ -394,4 +388,4 @@ For OAuth 2.x requests containing a `requested_token_type` property, ... -->
 
 -->
 
-<!-- ## Mapping GPM to OAuth 2.x {#mapping-to} -->
+<!-- ## Mapping GPM to OAuth 2.x {#sec-mapping-to} -->

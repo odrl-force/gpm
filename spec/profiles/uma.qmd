@@ -12,12 +12,12 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - *Federated Authorization for UMA*
 
 
-## Mapping UMA to GPM {#mapping-from}
+## Mapping UMA to GPM {#sec-mapping-from}
 
-The UMA framework defines request parameters for several protocol endpoints. This document specifies GPM mappings for the **ticket request**~[@map-ticket] and the **token request**~[@map-token].
+The UMA framework defines request parameters for several protocol endpoints. This document specifies GPM mappings for the **ticket request** (@sec-map-ticket) and the **token request** (@sec-map-token).
 
 
-### Ticket request {#map-ticket}
+### Ticket request {#sec-map-ticket}
 
 UMA ticket requests, defined in *Federated Authorization for UMA*, consists either of a single JSON request object, or of a JSON array of such objects. Each request object contains the following *required* parameters.
 
@@ -39,7 +39,7 @@ An UMA ticket request maps to a single Policy, which MUST contain one rule for e
 
 
 <!--
-### Interactive claims gathering request {#map-interact}
+### Interactive claims gathering request {#sec-map-interact}
 
 3.3.2 Client Redirect of Requesting Party to Authorization Server for Interactive Claims-Gathering
 
@@ -61,7 +61,7 @@ state
     RECOMMENDED. An opaque value used by the client to maintain state between the request and callback. The authorization server includes this value when redirecting the user agent back to the client. The use of this parameter is for preventing cross-site request forgery (see Section 5.1 for further security information).
      -->
 
-### Token request {#map-token}
+### Token request {#sec-map-token}
 
 UMA token requests are OAuth 2.0 token requests. Their mapping therefore depends on the GPM OAuth 2.x profile.
 
@@ -108,6 +108,6 @@ If an UMA request contains the `rpt` property, then its value MUST be added as (
 <!-- TODO: integrate additional scope values -->
 
 
-<!-- ## Mapping GPM to UMA {#mapping-to} -->
+<!-- ## Mapping GPM to UMA {#sec-mapping-to} -->
 
 ...

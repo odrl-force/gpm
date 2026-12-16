@@ -28,16 +28,16 @@ This document provides a mapping profile for Generalized Policy Management (GPM)
   - Initiating User Registration via OpenID Connect -->
 
 
-## Mapping OpenID Connect to GPM {#mapping-from}
+## Mapping OpenID Connect to GPM {#sec-mapping-from}
 
 OpenID Connect overloads the protocol flows and endpoints of OAuth 2.0, to enable access to verifiable subject information.
 
-This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the **authorization request**~[@map-authz] and the **token request**~[@map-token]. Parameters that can occur in both kinds of requests are addressed first~[@map-common].
+This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the **authorization request** (@sec-map-authz) and the **token request** (@sec-map-token). Parameters that can occur in both kinds of requests are addressed first (@sec-map-common).
 
 <!-- All OpenID Connect requests map to a single Policy, which MUST only contain `authorization` Rules. -->
 
 
-### Common request parameters {#map-common}
+### Common request parameters {#sec-map-common}
 
 For both the authorization request and the token request, OpenID Connect specifies the following additional constraints on the corresponding OAuth 2.0 parameters.
 
@@ -77,7 +77,7 @@ The mapping differs from the one specified in the GPM profile for OAuth 2.x, on 
 All other scopes are mapped according to the GPM profile for OAuth 2.x.
 
 
-### Authorization request parameters {#map-authz}
+### Authorization request parameters {#sec-map-authz}
 
 OpenID Connect **authorization requests** MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x, in particular for the *required* properties `client_id`, `redirect_uri`, and `response_type`, as well as the *recommended* `state`, and the *optional* `response_mode`. The following additional parameters can occur in the requests.
 
@@ -211,7 +211,7 @@ The `values` property is defined in OpenID Connect as *optional*. Its value is a
 -->
 
 
-### Token request parameters {#map-token}
+### Token request parameters {#sec-map-token}
 
 OpenID Connect **token requests** MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x. The following additional parameters can occur in the requests.
 
@@ -588,4 +588,4 @@ OpenID's Authorization API provides a bare-bones interface -- consisting of a si
 -->
 
 
-<!-- ## Mapping GPM to OpenID Connect {#mapping-to} -->
+<!-- ## Mapping GPM to OpenID Connect {#sec-mapping-to} -->
