@@ -1,15 +1,15 @@
 
-#@draft-li-oauth-delegated-authorization
-#@draft-zehavi-oauth-app2app-browserless
-#@openid-client-initiated-backchannel-authentication
-#@openid-connect-modrna-authentication-1_0
-#@openid-igov-oauth2
-#@draft-ietf-oauth-RFC 8725bis
-#@draft-ietf-oauth-browser-based-apps
-#@draft-ietf-oauth-security-topics-update
-#@draft-ietf-oauth-browser-based-apps
-#@draft-ietf-oauth-first-party-apps
-#@draft-ietf-oauth-identity-assertion-authz-grant
+#@openid:client-initiated-backchannel-authentication
+#@openid:connect-modrna-authentication-1_0
+#@openid:igov-oauth2
+#@ietf:draft-oauth-transaction-tokens
+#@ietf:draft-oauth-delegated-authorization
+#@ietf:draft-oauth-first-party-apps
+#@ietf:draft-oauth-browser-based-apps
+#@ietf:draft-oauth-app2app-browserless
+#@ietf:draft-oauth-identity-assertion-authz-grant
+#@ietf:draft-oauth-security-topics-update
+#@ietf:draft-oauth-rfc8725bis
 
 - URL: https://www.rfc-editor.org/info/rfc9396/
   title: OAuth 2.0 Rich Authorization Requests
@@ -21,6 +21,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc9396
+  number: RFC 9396
   issued: 2023-05
   type: report
 - URL: https://www.rfc-editor.org/info/rfc9126/
@@ -35,10 +36,11 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc9126
+  number: RFC 9126
   issued: 2021-09
   type: report
 - URL: https://www.rfc-editor.org/info/rfc9101/
-  title: 'The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)'
+  title: 'The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request'
   author:
   - N. Sakimura
   - J. Bradley
@@ -46,6 +48,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc9101
+  number: RFC 9101
   issued: 2021-08
   type: report
 - URL: https://www.rfc-editor.org/info/rfc8707/
@@ -57,6 +60,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc8707
+  number: RFC 8707
   issued: 2020-02
   type: report
 - URL: https://www.rfc-editor.org/info/rfc8693/
@@ -71,7 +75,35 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc8693
+  number: RFC 8693
   issued: 2020-01
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc8705/
+  title: OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens
+  short-title: Mutual-TLS
+  author:
+  - B. Campbell
+  - J. Bradley
+  - N. Sakimura
+  - T. Lodderstedt
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc8705
+  number: RFC 8705
+  issued: 2020-02
+  type: report
+- URL: https://www.rfc-editor.org/info/rfc9493/
+  title: Subject Identifiers for Security Event Tokens
+  short-title: Subject Identifiers
+  author:
+  - A. Backman, Ed.
+  - M. Scurtescu
+  - P. Jain
+  genre: Proposed Standard
+  publisher: Internet Engineering Task Force (IETF)
+  id: ietf:rfc9493
+  number: RFC 9493
+  issued: 2023-12
   type: report
 - URL: https://www.rfc-editor.org/info/rfc8628/
   title: OAuth 2.0 Device Authorization Grant
@@ -84,6 +116,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc8628
+  number: RFC 8628
   issued: 2019-08
   type: report
 - URL: https://www.rfc-editor.org/info/rfc7636/
@@ -96,10 +129,11 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc7636
+  number: RFC 7636
   issued: 2015-09
   type: report
 - URL: https://www.rfc-editor.org/info/rfc7523/
-  title: JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization
+  title: JSON Web Token Profile for OAuth 2.0 Client Authentication and Authorization
   short-title: JSON Web Token Profile for OAuth 2.0
   author:
   - M. Jones
@@ -108,6 +142,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc7523
+  number: RFC 7523
   issued: 2015-05
   type: report
 - URL: https://www.rfc-editor.org/info/rfc7521/
@@ -121,6 +156,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc7521
+  number: RFC 7521
   issued: 2015-05
   type: report
 - URL: https://www.rfc-editor.org/info/rfc8485/
@@ -131,6 +167,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc8485
+  number: RFC 8485
   issued: 2018-10
   type: report
 - URL: https://www.rfc-editor.org/info/rfc9200/
@@ -145,6 +182,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc9200
+  number: RFC 9200
   issued: 2022-08
   type: report
 - URL: https://www.rfc-editor.org/info/rfc9201/
@@ -155,6 +193,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc9201
+  number: RFC 9201
   issued: 2022-08
   type: report
 - URL: https://www.rfc-editor.org/info/rfc9449/
@@ -170,6 +209,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc9449
+  number: RFC 9449
   issued: 2023-09
   type: report
 - URL: https://www.rfc-editor.org/info/rfc9470/
@@ -181,6 +221,7 @@
   genre: Proposed Standard
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc9470
+  number: RFC 9470
   issued: 2023-09
   type: report
 - URL: https://www.rfc-editor.org/info/rfc6819/
@@ -193,6 +234,7 @@
   genre: Informational
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc6819
+  number: RFC 6819
   issued: 2013-01
   type: report
 - URL: https://www.rfc-editor.org/info/rfc8725/
@@ -205,6 +247,7 @@
   genre: Best Current Practice
   publisher: Internet Engineering Task Force (IETF)
   id: ietf:rfc8725
+  number: RFC 8725 (BCP 225)
   issued: 2020-02
   type: report
 
@@ -239,7 +282,7 @@
   genre: Active Internet-Draft
   issued: 2025-10-19
   publisher: Internet Engineering Task Force (IETF)
-  title: The OAuth 2.1 authorization framework
+  title: The OAuth 2.1 Authorization Framework
   title-short: OAuth 2.1
   type: report
   URL: https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14
@@ -383,7 +426,7 @@
   issued: 2012-10
   number: RFC 6749
   publisher: Internet Engineering Task Force (IETF)
-  title: The OAuth 2.0 authorization framework
+  title: The OAuth 2.0 Authorization Framework
   title-short: OAuth 2.0
   type: report
   URL: https://www.rfc-editor.org/info/rfc6749
@@ -515,7 +558,28 @@
   type: report
   URL: https://www.rfc-editor.org/info/rfc9635
 
+- id: ietf:rfc9767
+  author:
+    - family: Richter
+      given: Justin
+    - family: Imbault
+      given: Fabien
+  DOI: 10.17487/RFC9767
+  editor:
+    - family: Richter
+      given: Justin
+  genre: Proposed Standard
+  ISSN: 2070-1721
+  issued: 2025-04
+  number: RFC 9767
+  publisher: Internet Engineering Task Force (IETF)
+  title: Grant Negotiation and Authorization Protocol Resource Server Connections
+  title-short: GNAP Resource Server Connections
+  type: report
+  URL: https://www.rfc-editor.org/info/rfc9767
+
 - id: ietf:rfc9700
+  number: RFC 9700 (BCP 240)
   author:
     - family: Lodderstedt
       given: T.
@@ -530,8 +594,8 @@
   ISSN: 2070-1721
   issued: 2025-01
   publisher: Internet Engineering Task Force (IETF)
-  title: Best Current Practice for OAuth 2.0 security
-  title-short: OAuth 2.0 security BCP
+  title: Best Current Practice for OAuth 2.0 Security
+  title-short: OAuth 2.0 Security BCP
   type: report
   URL: https://www.rfc-editor.org/info/rfc9700
 
@@ -1185,44 +1249,24 @@
   type: report
   URL: http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html.
 
-
-# uma-trust:
-#   authors:
-#     - Wouter Termont
-#     - Ruben Dedecker
-#     - Wout Slabbinck
-#     - Beatriz Esteves
-#     - Ben De Meester
-#     - Ruben Verborgh
-#   date: 5 November 2024
-#   href: https://arxiv.org/abs/2411.05622
-#   title: From Resource Control to Digital Trust with User-Managed Access
-#   publisher: SolidLab Flanders
-# as-meta:
-#   aliasOf: rfc8414
-# client-meta:
-#   aliasOf: rfc7591
-# resource-meta:
-#   authors:
-#     - Michael B. Jones
-#     - Phil Hunt
-#     - Aaron Parecki
-#   date: 10 January 2025
-#   href: https://datatracker.ietf.org/doc/draft-ietf-oauth-resource-metadata/
-#   title: OAuth 2.0 Protected Resource Metadata
-#   status: Active Internet-Draft
-#   publisher: IETF
-# wk-uri:
-#   aliasOf: rfc8615
-# client-id:
-#   authors:
-#     - Aaron Parecki
-#     - Emelia Smith
-#   date: 10 January 2025
-#   href: https://datatracker.ietf.org/doc/draft-parecki-oauth-client-id-metadata-document/
-#   title: OAuth Client ID Metadata Document
-#   status: Active Internet-Draft
-#   publisher: IETF
+- id: solidlab:uma-trust
+  author:
+    - given: Wouter
+      family: Termont
+    - given: Ruben
+      family: Dedecker
+    - given: Wout
+      family: Slabbinck
+    - given: Beatriz
+      family: Esteves
+    - given: Ben
+      family: De Meester
+    - given: Ruben
+      family: Verborgh
+  issued: 2024-11-05
+  URL: https://arxiv.org/abs/2411.05622
+  title: From Resource Control to Digital Trust with User-Managed Access
+  publisher: SolidLab Flanders
 
 - id: ietf:clientid-metadata
   genre: Internet Draft
@@ -1235,3 +1279,28 @@
   issued: 2026-11-02
   publisher: Internet Engineering Task Force (IETF)
   URL: https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document
+
+- id: eclipse:dataspaces
+  genre: Internet Draft
+  author:
+    - given: Peter
+      family: Koen
+    - given: Maarten
+      family: Kollenstart
+    - given: James
+      family: Marino
+    - given: Julia
+      family: Pampus
+    - given: Anil
+      family: Turkmayali
+    - given: Sebastian
+      family: Steinbuss
+    - given: Arno
+      family: Weiß
+  editor:
+    - given: Sebastian
+      family: Steinbuss
+  title: Dataspace Protocol
+  issued: 2026-09-10
+  publisher: Eclipse Foundation
+  URL: https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/

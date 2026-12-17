@@ -1,15 +1,16 @@
 ---
 title: Generalized Policy Management profile for the Grant Negotiation and Authorization Protocol
+subtitle: Editor's Draft
 ---
 
-## Introduction
+## Introduction {-}
 
 *This section is not normative.*
 
 This document provides a mapping profile for Generalized Policy Management (GPM), targeting the IETF's *Grant Negotiation and Authorization Protocol* (GNAP). In particular, it maps parameters of the following specifications on the GPM model.
 
-  - RFC 9635 (*Grant Negotiation and Authorization Protocol*)
-  - RFC 9767 (*GNAP Resource Server Connections*)
+  - [@ietf:rfc9635]{.number.}:\ [@ietf:rfc9635]{.title.}\ [@ietf:rfc9635]
+  - [@ietf:rfc9767]{.number.}:\ [@ietf:rfc9767]{.title.}\ [@ietf:rfc9767]
 
 
 ## Mapping GNAP to GPM {#sec-mapping-from}
@@ -34,7 +35,7 @@ GNAP defines the following properties that can occur in an access token object.
 
 #### `access`
 
-The `access` property is *required* to obtain an access token. Its value is either a JSON object conforming to the structure of the `authorization_details` property of RFC9396 (*OAuth 2.0 Rich Authorization Requests*); or a JSON array, consisting of such objects, or strings, or both.
+The `access` property is *required* to obtain an access token. Its value is either a JSON object conforming to the structure of the `authorization_details` property of\ [@ietf:rfc9396]{.number}; or a JSON array, consisting of such objects, or strings, or both.
 
 **Mapping**:
 
@@ -61,7 +62,11 @@ For each string in the `flags` array of an `access_token` object, a *class* MUST
 
 ### Subject {#sec-map-subject}
 
-...
+::: {.callout-important}
+### To-do
+
+Add a section on the `subject` request object.
+:::
 
 <!--
 
@@ -70,7 +75,7 @@ The `subject` block is *required* to directly obtain identity information about 
 
 #### `sub_id_formats`
 
-The `sub_id_formats` property is *required* to obtain *identifiers* of the end-user. Its value is an array of strings, representing the expected \[RFC 9493] *Subject Identifier format(s)*.
+The `sub_id_formats` property is *required* to obtain *identifiers* of the end-user. Its value is an array of strings, representing the expected\ [@ietf:rfc9493]{.number} *Subject Identifier format(s)*.
 
 **Mapping**:
 
@@ -84,7 +89,7 @@ The `assertion_formats` property is *required* to obtain *assertions* about the 
 
 #### `sub_ids`
 
-The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing known \[RFC 9493] Subject Identifiers of the (single) end-user about which additional information is being requested.
+The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing known\ [@ietf:rfc9493]{.number} Subject Identifiers of the (single) end-user about which additional information is being requested.
 
 **Mapping**:
 
@@ -146,7 +151,7 @@ If the `key` property of a GNAP request's `client` block contains a `cert` field
 
 ##### `cert#S256`
 
-The `cert#S256` field is *optional*. Its value is a string, representing the thumbprint of certificate used to sign the request, serialized per MTLS for OAuth (RFC 8705), in base64url encoding.
+The `cert#S256` field is *optional*. Its value is a string, representing the thumbprint of certificate used to sign the request, serialized per\ [@ietf:rfc8705]{.number}, in base64url encoding.
 
 **Mapping**:
 
@@ -184,7 +189,7 @@ The `user` block is *optional*. Its value is either a string or a JSON object, w
 
 #### `sub_ids`
 
-The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing the \[RFC 9493] *Subject Identifier(s)* of the end user.
+The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing the\ [@ietf:rfc9493]{.number} *Subject Identifier(s)* of the end user.
 
 **Mapping**:
 
@@ -202,7 +207,7 @@ If a GNAP request contains a `user` block with an `assertions` array, then for e
 <!--
 #### `updated_at` (! ONLY IN RESPONSE !)
 
-The `updated_at` property is *recommended*. Its value is a string, representing an \[RFC 3339] timestamp, which indicates when the identified account was last updated.
+The `updated_at` property is *recommended*. Its value is a string, representing an\ [@ietf:rfc3339]{.number} timestamp, which indicates when the identified account was last updated.
 -->
 
 ### Interact {#sec-map-interact}
@@ -295,4 +300,15 @@ The `ui_locales` field is *optional*. Its value is an array of strings, indicati
 -->
 
 
-<!-- ## Mapping GPM to GNAP {#sec-mapping-to} -->
+## Mapping GPM to GNAP {#sec-mapping-to}
+
+::: {.callout-important}
+### To-do
+
+Add inverse mapping.
+:::
+
+## References {-}
+
+::: {#refs}
+:::

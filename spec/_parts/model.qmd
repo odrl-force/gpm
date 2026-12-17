@@ -30,6 +30,12 @@ At the highest level, Messages contain some general information about the intera
 <dfn>class</dfn> [recommended]{.spec}
 : The type of Message.
 
+::: {.callout-important}
+### To-do
+
+Add the mappings for interaction, notification, and security parameters.
+:::
+
 <!--
 <dfn>interaction</dfn> [optional]{.spec}
 : InteractionMethod IRI

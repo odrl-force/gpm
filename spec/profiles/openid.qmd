@@ -1,20 +1,21 @@
 ---
 title: Generalized Policy Management profile for OpenID Digital Credentials
+subtitle: Editor's Draft
 ---
 
-## Introduction
+## Introduction {-}
 
 *This section is not normative.*
 
 This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OpenID Digital Credentials ecosystem. In particular, it maps parameters of the following specifications on the GPM model.
 
-  - OpenID for Verifiable Credentials Issuance
-  - OpenID for Verifiable Presentations
+  - [@openid:vci]{.title.} (OpenID4VCI)\ [@openid:vci]
+  - [@openid:vp]{.title.} (OpenID4VP)\ [@openid:vp]
 
 
 ## Mapping OpenID Digital Credentials to GPM {#sec-mapping-from}
 
-OpenID Digital Credentials specifications overload the protocol flows and endpoints of OAuth 2.0, to enable access to verifiable subject information.
+OpenID Digital Credentials specifications\ [@openid:vci;@openid:vp] overload the protocol flows and endpoints of OAuth 2.0\ [@ietf:rfc6749], to enable access to verifiable subject information.
 
 This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the **OpenID4VCI authorization request** (@sec-map-vci-authz), **OpenID4VCI token request** (@sec-map-vci-token), the **OpenID4VP authorization request** (@sec-map-vp-authz), and the **OpenID4VP token request** (@sec-map-vp-token).
 
@@ -23,14 +24,14 @@ This document therefore extends the mappings of the GPM profile for OAuth 2.x, s
 
 ### OpenID4VCI authorization request parameters {#sec-map-vci-authz}
 
-OpenID for Verifiable Credentials Issuance **authorization requests** MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x, in particular for the *required* properties `client_id`, `redirect_uri`, and `response_type`, as well as the *recommended* `state`, and the *optional* `response_mode`. The following additional parameters can occur in the requests.
+OpenID for Verifiable Credentials Issuance **authorization requests** MUST be processed together with the mappings defined in the [corresponding section](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/#authorization) of the [GPM profile for OAuth 2.x](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/), in particular for the *required* properties `client_id`, `redirect_uri`, and `response_type`, as well as the *recommended* `state`, and the *optional* `response_mode`. The following additional parameters can occur in the requests.
 
 
 #### `scope` \& `resource`
 
-The `scope` property, as defined in OAuth 2.0 (RFC 6749), is *optional* for OpenID4VCI. Its value is a string of space-separated identifiers of *credential configurations*, each identifying a credential type requested to be issued at a credential endpoint.
+The `scope` property, as defined in\ [@ietf:rfc6749]{.number}, is *optional* for OpenID4VCI. Its value is a string of space-separated identifiers of *credential configurations*, each identifying a credential type requested to be issued at a credential endpoint.
 
-The `resource` property, as defined in RFC 8707 (*Resource Indicators for OAuth 2.0*), is *recommended* for OpenID4VCI when the AS supports multiple Credential Issuers -- indicated by the presence of the `authorization_servers` parameter in the issuer's metadata. Its value is an identifier for the issuer in question.
+The `resource` property, as defined in\ [@ietf:rfc8707]{.number}, is *recommended* for OpenID4VCI when the AS supports multiple Credential Issuers -- indicated by the presence of the `authorization_servers` parameter in the issuer's metadata. Its value is an identifier for the issuer in question.
 
 **Mapping**:
 
@@ -43,20 +44,20 @@ If an OpenID4VCI authorization request contains the `scope` property, then each 
 
 #### `authorization_details`
 
-The `authorization_details` property, as defined in RFC 9396 (*Rich Authorization Requests*) is *optional* for OpenID4VCI. If it is present, at least one of its request objects (cf. the GPM profile for OAuth 2.x) need to have as `type` the value `openid_credential`.
+The `authorization_details` property, as defined in\ [@ietf:rfc9396]{.number} is *optional* for OpenID4VCI. If it is present, at least one of its request objects (cf. the GPM profile for OAuth 2.x) need to have as `type` the value `openid_credential`.
 
 **Mapping**:
 
-If an OpenID4VCI authorization requests contains the `authorization_details` property, each of the request objects the array contains MUST be mapped in accordance with the corresponding section of the GPM profile for OAuth 2.x. In addition, request objects of the type `openid_credential` MUST adhere to the mappings in the following subsections.
+If an OpenID4VCI authorization requests contains the `authorization_details` property, each of the request objects the array contains MUST be mapped in accordance with the [corresponding section](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/#authorization_details) of the [GPM profile for OAuth 2.x](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/). In addition, request objects of the type `openid_credential` MUST adhere to the mappings in the following subsections.
 
 
 ##### `locations`
 
-The `locations` field, as defined in RFC 9396 (*Rich Authorization Requests*) is *required* for OpenID4VCI request objects when the AS supports multiple Credential Issuers -- indicated by the presence of the `authorization_servers` parameter in the issuer's metadata. Its value is an identifier for the issuer in question.
+The `locations` field, as defined in\ [@ietf:rfc9396]{.number} is *required* for OpenID4VCI request objects when the AS supports multiple Credential Issuers -- indicated by the presence of the `authorization_servers` parameter in the issuer's metadata. Its value is an identifier for the issuer in question.
 
 **Mapping**:
 
-The `location` field of a request object is mapped as specified by the corresponding section in the GPM profile for OAuth, i.e., its value is mapped to the *identifier* of the *provider* of the rule's *operation*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+The `location` field of a request object is mapped as specified by the [corresponding section](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/#authorization_details) of the [GPM profile for OAuth 2.x](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/), i.e., its value is mapped to the *identifier* of the *provider* of the rule's *operation*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
 ##### `credential_configuration_id`
@@ -86,7 +87,7 @@ If an OpenID4VCI *request object* contains the `claims` field, each of the *clai
 
 #### `scope`
 
-The `scope` property, as defined in OAuth 2.0 (RFC 6749), is *required* for OpenID4VP when the authorization request does not contain the `dcql_query` parameter -- only one of them is allowed per request. Its value is a string of space-separated identifiers of *credential configurations*, each identifying a credential type requested to be issued at a credential endpoint.
+The `scope` property, as defined in\ [@ietf:rfc6749]{.number}, is *required* for OpenID4VP when the authorization request does not contain the `dcql_query` parameter -- only one of them is allowed per request. Its value is a string of space-separated identifiers of *credential configurations*, each identifying a credential type requested to be issued at a credential endpoint.
 
 **Mapping**:
 
@@ -213,35 +214,42 @@ In addition to the existing values (`fragment`, `query`, `form_post`), OpenID4VP
 
 **Mapping**:
 
-The `response_mode` property of an OpenID4VP authorization request MUST be mapped in accordance with the corresponding section of the GPM profile for OAuth 2.x, i.e., as the *notification method* of the mapping's *negotiate* object, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+The `response_mode` property of an OpenID4VP authorization request MUST be mapped in accordance with the [corresponding section](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/#response_mode) of the [GPM profile for OAuth 2.x](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/), i.e., as the *notification method* of the mapping's *negotiate* object, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 <!--
  #### `request_uri_method`
 
-The `request_uri_method` property is defined by OpenID4VP as *optional* (and disallowed in the absecnce of the `request_uri` parameter). Its value is a string -- either `get` or `post` -- determining the HTTP method to be used to retrieve the RFC 9126 (*OAuth 2.0 Pushed Authorization Request*) request object at the `request_uri` included in the same request.
+The `request_uri_method` property is defined by OpenID4VP as *optional* (and disallowed in the absecnce of the `request_uri` parameter). Its value is a string -- either `get` or `post` -- determining the HTTP method to be used to retrieve the [@ietf:rfc9126]{.number} request object at the `request_uri` included in the same request.
 -->
 
 <!--
 `nonce` (OIDC; OpenID4VP)
-: OPTIONAL \[REQUIRED for implicit or hybrid flows; and for OpenID4VP with Holder Binding Proofs]. String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. Sufficient entropy must be present in the nonce values used to prevent attackers from guessing values. (OpenID4VP: A case-sensitive String representing a value to securely bind Verifiable Presentation(s) provided by the Wallet to the particular transaction. The Verifier MUST create a fresh, cryptographically random number with sufficient entropy for every Authorization Request, store it with its current session, and pass it in the `nonce` Authorization Request Parameter to the Wallet ... Values MUST only contain ASCII URL safe characters.)
+: OPTIONAL \[REQUIRED for implicit or hybrid flows; and for OpenID4VP with Holder Binding Proofs]. String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. Sufficient entropy must be present in the nonce values used to prevent attackers from guessing values. (OpenID4VP: A case-sensitive String representing a value to securely bind Verifiable Presentation(s) provided by the Wallet to the particular transaction. The Verifier MUST create a fresh, cryptographically random number with sufficient entropy for every Authorization Request, store it with its current session, and pass it in the `nonce` Authorization Request Parameter to the Wallet \dots Values MUST only contain ASCII URL safe characters.)
 
-`state` (RFC 6749; OIDC; OpenID4VP)
+`state` (@ietf:rfc6749; OIDC; OpenID4VP)
 : RECOMMENDED \[REQUIRED in OpenID4VP without Holder Binding Proofs (since then `nonce` is not returned in the response)]. An opaque value used by the client to maintain state between the request and callback. The authorization server includes this value when redirecting the user agent back to the client. (OIDC: Typically, Cross-Site Request Forgery (CSRF, XSRF) mitigation is done by cryptographically binding the value of this parameter with a browser cookie.) (OpenID4VP: `state` values MUST only contain ASCII URL safe characters.)
 -->
 
 #### `client_id`
 
-The `client_id` property, as defined in RFC 6749, is *required* in OpenID4VP. Its value is a unique string handle, identifying the client within the context of the AS.
+The `client_id` property, as defined in\ [@ietf:rfc6749]{.number}, is *required* in OpenID4VP. Its value is a unique string handle, identifying the client within the context of the AS.
 
 OpenID4VP explicitly supports client identifiers minted by third parties, which are prefixed with a corresponding *client identifier prefix*.
 
 **Mapping**:
 
-The  `client_id` property of an OpenID4VP authorization request MUST be mapped in accordance with the corresponding section of the GPM profile for OAuth 2.x, i.e., as the *identifier* of the mapping's *negotiation client*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
+The  `client_id` property of an OpenID4VP authorization request MUST be mapped in accordance with the [corresponding section](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/#client_id) of the [GPM profile for OAuth 2.x](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/), i.e., as the *identifier* of the mapping's *negotiation client*, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
 #### `client_metadata`
 
+::: {.callout-important}
+### To-do
+
+Add the mappings for the client metadata.
+:::
+
+<!--
 The `client_metadata` property is defined in OpenID4VP as *optional*. Its value is a JSON object, containing additional metadata about the client.
 
 **Mapping**:
@@ -249,17 +257,25 @@ The `client_metadata` property is defined in OpenID4VP as *optional*. Its value 
 If an OpenID4VP authorization request contains the `client_metadata` property, it MUST be mapped in accordance with the following subsections.
 
   `jwks`
-  : OPTIONAL. A JSON Web Key Set ... that contains one or more public keys, such as those used by the Wallet as an input to a key agreement that may be used for encryption of the Authorization Response ... or where the Wallet will require the public key of the Verifier to generate a Verifiable Presentation. This allows the Verifier to pass ephemeral keys specific to this Authorization Request. Public keys included in this parameter MUST NOT be used to verify the signature of signed Authorization Requests. Each JWK in the set MUST have a kid (Key ID) parameter that uniquely identifies the key within the context of the request.
+  : OPTIONAL. A JSON Web Key Set \dots that contains one or more public keys, such as those used by the Wallet as an input to a key agreement that may be used for encryption of the Authorization Response \dots or where the Wallet will require the public key of the Verifier to generate a Verifiable Presentation. This allows the Verifier to pass ephemeral keys specific to this Authorization Request. Public keys included in this parameter MUST NOT be used to verify the signature of signed Authorization Requests. Each JWK in the set MUST have a kid (Key ID) parameter that uniquely identifies the key within the context of the request.
 
   `encrypted_response_enc_values_supported`
   : OPTIONAL. Non-empty array of strings, where each string is a JWE `enc` algorithm that can be used as the content encryption algorithm for encrypting the Response. When a `response_mode` requiring encryption of the Response is specified, this MUST be present for anything other than the default single value of `A128GCM`. Otherwise, this SHOULD be absent.
 
   `vp_formats_supported`
-  : REQUIRED when not available to the Wallet via another mechanism. Authoritative data the Wallet is able to obtain about the Client from other sources ... take precedence over the values passed in `client_metadata`. Other metadata parameters MUST be ignored unless a profile of this specification explicitly defines them as usable in the `client_metadata` parameter.
+  : REQUIRED when not available to the Wallet via another mechanism. Authoritative data the Wallet is able to obtain about the Client from other sources \dots take precedence over the values passed in `client_metadata`. Other metadata parameters MUST be ignored unless a profile of this specification explicitly defines them as usable in the `client_metadata` parameter.
+-->
 
 
 #### `verifier_info`
 
+::: {.callout-important}
+### To-do
+
+Add the mappings for the verifier info.
+:::
+
+<!--
 The `verifier_info` property is defined in OpenID4VP as *optional*. Its value is an array of attestation objects (about the verifier), intended to support policy decisions, enforcement, or user experience.
 
 **Mapping**:
@@ -273,7 +289,8 @@ The `format` field is defined by OpenID4VP as *required* for attestation objects
 
 **Mapping**:
 
-The value of the `format` property of an attestation object MUST be mapped to the *class* of ....., prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI;
+The value of the `format` property of an attestation object MUST be mapped to the *class*
+  prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI;
 
 
 ##### `data`
@@ -282,20 +299,24 @@ The `data` field is defined by OpenID4VP as *required* for attestation objects. 
 
 **Mapping**:
 
-...
-
 
 ##### `credential_ids`
 
 The `credential_ids` field is defined by OpenID4VP as *optional* for attestation objects. Its value is an array of strings, identifying the requested credentials (in the DCQL query) for which the attestation in question is relevant -- all requested credentials if this field is absent.
 
 **Mapping**:
-
-...
+-->
 
 
 #### `transaction_data`
 
+::: {.callout-important}
+### To-do
+
+Add the mappings for transaction data.
+:::
+
+<!--
 The `transaction_data` property is defined in OpenID4VP as *optional*. Its value is an array of base64url-serializations of JSON objects, providing information about the transaction the verifier is requesting.
 
 **Mapping**:
@@ -309,27 +330,44 @@ The `type` field is defined by OpenID4VP as *required* for transaction data obje
 
 **Mapping**:
 
-The value of the `type` property of a transaction data object MUST be mapped to the *class* of ....., prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI;
+The value of the `type` property of a transaction data object MUST be mapped to the *class* of
+  prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI;
 
 
 ##### `credential_ids`
 
-The `credential_ids` field is defined by OpenID4VP as *required* for transaction data objects. Its value is a non-empty array of strings, identifying the requested credential (in the DCQL query) ........ each referencing a Credential requested by the Verifier that can be used to authorize this transaction. The string matches the `id` field in the DCQL Credential Query. If there is more than one element in the array, the Wallet MUST use only one of the referenced Credentials for transaction authorization. Each document specifying details of a transaction data type defines what Credential(s) can be used to authorize those transactions. Those Credential(s) can be issued specifically for the transaction authorization use case or re-use existing Credential(s) used for user identification.
+The `credential_ids` field is defined by OpenID4VP as *required* for transaction data objects. Its value is a non-empty array of strings, identifying the requested credential (in the DCQL query)
+  each referencing a Credential requested by the Verifier that can be used to authorize this transaction. The string matches the `id` field in the DCQL Credential Query. If there is more than one element in the array, the Wallet MUST use only one of the referenced Credentials for transaction authorization. Each document specifying details of a transaction data type defines what Credential(s) can be used to authorize those transactions. Those Credential(s) can be issued specifically for the transaction authorization use case or re-use existing Credential(s) used for user identification.
 
 **Mapping**:
-
-...
-
+-->
 
 ### OpenID4VCI token request parameters {#sec-map-vci-token}
 
-...
+::: {.callout-important}
+### To-do
+
+Add the mappings for OpenID4VCI token requests.
+:::
 
 
 ### OpenID4VP token request parameters {#sec-map-vp-token}
 
-...
+::: {.callout-important}
+### To-do
 
-<!--
+Add the mappings for OpenID4VP token requests.
+:::
+
 ## Mapping GPM to OpenID {#sec-mapping-to}
--->
+
+::: {.callout-important}
+### To-do
+
+Add inverse mapping.
+:::
+
+## References {-}
+
+::: {#refs}
+:::

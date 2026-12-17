@@ -10,14 +10,20 @@ project:
 
 execute-dir: project
 
-from: markdown+abbreviations+all_symbols_escapable+auto_identifiers+autolink_bare_uris+backtick_code_blocks+bracketed_spans+definition_lists+emoji+escaped_line_breaks+fenced_code_attributes+fenced_divs+footnotes+header_attributes+implicit_figures+implicit_header_references+inline_code_attributes+line_blocks+link_attributes+multiline_tables+pipe_tables+raw_html+raw_tex+strikeout+subscript+superscript+table_captions+task_lists+tex_math_dollars+yaml_metadata_block-smart
+from: markdown+abbreviations+all_symbols_escapable+auto_identifiers+autolink_bare_uris+backtick_code_blocks+bracketed_spans+definition_lists+emoji+escaped_line_breaks+fenced_code_attributes+fenced_divs+footnotes+header_attributes+implicit_figures+implicit_header_references+inline_code_attributes+line_blocks+link_attributes+multiline_tables+pipe_tables+raw_html+raw_tex+strikeout+subscript+superscript+table_captions+task_lists+tex_math_dollars+yaml_metadata_block+smart
 
-resource-path: [ assets ]
+resource-path: [ assets, ieee.csl ]
 theme:
   - yeti
   - assets/style.scss
 
+lang: en-US
+langid: american
+
 bibliography: references.yaml
+bibliographystyle: ieee.csl
+csl: ieee
+citeproc: false
 
 number-sections: true
 embed-resources: true
@@ -25,3 +31,9 @@ self-contained-math: true
 
 keep-tex: false
 keep-md: false
+
+filters:
+  - quarto
+  - nameref
+  - ./_extensions/bcdavasconcelos/citetools/citeproc.lua
+  - ./_extensions/bcdavasconcelos/citetools/citefield.lua

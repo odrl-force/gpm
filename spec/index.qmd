@@ -1,8 +1,7 @@
-
-## Abstract {.abstract .unnumbered}
-
-…
-
+---
+title: Generalized Policy Management
+subtitle: Editor's Draft
+---
 
 ## Status of this document {-}
 
@@ -15,9 +14,9 @@ The specification proposed in this document forms the **core model** for a gener
 *Comments regarding this document are welcome, via the [GitHub issue tracker](https://github.com/odrl-force/gpm/issues), but the editors do NOT guarantee that this feedback will be processed, or when.*
 
 
-## Introduction
+## Introduction {-}
 
-Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely used standards, including XACML [@oasis:xacml], OAuth [@ietf:rfc6749], and OpenID Connect [@openid:connect]. However, after years of patchwork, an overload of extensions, and multiple attempted evolutions -- OAuth 2.1 [@ietf:oauth21], the Grant Negotiation and Authorization Protocol [@ietf:rfc9635], OpenID's specifications around Digital Credentials [@openid:vci;@openid:vp], multiple Data Spaces approaches -- their age has begun to show:
+Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely used standards, including XACML\ [@oasis:xacml], OAuth\ [@ietf:rfc6749], and OpenID Connect\ [@openid:connect]. However, after years of patchwork, an overload of extensions, and multiple attempted evolutions -- OAuth 2.1\ [@ietf:oauth21], the Grant Negotiation and Authorization Protocol\ [@ietf:rfc9635], OpenID's specifications around Digital Credentials\ [@openid:vci;@openid:vp], multiple Data Spaces approaches -- their age has begun to show:
 
   - While some of these alternatives are somewhat compatible from afar, most are far from interoperable.
 
@@ -41,3 +40,9 @@ Rather than providing yet another alternative to these historical behemoths and 
 
 
 {{< include _parts/model.qmd >}}
+
+
+## References {-}
+
+::: {#refs}
+:::

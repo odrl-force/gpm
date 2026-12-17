@@ -1,15 +1,16 @@
 ---
 title: Generalized Policy Management profile for User Managed Access
+subtitle: Editor's Draft
 ---
 
-## Introduction
+## Introduction {-}
 
 *This section is not normative.*
 
 This document provides a mapping profile for Generalized Policy Management (GPM), targeting the Kantara Initiative's *User-Managed Access* (UMA) extensions for OAuth 2.0. In particular, it maps parameters of the following specifications on the GPM model.
 
-  - *User-Managed Access Grant for OAuth 2.0*
-  - *Federated Authorization for UMA*
+  - [@uma:grant]{.title.}\ [@uma:grant]
+  - [@uma:fed]{.title.}\ [@uma:fed]
 
 
 ## Mapping UMA to GPM {#sec-mapping-from}
@@ -19,7 +20,7 @@ The UMA framework defines request parameters for several protocol endpoints. Thi
 
 ### Ticket request {#sec-map-ticket}
 
-UMA ticket requests, defined in *Federated Authorization for UMA*, consists either of a single JSON request object, or of a JSON array of such objects. Each request object contains the following *required* parameters.
+UMA ticket requests, defined in\ [@uma:fed], consists either of a single JSON request object, or of a JSON array of such objects. Each request object contains the following *required* parameters.
 
   - `resource_id`: an AS-defined *unique string*, identifying the resource the request is concerned with.
 
@@ -38,8 +39,15 @@ An UMA ticket request maps to a single Policy, which MUST contain one rule for e
   - the *target* of the rule's operation is set to the value of the corresponding `resource_id` property, prefixed with `urn:example:gpm:fallback:` if the value is not a valid IRI.
 
 
-<!--
 ### Interactive claims gathering request {#sec-map-interact}
+
+::: {.callout-important}
+### To-do
+
+Add a section on interactive claims gathering requests.
+:::
+
+<!--
 
 3.3.2 Client Redirect of Requesting Party to Authorization Server for Interactive Claims-Gathering
 
@@ -56,7 +64,7 @@ client_id
 ticket
     REQUIRED. The most recent permission ticket received by the client as part of this authorization process.
 claims_redirect_uri
-    REQUIRED if the client has pre-registered multiple claims redirection URIs or has pre-registered no claims redirection URI; OPTIONAL only if the client has pre-registered a single claims redirection URI. The URI to which the client wishes the authorization server to direct the requesting party's user agent after completing its interaction. The URI MUST be absolute, MAY contain an application/x-www-form-urlencoded-formatted query parameter component that MUST be retained when adding additional parameters, and MUST NOT contain a fragment component. The client SHOULD pre-register its claims_redirect_uri with the authorization server, and the authorization server SHOULD require all clients, and MUST require public clients, to pre-register their claims redirection endpoints (see Section 2). Claims redirection URIs are different from the redirection URIs defined in [RFC6749] in that they are intended for the exclusive use of requesting parties and not resource owners. Therefore, authorization servers MUST NOT redirect requesting parties to pre-registered redirection URIs defined in [RFC6749] unless such URIs are also pre-registered specifically as claims redirection URIs. If the URI is pre-registered, this URI MUST exactly match one of the pre-registered claims redirection URIs, with the matching performed as described in Section 6.2.1 of [RFC3986] (Simple String Comparison).
+    REQUIRED if the client has pre-registered multiple claims redirection URIs or has pre-registered no claims redirection URI; OPTIONAL only if the client has pre-registered a single claims redirection URI. The URI to which the client wishes the authorization server to direct the requesting party's user agent after completing its interaction. The URI MUST be absolute, MAY contain an application/x-www-form-urlencoded-formatted query parameter component that MUST be retained when adding additional parameters, and MUST NOT contain a fragment component. The client SHOULD pre-register its claims_redirect_uri with the authorization server, and the authorization server SHOULD require all clients, and MUST require public clients, to pre-register their claims redirection endpoints (see Section 2). Claims redirection URIs are different from the redirection URIs defined in\ [@ietf:rfc6749]{.number} in that they are intended for the exclusive use of requesting parties and not resource owners. Therefore, authorization servers MUST NOT redirect requesting parties to pre-registered redirection URIs defined in\ [@ietf:rfc6749]{.number} unless such URIs are also pre-registered specifically as claims redirection URIs. If the URI is pre-registered, this URI MUST exactly match one of the pre-registered claims redirection URIs, with the matching performed as described in Section 6.2.1 of\ [@ietf:rfc3986]{.number} (Simple String Comparison).
 state
     RECOMMENDED. An opaque value used by the client to maintain state between the request and callback. The authorization server includes this value when redirecting the user agent back to the client. The use of this parameter is for preventing cross-site request forgery (see Section 5.1 for further security information).
      -->
@@ -67,7 +75,7 @@ UMA token requests are OAuth 2.0 token requests. Their mapping therefore depends
 
 An UMA token request maps to a single Policy, which *extends* the one resulting from applying the *ticket request* mapping to the parameters of the request corresponding to the value of the `ticket` property.
 
-The requests can contain the following parameters, defined in *User-Managed Access Grant for OAuth 2.0*.
+The requests can contain the following parameters, defined in\ [@uma:grant].
 
 #### `ticket`
 
@@ -108,6 +116,15 @@ If an UMA request contains the `rpt` property, then its value MUST be added as (
 <!-- TODO: integrate additional scope values -->
 
 
-<!-- ## Mapping GPM to UMA {#sec-mapping-to} -->
+## Mapping GPM to UMA {#sec-mapping-to}
 
-...
+::: {.callout-important}
+### To-do
+
+Add inverse mapping.
+:::
+
+## References {-}
+
+::: {#refs}
+:::
