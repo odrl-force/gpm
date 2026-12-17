@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -25,7 +25,27 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*!
@@ -2707,6 +2727,7 @@ ${n}
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Generalized Policy Management profile for the Open Digital Rights Language</h1>
+            <p class="subtitle lead">Editor’s Draft</p>
                       </div>
   </div>
     
@@ -2746,10 +2767,10 @@ ${n}
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">2</span> Mapping ODRL to GPM</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">1</span> Mapping ODRL to GPM</a>
   <ul>
-  <li><a href="#sec-map-request" id="toc-sec-map-request" class="nav-link" data-scroll-target="#sec-map-request"><span class="header-section-number">2.1</span> ODRL Request/Offer</a>
+  <li><a href="#sec-map-request" id="toc-sec-map-request" class="nav-link" data-scroll-target="#sec-map-request"><span class="header-section-number">1.1</span> ODRL Request/Offer</a>
   <ul class="collapse">
   <li><a href="#odrluid-of-a-policy" id="toc-odrluid-of-a-policy" class="nav-link" data-scroll-target="#odrluid-of-a-policy"><code>odrl:uid</code> (of a policy)</a></li>
   <li><a href="#odrlassigner" id="toc-odrlassigner" class="nav-link" data-scroll-target="#odrlassigner"><code>odrl:assigner</code></a></li>
@@ -2762,6 +2783,8 @@ ${n}
   <li><a href="#odrlconstraint" id="toc-odrlconstraint" class="nav-link" data-scroll-target="#odrlconstraint"><code>odrl:constraint</code></a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#sec-mapping-to" id="toc-sec-mapping-to" class="nav-link" data-scroll-target="#sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to ODRL</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -2773,35 +2796,48 @@ ${n}
 
 
 
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
 <p><em>This section is not normative.</em></p>
-<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the W3C&#39;s <em>Open Digital Rights Language</em> (ODRL). In particular, it maps parameters of the following specifications on the GPM model.</p>
+<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the W3C’s <em>Open Digital Rights Language</em> (ODRL). In particular, it maps parameters of the following specifications on the GPM model.</p>
 <ul>
-<li>ODRL Information Model 2.2 (W3C Recommendation, 15 Feb 2018)</li>
-<li>ODRL Vocabulary &amp; Expression 2.2 (W3C Recommendation, 15 Feb 2018)</li>
+<li><em></em> <span class="citation" data-cites="w3c:odrl">[<a href="#ref-w3c:odrl" role="doc-biblioref">1</a>]</span></li>
+<li><em></em> <span class="citation" data-cites="w3c:odrlvoc">[<a href="#ref-w3c:odrlvoc" role="doc-biblioref">2</a>]</span></li>
 </ul>
 <p>The ODRL model is not bound to a single serialization. The mappings provided in this GPM profile refer to its RDF representation in JSON-LD, as put forward in the ODRL Vocabulary &amp; Expression specification.</p>
 </section>
-<section id="sec-mapping-from" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">2</span> Mapping ODRL to GPM</h2>
-<p>The ODRL Information Model provides a semantic framework for describing digital rights policies. In its Common Vocabulary, it defines a <a href="https://www.w3.org/TR/odrl-vocab/#term-Request">request</a> as &quot;a policy that proposes a rule over an asset from an <em>assignee</em>,&quot; and an <a href="https://www.w3.org/TR/odrl-vocab/#term-Offer">offer</a> as &quot;a policy that proposes a rule over an asset from an <em>assigner</em>.&quot;</p>
+<section id="sec-mapping-from" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">1</span> Mapping ODRL to GPM</h2>
+<p>The ODRL Information Model <span class="citation" data-cites="w3c:odrl">[<a href="#ref-w3c:odrl" role="doc-biblioref">1</a>]</span> provides a semantic framework for describing digital rights policies. In its Common Vocabulary <span class="citation" data-cites="w3c:odrlvoc">[<a href="#ref-w3c:odrlvoc" role="doc-biblioref">2</a>]</span>, it defines a <a href="https://www.w3.org/TR/odrl-vocab/#term-Request">request</a> as “a policy that proposes a rule over an asset from an <em>assignee</em>,” and an <a href="https://www.w3.org/TR/odrl-vocab/#term-Offer">offer</a> as “a policy that proposes a rule over an asset from an <em>assigner</em>.”</p>
 <p>An ODRL policy can be serialized in a <em>compact form</em>, in which properties that are shared by all its rules are instead declared at the policy-level. Before mapping an ODRL policy to GPM according to this profile, it MUST be expanded to its normative <em>atomic form</em>.</p>
 <p>The following subsection maps an ODRL request or offer onto a GPM request.</p>
-<section id="sec-map-request" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="sec-map-request"><span class="header-section-number">2.1</span> ODRL Request/Offer</h3>
-<p>The GPM model considers Operations, Rules, Policies, and Requests to constitute different layers of information. In ODRL, however, requests and offers are subclasses of policies, and rules -- at least in their atomic form -- contain data which GPM considers Policy-level.</p>
+<section id="sec-map-request" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="sec-map-request"><span class="header-section-number">1.1</span> ODRL Request/Offer</h3>
+<p>The GPM model considers Operations, Rules, Policies, and Requests to constitute different layers of information. In ODRL, however, requests and offers are subclasses of policies, and rules – at least in their atomic form – contain data which GPM considers Policy-level.</p>
 <p>Therefore, to maintain the correct semantics while mapping an ODRL request or offer onto a GPM Request, the former MUST first be processed as follows:</p>
 <ol type="1">
 <li><p>Starting from a single atomic ODRL policy, group all rules that have both an identical assigner and an identical assignee party.</p></li>
 <li><p>For each of the groups, make a clone of the original ODRL policy that only includes the rules of that group. Discard the original policy.</p></li>
-<li><p>In each cloned policy, lift the assigner and assignee from the rule-level to the policy-level -- selectively re-compacting them.</p></li>
+<li><p>In each cloned policy, lift the assigner and assignee from the rule-level to the policy-level – selectively re-compacting them.</p></li>
 </ol>
 <p>The mapping of the original ODRL policy MUST then be a single GPM Request, containing the mappings of all cloned policies according to the rest of this section.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for type, and id.</p>
+</div>
+</div>
 <!--
 #### `@type`
 
-The `@type` property ...
+The `@type` property
 
 **Mapping**:
 
@@ -2809,12 +2845,25 @@ The `@type` property of an ODRL policy is ignored in its GPM mapping.
 -->
 <!--
 #### `@id`
-The `@id` property ...
+The `@id` property
 
 **Mapping**:
 
 The `@id` property of an ODRL policy is ignored in its GPM mapping.
 -->
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for profile, inherit, and conflict.</p>
+</div>
+</div>
 <!--
 `profile`
 : OPTIONAL. \[An IRI or array of IRIs] to identify the ODRL Profile that this Policy conforms to.
@@ -2829,14 +2878,14 @@ The `@id` property of an ODRL policy is ignored in its GPM mapping.
 <h4 class="anchored" data-anchor-id="odrluid-of-a-policy"><code>odrl:uid</code> (of a policy)</h4>
 <p>The <code>odrl:uid</code> property is defined as <em>required</em> in ODRL. Its value is an IRI that identifies the policy.</p>
 <p><strong>Mapping</strong>:</p>
-<p>The mapping of an ODRL policy MUST have as <em>identifier</em> the value of the policy&#39;s <code>odrl:uid</code> property.</p>
+<p>The mapping of an ODRL policy MUST have as <em>identifier</em> the value of the policy’s <code>odrl:uid</code> property.</p>
 <!-- ISSUE: this clashes if the original policy is split; perhaps take this as the overall request identifier instead, or add a standardized distinction for each policy -->
 </section>
 <section id="odrlassigner" class="level4">
 <h4 class="anchored" data-anchor-id="odrlassigner"><code>odrl:assigner</code></h4>
 <p>The <code>odrl:assigner</code> property is defined as <em>required</em> for offers, but as <em>optional</em> for requests in ODRL. Its value is (the IRI of) the ODRL party that is issuing the rules.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an ODRL policy has an <code>odrl:assigner</code> property, the policy&#39;s mapping MUST have an <em>owner</em>, the <em>identifier</em> of which is determined as follows.</p>
+<p>If an ODRL policy has an <code>odrl:assigner</code> property, the policy’s mapping MUST have an <em>owner</em>, the <em>identifier</em> of which is determined as follows.</p>
 <ul>
 <li><p>If the value of the <code>odrl:assigner</code> property is an IRI, it is this IRI.</p></li>
 <li><p>If the value of the <code>odrl:assigner</code> property is a node with a <code>odrl:uid</code> field, it is the IRI value of this field.</p></li>
@@ -2847,7 +2896,7 @@ The `@id` property of an ODRL policy is ignored in its GPM mapping.
 <h4 class="anchored" data-anchor-id="odrlassignee"><code>odrl:assignee</code></h4>
 <p>The <code>odrl:assignee</code> property is defined as <em>required</em> for requests, and as <em>optional</em> for offers in ODRL. Its value is (the IRI of) the ODRL party that is the recipient of the rules.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an ODRL policy has an <code>odrl:assignee</code> property, the policy&#39;s mapping MUST have a <em>user</em>, the <em>identifier</em> of which is determined as follows.</p>
+<p>If an ODRL policy has an <code>odrl:assignee</code> property, the policy’s mapping MUST have a <em>user</em>, the <em>identifier</em> of which is determined as follows.</p>
 <ul>
 <li><p>If the value of the <code>odrl:assignee</code> property is an IRI, it is this IRI.</p></li>
 <li><p>If the value of the <code>odrl:assignee</code> property is a node with a <code>odrl:uid</code> field, it is the IRI value of this field.</p></li>
@@ -2859,13 +2908,13 @@ The `@id` property of an ODRL policy is ignored in its GPM mapping.
 <p>The properties <code>odrl:permission</code>, <code>odrl:duty</code>, and <code>odrl:prohibition</code> are defined in ODRL; at least one of them is <em>required</em> in an ODRL policy. Their values are the (IRIs of) ODRL rules to which the policy pertains.</p>
 <p><strong>Mapping</strong>:</p>
 <p>For each (atomic) rule in an ODRL policy, its mapping MUST contain a GPM <em>rule</em>, the <em>class</em> of which is the class IRI corresponding to the property that links the policy to the rule: <code>odrl:Permission</code> for <code>odrl:permission</code>, <code>odrl:Duty</code> for <code>odrl:duty</code>, and <code>odrl:Prohibition</code> for <code>odrl:prohibition</code>.</p>
-<p>A rule&#39;s properties are then mapped as follows.</p>
+<p>A rule’s properties are then mapped as follows.</p>
 </section>
 <section id="odrluid-of-a-rule" class="level4">
 <h4 class="anchored" data-anchor-id="odrluid-of-a-rule"><code>odrl:uid</code> (of a rule)</h4>
 <p>The <code>odrl:uid</code> property is defined as <em>optional</em> in ODRL. Its value is an IRI that identifies the rule.</p>
 <p><strong>Mapping</strong>:</p>
-<p>The mapping of an ODRL rule MUST have as <em>identifier</em> the value of the rule&#39;s <code>odrl:uid</code> property.</p>
+<p>The mapping of an ODRL rule MUST have as <em>identifier</em> the value of the rule’s <code>odrl:uid</code> property.</p>
 </section>
 <section id="odrlaction" class="level4">
 <h4 class="anchored" data-anchor-id="odrlaction"><code>odrl:action</code></h4>
@@ -2879,9 +2928,9 @@ The `@id` property of an ODRL policy is ignored in its GPM mapping.
 </section>
 <section id="odrltarget" class="level4">
 <h4 class="anchored" data-anchor-id="odrltarget"><code>odrl:target</code></h4>
-<p>The <code>odrl:target</code> property is defined as <em>optional</em> in ODRL. Its value is (the IRI of) the ODRL asset that is the target of the rule&#39;s action.</p>
+<p>The <code>odrl:target</code> property is defined as <em>optional</em> in ODRL. Its value is (the IRI of) the ODRL asset that is the target of the rule’s action.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an ODRL rule has an <code>odrl:target</code> property, the rule&#39;s mapping MUST have a <em>target</em>, the <em>identifier</em> of which is determined as follows.</p>
+<p>If an ODRL rule has an <code>odrl:target</code> property, the rule’s mapping MUST have a <em>target</em>, the <em>identifier</em> of which is determined as follows.</p>
 <ul>
 <li><p>If the value of the <code>odrl:target</code> property is an IRI, it is this IRI.</p></li>
 <li><p>If the value of the <code>odrl:target</code> property is a node with a <code>odrl:uid</code> field, it is the IRI value of this field.</p></li>
@@ -2890,15 +2939,45 @@ The `@id` property of an ODRL policy is ignored in its GPM mapping.
 </section>
 <section id="odrlobligation-odrlremedy-odrlconsequence" class="level4">
 <h4 class="anchored" data-anchor-id="odrlobligation-odrlremedy-odrlconsequence"><code>odrl:obligation</code>, <code>odrl:remedy</code>, <code>odrl:consequence</code></h4>
-<p>The properties <code>odrl:obligation</code>, <code>odrl:remedy</code>, and <code>odrl:consequence</code> are defined as <em>optional</em>. Their values are (the IRIs of) other ODRL rules of the type <code>odrl:Duty</code>.</p>
-<p><strong>Mapping</strong>:</p>
-<p>...</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for obligations, remedies, and consequences.</p>
+</div>
+</div>
+<!--
+
+The properties `odrl:obligation`, `odrl:remedy`, and `odrl:consequence` are defined as *optional*. Their values are (the IRIs of) other ODRL rules of the type `odrl:Duty`.
+
+**Mapping**:
+
+-->
 </section>
 <section id="odrlconstraint" class="level4">
 <h4 class="anchored" data-anchor-id="odrlconstraint"><code>odrl:constraint</code></h4>
-<p>...</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for constraints.</p>
+</div>
+</div>
 <!--
-The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
+
+The `odrl:constraint` property (ODRL only ?) : OPTIONAL. \[An array containing] values of type Constraint/LogicalConstraint.
 
 **Mapping**:
 
@@ -2923,9 +3002,35 @@ The `odrl:constraint` property ... (ODRL only ?) : OPTIONAL. \[An array containi
 : OPTIONAL. array[Constraint]
 
 -->
-<!-- ## Mapping GPM to ODRL {#sec-mapping-to} -->
 </section>
 </section>
+</section>
+<section id="sec-mapping-to" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to ODRL</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add inverse mapping.</p>
+</div>
+</div>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-w3c:odrl" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">R. Iannella and S. Villata, Eds., Recommendation, Permissions and Obligations Expression Working Group (World Wide Web Consortium), Feb. 2018. Available: <a href="https://www.w3.org/TR/odrl-model/">https://www.w3.org/TR/odrl-model/</a></div>
+</div>
+<div id="ref-w3c:odrlvoc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">R. Iannella <em>et al.</em>, Eds., Recommendation, Permissions and Obligations Expression Working Group (World Wide Web Consortium), Feb. 2018. Available: <a href="https://www.w3.org/TR/odrl-vocab/">https://www.w3.org/TR/odrl-vocab/</a></div>
+</div>
+</div>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International

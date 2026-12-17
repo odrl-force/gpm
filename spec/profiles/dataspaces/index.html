@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -25,7 +25,27 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*!
@@ -2707,6 +2727,7 @@ ${n}
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Generalized Policy Management profile for the Dataspace Protocol</h1>
+            <p class="subtitle lead">Editor’s Draft</p>
                       </div>
   </div>
     
@@ -2746,12 +2767,13 @@ ${n}
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">2</span> Mapping DSP to GPM</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">1</span> Mapping DSP to GPM</a>
   <ul>
-  <li><a href="#sec-map-request" id="toc-sec-map-request" class="nav-link" data-scroll-target="#sec-map-request"><span class="header-section-number">2.1</span> DSP Request/Offer Message</a>
+  <li><a href="#sec-map-request" id="toc-sec-map-request" class="nav-link" data-scroll-target="#sec-map-request"><span class="header-section-number">1.1</span> DSP Request/Offer Message</a>
   <ul class="collapse">
   <li><a href="#context" id="toc-context" class="nav-link" data-scroll-target="#context"><code>@context</code></a></li>
+  <li><a href="#callbackaddress" id="toc-callbackaddress" class="nav-link" data-scroll-target="#callbackaddress"><code>callbackAddress</code></a></li>
   <li><a href="#providerpid" id="toc-providerpid" class="nav-link" data-scroll-target="#providerpid"><code>providerPid</code></a></li>
   <li><a href="#consumerpid" id="toc-consumerpid" class="nav-link" data-scroll-target="#consumerpid"><code>consumerPid</code></a></li>
   <li><a href="#offer" id="toc-offer" class="nav-link" data-scroll-target="#offer"><code>offer</code></a></li>
@@ -2761,6 +2783,8 @@ ${n}
   <li><a href="#permission-obligation-prohibition" id="toc-permission-obligation-prohibition" class="nav-link" data-scroll-target="#permission-obligation-prohibition"><code>permission</code>, <code>obligation</code>, <code>prohibition</code></a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#sec-mapping-to" id="toc-sec-mapping-to" class="nav-link" data-scroll-target="#sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to ODRL</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -2772,21 +2796,21 @@ ${n}
 
 
 
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
 <p><em>This section is not normative.</em></p>
-<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the Eclipse Foundation&#39;s <em>Dataspace Protocol</em> (DSP), developed by the International Data Spaces Association (IDSA) and maintained by the Eclipse Dataspace Working Group (EDWG). In particular, it maps parameters of the following specifications on the GPM model.</p>
+<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the Eclipse Foundation’s <em>Dataspace Protocol</em> (DSP), developed by the International Data Spaces Association (IDSA) and maintained by the Eclipse Dataspace Working Group (EDWG). In particular, it maps parameters of the following specifications on the GPM model.</p>
 <ul>
-<li>Eclipse Dataspace Protocol v1.0.2/2025-1-err2 (10 Sep 2026)</li>
+<li><em>Dataspace Protocol</em> <span class="citation" data-cites="eclipse:dataspaces">[<a href="#ref-eclipse:dataspaces" role="doc-biblioref">1</a>]</span></li>
 </ul>
 <p>The DSP model is not bound to a single serialization. The mappings provided in this GPM profile refer to its RDF representation in JSON-LD.</p>
 </section>
-<section id="sec-mapping-from" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">2</span> Mapping DSP to GPM</h2>
-<p>The DSP includes a <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#negotiation-protocol">Contract Negotiation Protocol</a>, which sets out a framework for two parties to reach an agreement on a policy that defines the terms for the one (the consumer) to use a dataset of the other (the provider). It specifies the format of <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-request-message">request</a> and <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-offer-message">offer</a> messages, amongst others.</p>
+<section id="sec-mapping-from" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">1</span> Mapping DSP to GPM</h2>
+<p>The Dataspace Protocol <span class="citation" data-cites="eclipse:dataspaces">[<a href="#ref-eclipse:dataspaces" role="doc-biblioref">1</a>]</span> includes a <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#negotiation-protocol">Contract Negotiation Protocol</a>, which sets out a framework for two parties to reach an agreement on a policy that defines the terms for the one (the consumer) to use a dataset of the other (the provider). It specifies the format of <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-request-message">request</a> and <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2/#contract-offer-message">offer</a> messages, amongst others.</p>
 <p>The following subsection maps a DSP request or offer message onto a GPM request.</p>
-<section id="sec-map-request" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="sec-map-request"><span class="header-section-number">2.1</span> DSP Request/Offer Message</h3>
+<section id="sec-map-request" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="sec-map-request"><span class="header-section-number">1.1</span> DSP Request/Offer Message</h3>
 <p>A DSP request or offer message MUST be mapped to a GPM Request, which contains the mapping of the message offer.</p>
 <p>The following properties can occur in an DSP request or offer message.</p>
 <section id="context" class="level4">
@@ -2794,6 +2818,19 @@ ${n}
 <p>The <code>@context</code> property is defined as <em>required</em> in DSP. Its value is an array of IRIs, which contains at least the IRI <code>https://w3id.org/dspace/2025/1/context.jsonld</code>.</p>
 <p><strong>Mapping</strong>:</p>
 <p>The JSON-LD contexts listed in the <code>@context</code> array of a DSP message SHOULD be used to interpret the terms it contains, but are not mapped themselves.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for type, and id.</p>
+</div>
+</div>
 <!--
 #### `@type`
 
@@ -2806,14 +2843,29 @@ The `@type` property of a DSP message is ignored in its GPM mapping.
 <!--
 #### `@id`
 
-The `@id` property ...
+The `@id` property
 
 **Mapping**:
 
 The `@id` property of a DSP message is ignored in its GPM mapping.
 -->
+</section>
+<section id="callbackaddress" class="level4">
+<h4 class="anchored" data-anchor-id="callbackaddress"><code>callbackAddress</code></h4>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mapping for callback address.</p>
+</div>
+</div>
 <!--
-#### `callbackAddress`
 
 The `callbackAddress` property is defined as *optional* in DSP. Its value is a URL indicating where messages to the consumer should be sent.
 
@@ -2866,17 +2918,30 @@ The `profile` property is defined as *optional* in DSP. Its value is an IRI or a
 <p>The properties <code>permission</code>, <code>obligation</code>, and <code>prohibition</code> are defined as <em>optional</em> by DSP. Their values are arrays of DSP rules.</p>
 <p><strong>Mapping</strong>:</p>
 <p>For each rule in an DSP message offer, its mapping MUST contain a GPM <em>rule</em>, the <em>class</em> of which is the class IRI corresponding to the property that links the message offer to the rule: <code>dsp:Permission</code> for <code>permission</code>, <code>dsp:Duty</code> for <code>obligation</code>, and <code>dsp:Prohibition</code> for <code>prohibition</code>.</p>
-<p>A rule&#39;s properties are then mapped as follows.</p>
+<p>A rule’s properties are then mapped as follows.</p>
 <section id="action" class="level5">
 <h5 class="anchored" data-anchor-id="action"><code>action</code></h5>
 <p>The <code>action</code> property is defined as <em>required</em> by DSP. Its value is a string identifying the action to which the rule pertains.</p>
 <p><strong>Mapping</strong>:</p>
-<p>The mapping of a DSP rule MUST have an <em>action</em>, the <em>class</em> of which is the value of rule&#39;s <code>action</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
+<p>The mapping of a DSP rule MUST have an <em>action</em>, the <em>class</em> of which is the value of rule’s <code>action</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
 </section>
 <section id="constraint" class="level5">
 <h5 class="anchored" data-anchor-id="constraint"><code>constraint</code></h5>
-<p>...</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for constraints.</p>
+</div>
+</div>
 <!--
+
 The `constraint` property is defined as *optional* in DSP. Its value is an array of DSP constraints.
 
 **Mapping**:
@@ -2889,10 +2954,33 @@ andSequence OPTIONAL    array[Constraint]
 or  OPTIONAL    array[Constraint]
 xone    OPTIONAL    array[Constraint]
 -->
-<!-- ## Mapping GPM to ODRL {#sec-mapping-to} -->
 </section>
 </section>
 </section>
+</section>
+<section id="sec-mapping-to" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to ODRL</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add inverse mapping.</p>
+</div>
+</div>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-eclipse:dataspaces" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">P. Koen <em>et al.</em>, <span>“Dataspace Protocol.”</span> Eclipse Foundation, Sept. 10, 2026. Available: <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/">https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/</a></div>
+</div>
+</div>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International

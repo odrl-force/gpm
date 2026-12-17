@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -29,6 +29,7 @@ margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 div.csl-bib-body { }
 div.csl-entry {
 clear: both;
+margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
 margin-left:2em;
@@ -5845,6 +5846,7 @@ ${n}
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Generalized Policy Management</h1>
+            <p class="subtitle lead">Editor’s Draft</p>
                       </div>
   </div>
     
@@ -5884,18 +5886,18 @@ ${n}
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
-  <li><a href="#status-of-this-document" id="toc-status-of-this-document" class="nav-link" data-scroll-target="#status-of-this-document">Status of this document</a></li>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#policy-request-model" id="toc-policy-request-model" class="nav-link" data-scroll-target="#policy-request-model"><span class="header-section-number">2</span> Policy request model</a>
+  <li><a href="#status-of-this-document" id="toc-status-of-this-document" class="nav-link active" data-scroll-target="#status-of-this-document">Status of this document</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#policy-request-model" id="toc-policy-request-model" class="nav-link" data-scroll-target="#policy-request-model"><span class="header-section-number">1</span> Policy request model</a>
   <ul>
-  <li><a href="#message" id="toc-message" class="nav-link" data-scroll-target="#message"><span class="header-section-number">2.1</span> Message</a></li>
-  <li><a href="#request" id="toc-request" class="nav-link" data-scroll-target="#request"><span class="header-section-number">2.2</span> Request</a></li>
-  <li><a href="#policies" id="toc-policies" class="nav-link" data-scroll-target="#policies"><span class="header-section-number">2.3</span> Policies</a></li>
-  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules"><span class="header-section-number">2.4</span> Rules</a></li>
-  <li><a href="#operations" id="toc-operations" class="nav-link" data-scroll-target="#operations"><span class="header-section-number">2.5</span> Operations</a></li>
-  <li><a href="#identification-authentication" id="toc-identification-authentication" class="nav-link" data-scroll-target="#identification-authentication"><span class="header-section-number">2.6</span> Identification &amp; authentication</a></li>
+  <li><a href="#message" id="toc-message" class="nav-link" data-scroll-target="#message"><span class="header-section-number">1.1</span> Message</a></li>
+  <li><a href="#request" id="toc-request" class="nav-link" data-scroll-target="#request"><span class="header-section-number">1.2</span> Request</a></li>
+  <li><a href="#policies" id="toc-policies" class="nav-link" data-scroll-target="#policies"><span class="header-section-number">1.3</span> Policies</a></li>
+  <li><a href="#rules" id="toc-rules" class="nav-link" data-scroll-target="#rules"><span class="header-section-number">1.4</span> Rules</a></li>
+  <li><a href="#operations" id="toc-operations" class="nav-link" data-scroll-target="#operations"><span class="header-section-number">1.5</span> Operations</a></li>
+  <li><a href="#identification-authentication" id="toc-identification-authentication" class="nav-link" data-scroll-target="#identification-authentication"><span class="header-section-number">1.6</span> Identification &amp; authentication</a></li>
   </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -5907,10 +5909,6 @@ ${n}
 
 
 
-<section id="abstract" class="level2 abstract unnumbered">
-<h2 class="abstract unnumbered anchored" data-anchor-id="abstract">Abstract</h2>
-<p>…</p>
-</section>
 <section id="status-of-this-document" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="status-of-this-document">Status of this document</h2>
 <p>This document is a <strong>draft</strong> for a technical specification published by the Knowledge on Web Scale (KNoWS) group of the Internet Technology and Data Science Lab (IDLab), an imec-affiliated research group at Ghent University (UGent).</p>
@@ -5918,9 +5916,9 @@ ${n}
 <p>The specification proposed in this document forms the <strong>core model</strong> for a generalized policy management framework, and aims to provide the foundations for a deep interoperability between existing access control and usage control standards. The actual integration of each external standard with the framework proposed in this document will happen in additional <strong>profile specifications</strong> that provide the mappings between the two.</p>
 <p><em>Comments regarding this document are welcome, via the <a href="https://github.com/odrl-force/gpm/issues">GitHub issue tracker</a>, but the editors do NOT guarantee that this feedback will be processed, or when.</em></p>
 </section>
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
-<p>Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely used standards, including XACML <span class="citation" data-cites="oasis:xacml">(<a href="#ref-oasis:xacml" role="doc-biblioref">Rissanen 2013</a>)</span>, OAuth <span class="citation" data-cites="ietf:rfc6749">(<a href="#ref-ietf:rfc6749" role="doc-biblioref">Hardt 2012</a>)</span>, and OpenID Connect <span class="citation" data-cites="openid:connect">(<a href="#ref-openid:connect" role="doc-biblioref">Sakimura et al. [2014] 2023</a>)</span>. However, after years of patchwork, an overload of extensions, and multiple attempted evolutions -- OAuth 2.1 <span class="citation" data-cites="ietf:oauth21">(<a href="#ref-ietf:oauth21" role="doc-biblioref">Hardt et al. 2025</a>)</span>, the Grant Negotiation and Authorization Protocol <span class="citation" data-cites="ietf:rfc9635">(<a href="#ref-ietf:rfc9635" role="doc-biblioref">Richter and Imbault 2024</a>)</span>, OpenID&#39;s specifications around Digital Credentials <span class="citation" data-cites="openid:vci openid:vp">(<a href="#ref-openid:vci" role="doc-biblioref">Lodderstedt et al. 2025</a>; <a href="#ref-openid:vp" role="doc-biblioref">Terbu et al. 2025</a>)</span>, multiple Data Spaces approaches -- their age has begun to show:</p>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Over the past two decades, several open authentication and authorization frameworks for the Web have been conceived, and matured into widely used standards, including XACML <span class="citation" data-cites="oasis:xacml">[<a href="#ref-oasis:xacml" role="doc-biblioref">1</a>]</span>, OAuth <span class="citation" data-cites="ietf:rfc6749">[<a href="#ref-ietf:rfc6749" role="doc-biblioref">2</a>]</span>, and OpenID Connect <span class="citation" data-cites="openid:connect">[<a href="#ref-openid:connect" role="doc-biblioref">3</a>]</span>. However, after years of patchwork, an overload of extensions, and multiple attempted evolutions – OAuth 2.1 <span class="citation" data-cites="ietf:oauth21">[<a href="#ref-ietf:oauth21" role="doc-biblioref">4</a>]</span>, the Grant Negotiation and Authorization Protocol <span class="citation" data-cites="ietf:rfc9635">[<a href="#ref-ietf:rfc9635" role="doc-biblioref">5</a>]</span>, OpenID’s specifications around Digital Credentials <span class="citation" data-cites="openid:vci openid:vp">[<a href="#ref-openid:vci" role="doc-biblioref">6</a>; <a href="#ref-openid:vp" role="doc-biblioref">7</a>]</span>, multiple Data Spaces approaches – their age has begun to show:</p>
 <ul>
 <li><p>While some of these alternatives are somewhat compatible from afar, most are far from interoperable.</p></li>
 <li><p>Many of them fail to adhere to basic principles of Web standards, such as the orthogonality between authentication and authorization.</p></li>
@@ -5936,9 +5934,9 @@ ${n}
 <li><p>It binds similar steps in the protocols to their counterpart in an generic, abstract flow.</p></li>
 </ul>
 </section>
-<section id="policy-request-model" class="level2 page-columns page-full" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="policy-request-model"><span class="header-section-number">2</span> Policy request model</h2>
-<p>This section introduces the generalized <strong>conceptual model</strong> for <strong>policy request messages</strong>: <em>interactions in which one party requests another to create, update, or provide proof of a mutually agreed policy</em>. The following subsections name and describe the different informational aspects of such requests. <a href="#fig-model" class="quarto-xref">Figure 1</a> visualizes the model as an entity--relationship diagram.</p>
+<section id="policy-request-model" class="level2 page-columns page-full" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="policy-request-model"><span class="header-section-number">1</span> Policy request model</h2>
+<p>This section introduces the generalized <strong>conceptual model</strong> for <strong>policy request messages</strong>: <em>interactions in which one party requests another to create, update, or provide proof of a mutually agreed policy</em>. The following subsections name and describe the different informational aspects of such requests. <a href="#fig-model" class="quarto-xref">Figure 1</a> visualizes the model as an entity–relationship diagram.</p>
 <div class="cell page-columns page-full" data-file="../assets/model.mmd" data-layout-align="default">
 <div class="cell-output-display column-page">
 <div id="fig-model" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -6036,8 +6034,8 @@ Figure 1: A visual representation of the General Policy Management model
 <dfn>link</dfn>
 : A formatted value (informally) linking to further information about the entity.
 -->
-<section id="message" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="message"><span class="header-section-number">2.1</span> Message</h3>
+<section id="message" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="message"><span class="header-section-number">1.1</span> Message</h3>
 <p>At the highest level, Messages contain some general information about the interaction and their content.</p>
 <dl>
 <dt><dfn>identifier</dfn> <span class="spec">optional</span></dt>
@@ -6049,6 +6047,19 @@ A unique identifier for the Message.
 The type of Message.
 </dd>
 </dl>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for interaction, notification, and security parameters.</p>
+</div>
+</div>
 <!--
 <dfn>interaction</dfn> [optional]{.spec}
 : InteractionMethod IRI
@@ -6062,8 +6073,8 @@ The type of Message.
 : HashAlgorithm IRI, Challenge string, Nonce string
 -->
 </section>
-<section id="request" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="request"><span class="header-section-number">2.2</span> Request</h3>
+<section id="request" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="request"><span class="header-section-number">1.2</span> Request</h3>
 <p>Apart from general information, a Request Message also contains the actual content which constitutes the Request.</p>
 <dl>
 <dt><dfn>policy</dfn> <span class="spec">required</span></dt>
@@ -6088,8 +6099,8 @@ The software Agent through which the holder manages the authorization decision(s
 </dd>
 </dl>
 </section>
-<section id="policies" class="level3" data-number="2.3">
-<h3 data-number="2.3" class="anchored" data-anchor-id="policies"><span class="header-section-number">2.3</span> Policies</h3>
+<section id="policies" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="policies"><span class="header-section-number">1.3</span> Policies</h3>
 <p>Policies bundle Rules requested and/or managed by the same parties. They constitute the <em>legal perspective</em> of the Request, and include the following properties.</p>
 <dl>
 <dt><dfn>identifier</dfn> <span class="spec">optional</span></dt>
@@ -6110,12 +6121,12 @@ The Party on whose behalf the Policy is requested. <!-- who bears the ultimate r
 </dd>
 <dt><dfn>owner</dfn> <span class="spec">optional</span></dt>
 <dd>
-The Party on whose behalf the Policy will be accepted or rejected -- i.e., who ultimately grants or denies authorization. <!-- When not explicitly identified, this role is subsumed by the User. -->
+The Party on whose behalf the Policy will be accepted or rejected – i.e., who ultimately grants or denies authorization. <!-- When not explicitly identified, this role is subsumed by the User. -->
 </dd>
 </dl>
 </section>
-<section id="rules" class="level3" data-number="2.4">
-<h3 data-number="2.4" class="anchored" data-anchor-id="rules"><span class="header-section-number">2.4</span> Rules</h3>
+<section id="rules" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="rules"><span class="header-section-number">1.4</span> Rules</h3>
 <p><dfn>Rules</dfn> are <em>modal statements</em> about an Operation. They consist of the following properties.</p>
 <dl>
 <dt><dfn>identifier</dfn> <span class="spec">optional</span></dt>
@@ -6137,9 +6148,9 @@ The level of importance this Rule has within the Policy it is part of.
 </dd>
 </dl>
 </section>
-<section id="operations" class="level3" data-number="2.5">
-<h3 data-number="2.5" class="anchored" data-anchor-id="operations"><span class="header-section-number">2.5</span> Operations</h3>
-<p><dfn>Operations</dfn> are patterns that describe events, viz. those to which Rules apply. They constitute the <em>operational perspective</em> of a Rule, describing actions, and the roles involved in them. Operations have the following properties.</p>
+<section id="operations" class="level3" data-number="1.5">
+<h3 data-number="1.5" class="anchored" data-anchor-id="operations"><span class="header-section-number">1.5</span> Operations</h3>
+<p><dfn>Operations</dfn> are patterns that describe events, viz. those to which Rules apply. They constitute the <em>operational perspective</em> of a Rule, describing actions, and the roles involved in them. Operations have the following properties.</p>
 <dl>
 <dt><dfn>identifier</dfn> <span class="spec">optional</span></dt>
 <dd>
@@ -6175,8 +6186,8 @@ The Asset on which the operation would be executed.
 </dd>
 </dl>
 </section>
-<section id="identification-authentication" class="level3" data-number="2.6">
-<h3 data-number="2.6" class="anchored" data-anchor-id="identification-authentication"><span class="header-section-number">2.6</span> Identification &amp; authentication</h3>
+<section id="identification-authentication" class="level3" data-number="1.6">
+<h3 data-number="1.6" class="anchored" data-anchor-id="identification-authentication"><span class="header-section-number">1.6</span> Identification &amp; authentication</h3>
 <p>The information pertaining different roles primarily serves to identify the entities involved, by combining any of the following properties.</p>
 <dl>
 <dt><dfn>identifier</dfn></dt>
@@ -6203,33 +6214,36 @@ A formatted value (authoritatively) representing one or more cryptographic keys 
 A formatted value (authoritatively) representing one or more verifiable claims about the entity.
 </dd>
 </dl>
-
 </section>
 </section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-ietf:rfc6749" class="csl-entry" role="listitem">
-Hardt, D., ed. 2012. <em>The OAuth 2.0 Authorization Framework</em>. Proposed Standard RFC 6749. Internet Engineering Task Force (IETF). <a href="https://doi.org/10.17487/RFC6749">https://doi.org/10.17487/RFC6749</a>.
-</div>
-<div id="ref-ietf:oauth21" class="csl-entry" role="listitem">
-Hardt, Dick, Aaron Parecki, and Torsten Lodderstedt. 2025. <em>The OAuth 2.1 Authorization Framework</em>. Active Internet-Draft. Version 14. Internet Engineering Task Force (IETF). <a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14</a>.
-</div>
-<div id="ref-openid:vci" class="csl-entry" role="listitem">
-Lodderstedt, T., K. Yasuda, T. Looker, and P. Bastian. 2025. <em>OpenID for Verifiable Credential Issuance 1.0</em>. Final Specification. Edited by Digital Credentials Protocols Working Group. OpenID Foundation. <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html</a>.
-</div>
-<div id="ref-ietf:rfc9635" class="csl-entry" role="listitem">
-Richter, Justin, and Fabien Imbault. 2024. <em>Grant Negotiation and Authorization Protocol (GNAP)</em>. Proposed Standard RFC 9635. Edited by Justin Richter. Internet Engineering Task Force (IETF). <a href="https://doi.org/10.17487/RFC9635">https://doi.org/10.17487/RFC9635</a>.
-</div>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-oasis:xacml" class="csl-entry" role="listitem">
-Rissanen, Erik, ed. 2013. <em>eXtensible Access Control Markup Language (XACML) Version 3.0</em>. OASIS Standard. OASIS Open XACML Technical Committee. <a href="http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html.">http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html.</a>
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">E. Rissanen, Ed., <span>“eXtensible Access Control Markup Language (XACML) Version 3.0,”</span> OASIS Standard, OASIS Open XACML Technical Committee, Jan. 2013. Available: <a href="http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html.">http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html.</a></div>
+</div>
+<div id="ref-ietf:rfc6749" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">D. Hardt, Ed., <span>“The OAuth 2.0 Authorization Framework,”</span> RFC 6749, Proposed Standard, Internet Engineering Task Force (IETF), Oct. 2012. DOI: <a href="https://doi.org/10.17487/RFC6749">10.17487/RFC6749</a></div>
 </div>
 <div id="ref-openid:connect" class="csl-entry" role="listitem">
-Sakimura, N., J. Bradley, M. Jones, B. de Medeiros, and C. Mortimore. (2014) 2023. <em>OpenID Connect Core 1.0</em>. Final Specification. Edited by OpenID Connect Working Group. OpenID Foundation. <a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>.
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">N. Sakimura <em>et al.</em>, <span>“OpenID Connect Core 1.0,”</span> Final Specification, OpenID Foundation, San Ramon, CA, Dec. 2023. Available: <a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a></div>
+</div>
+<div id="ref-ietf:oauth21" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">D. Hardt <em>et al.</em>, <span>“The OAuth 2.1 Authorization Framework,”</span> Active Internet-Draft, Internet Engineering Task Force (IETF), Oct. 2025. Available: <a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14</a></div>
+</div>
+<div id="ref-ietf:rfc9635" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">J. Richter and F. Imbault, <span>“Grant Negotiation and Authorization Protocol (GNAP),”</span> RFC 9635, Proposed Standard, Internet Engineering Task Force (IETF), Oct. 2024. DOI: <a href="https://doi.org/10.17487/RFC9635">10.17487/RFC9635</a></div>
+</div>
+<div id="ref-openid:vci" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">T. Lodderstedt <em>et al.</em>, <span>“OpenID for verifiable credential issuance 1.0,”</span> Final Specification, OpenID Foundation, San Ramon, CA, Sept. 2025. Available: <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html</a></div>
 </div>
 <div id="ref-openid:vp" class="csl-entry" role="listitem">
-Terbu, O., T. Lodderstedt, K. Yasuda, D. Fett, and J. Heenan. 2025. <em>OpenID for Verifiable Presentations 1.0</em>. Final Specification. Edited by Digital Credentials Protocols Working Group. OpenID Foundation. <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">https://openid.net/specs/openid-4-verifiable-presentations-1_0.html</a>.
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">O. Terbu <em>et al.</em>, <span>“OpenID for verifiable presentations 1.0,”</span> Final Specification, OpenID Foundation, San Ramon, CA, July 2025. Available: <a href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">https://openid.net/specs/openid-4-verifiable-presentations-1_0.html</a></div>
 </div>
-</div></section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International
+</div>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International
 <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">(View License)</a></div></div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">

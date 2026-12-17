@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -25,7 +25,27 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*!
@@ -2707,6 +2727,7 @@ ${n}
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Generalized Policy Management profile for the Grant Negotiation and Authorization Protocol</h1>
+            <p class="subtitle lead">Editor’s Draft</p>
                       </div>
   </div>
     
@@ -2746,31 +2767,33 @@ ${n}
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">2</span> Mapping GNAP to GPM</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">1</span> Mapping GNAP to GPM</a>
   <ul>
-  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">2.1</span> Access token</a>
+  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">1.1</span> Access token</a>
   <ul class="collapse">
   <li><a href="#access" id="toc-access" class="nav-link" data-scroll-target="#access"><code>access</code></a></li>
   <li><a href="#label" id="toc-label" class="nav-link" data-scroll-target="#label"><code>label</code></a></li>
   <li><a href="#flags" id="toc-flags" class="nav-link" data-scroll-target="#flags"><code>flags</code></a></li>
   </ul></li>
-  <li><a href="#sec-map-subject" id="toc-sec-map-subject" class="nav-link" data-scroll-target="#sec-map-subject"><span class="header-section-number">2.2</span> Subject</a></li>
-  <li><a href="#sec-map-client" id="toc-sec-map-client" class="nav-link" data-scroll-target="#sec-map-client"><span class="header-section-number">2.3</span> Client</a>
+  <li><a href="#sec-map-subject" id="toc-sec-map-subject" class="nav-link" data-scroll-target="#sec-map-subject"><span class="header-section-number">1.2</span> Subject</a></li>
+  <li><a href="#sec-map-client" id="toc-sec-map-client" class="nav-link" data-scroll-target="#sec-map-client"><span class="header-section-number">1.3</span> Client</a>
   <ul class="collapse">
   <li><a href="#key" id="toc-key" class="nav-link" data-scroll-target="#key"><code>key</code></a></li>
   </ul></li>
-  <li><a href="#sec-map-user" id="toc-sec-map-user" class="nav-link" data-scroll-target="#sec-map-user"><span class="header-section-number">2.4</span> User</a>
+  <li><a href="#sec-map-user" id="toc-sec-map-user" class="nav-link" data-scroll-target="#sec-map-user"><span class="header-section-number">1.4</span> User</a>
   <ul class="collapse">
   <li><a href="#sub_ids" id="toc-sub_ids" class="nav-link" data-scroll-target="#sub_ids"><code>sub_ids</code></a></li>
   <li><a href="#assertions" id="toc-assertions" class="nav-link" data-scroll-target="#assertions"><code>assertions</code></a></li>
   </ul></li>
-  <li><a href="#sec-map-interact" id="toc-sec-map-interact" class="nav-link" data-scroll-target="#sec-map-interact"><span class="header-section-number">2.5</span> Interact</a>
+  <li><a href="#sec-map-interact" id="toc-sec-map-interact" class="nav-link" data-scroll-target="#sec-map-interact"><span class="header-section-number">1.5</span> Interact</a>
   <ul class="collapse">
   <li><a href="#start" id="toc-start" class="nav-link" data-scroll-target="#start"><code>start</code></a></li>
   <li><a href="#finish" id="toc-finish" class="nav-link" data-scroll-target="#finish"><code>finish</code></a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#sec-mapping-to" id="toc-sec-mapping-to" class="nav-link" data-scroll-target="#sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to GNAP</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -2782,41 +2805,41 @@ ${n}
 
 
 
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
 <p><em>This section is not normative.</em></p>
-<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the IETF&#39;s <em>Grant Negotiation and Authorization Protocol</em> (GNAP). In particular, it maps parameters of the following specifications on the GPM model.</p>
+<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the IETF’s <em>Grant Negotiation and Authorization Protocol</em> (GNAP). In particular, it maps parameters of the following specifications on the GPM model.</p>
 <ul>
-<li>RFC 9635 (<em>Grant Negotiation and Authorization Protocol</em>)</li>
-<li>RFC 9767 (<em>GNAP Resource Server Connections</em>)</li>
+<li>RFC 9635: <em>Grant Negotiation and Authorization Protocol (GNAP)</em> <span class="citation" data-cites="ietf:rfc9635">[<a href="#ref-ietf:rfc9635" role="doc-biblioref">1</a>]</span></li>
+<li>RFC 9767: <em>Grant Negotiation and Authorization Protocol Resource Server Connections</em> <span class="citation" data-cites="ietf:rfc9767">[<a href="#ref-ietf:rfc9767" role="doc-biblioref">2</a>]</span></li>
 </ul>
 </section>
-<section id="sec-mapping-from" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">2</span> Mapping GNAP to GPM</h2>
+<section id="sec-mapping-from" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">1</span> Mapping GNAP to GPM</h2>
 <p>The GNAP framework defines request parameters for several sequences for requesting and negotiation authorization. This document specifies GPM mappings for the GNAP <strong>authorization request</strong> at the <em>grant endpoint</em> of the AS. These requests are JSON objects consisting of five different blocks (top-level properties):</p>
 <ul>
-<li><code>client</code>, always required (<a href="#sec-map-client" class="quarto-xref">Section 2.3</a>);</li>
-<li><code>subject</code>, required when requesting subject information (<a href="#sec-map-subject" class="quarto-xref">Section 2.2</a>);</li>
-<li><code>access_token</code>, required when requesting an access token (<a href="#sec-map-token" class="quarto-xref">Section 2.1</a>);</li>
-<li><code>interact</code>, required if interaction is supported (<a href="#sec-map-interact" class="quarto-xref">Section 2.5</a>); and</li>
-<li><code>user</code>, optional (<a href="#sec-map-user" class="quarto-xref">Section 2.4</a>);</li>
+<li><code>client</code>, always required (<a href="#sec-map-client" class="quarto-xref">Section 1.3</a>);</li>
+<li><code>subject</code>, required when requesting subject information (<a href="#sec-map-subject" class="quarto-xref">Section 1.2</a>);</li>
+<li><code>access_token</code>, required when requesting an access token (<a href="#sec-map-token" class="quarto-xref">Section 1.1</a>);</li>
+<li><code>interact</code>, required if interaction is supported (<a href="#sec-map-interact" class="quarto-xref">Section 1.5</a>); and</li>
+<li><code>user</code>, optional (<a href="#sec-map-user" class="quarto-xref">Section 1.4</a>);</li>
 </ul>
 <p>The following subsections map each of these blocks, resulting in one or more Policies, which MUST only contain <code>authorization</code> Rules.</p>
-<section id="sec-map-token" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">2.1</span> Access token</h3>
+<section id="sec-map-token" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">1.1</span> Access token</h3>
 <p>The <code>access_token</code> block of a GNAP authorization request is a JSON object or an array of objects, which describe authorization requirements for which a resulting token is expected. Each such object MUST be mapped to a single Policy that contains the Rules generated by its parameters.</p>
 <p>GNAP defines the following properties that can occur in an access token object.</p>
 <section id="access" class="level4">
 <h4 class="anchored" data-anchor-id="access"><code>access</code></h4>
-<p>The <code>access</code> property is <em>required</em> to obtain an access token. Its value is either a JSON object conforming to the structure of the <code>authorization_details</code> property of RFC9396 (<em>OAuth 2.0 Rich Authorization Requests</em>); or a JSON array, consisting of such objects, or strings, or both.</p>
+<p>The <code>access</code> property is <em>required</em> to obtain an access token. Its value is either a JSON object conforming to the structure of the <code>authorization_details</code> property of <span class="citation" data-cites="ietf:rfc9396"><a href="#ref-ietf:rfc9396" role="doc-biblioref">RFC 9396</a></span>; or a JSON array, consisting of such objects, or strings, or both.</p>
 <p><strong>Mapping</strong>:</p>
-<p>These objects MUST be processed in accordance with the GPM profile for OAuth 2.x. In the case of strings, the elements need to be interpreted as authorization details objects with the string&#39;s value as type, and no other explicit fields, which must be processed in the same way.</p>
+<p>These objects MUST be processed in accordance with the GPM profile for OAuth 2.x. In the case of strings, the elements need to be interpreted as authorization details objects with the string’s value as type, and no other explicit fields, which must be processed in the same way.</p>
 </section>
 <section id="label" class="level4">
 <h4 class="anchored" data-anchor-id="label"><code>label</code></h4>
 <p>The <code>label</code> property is required as soon as multiple tokens are requested. Its value is a client-defined <em>unique string</em> handle for the corresponding resulting access token.</p>
 <p><strong>Mapping</strong>:</p>
-<p>The <em>identifier</em> of each Policy MUST be set to the value of the <code>label</code> property of the corresponding <code>access_token</code> object -- prefixed with the client identifier if the value is not a valid IRI. If the request consists of a single Policy, and no <code>label</code> is given, an identifier SHOULD be minted.</p>
+<p>The <em>identifier</em> of each Policy MUST be set to the value of the <code>label</code> property of the corresponding <code>access_token</code> object – prefixed with the client identifier if the value is not a valid IRI. If the request consists of a single Policy, and no <code>label</code> is given, an identifier SHOULD be minted.</p>
 </section>
 <section id="flags" class="level4">
 <h4 class="anchored" data-anchor-id="flags"><code>flags</code></h4>
@@ -2825,9 +2848,21 @@ ${n}
 <p>For each string in the <code>flags</code> array of an <code>access_token</code> object, a <em>class</em> MUST be added to the corresponding Policy, prefixed with <code>urn:example:gpm:fallback:</code> if the string is not a valid IRI.</p>
 </section>
 </section>
-<section id="sec-map-subject" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="sec-map-subject"><span class="header-section-number">2.2</span> Subject</h3>
-<p>...</p>
+<section id="sec-map-subject" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="sec-map-subject"><span class="header-section-number">1.2</span> Subject</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add a section on the <code>subject</code> request object.</p>
+</div>
+</div>
 <!--
 
 The `subject` block is *required* to directly obtain identity information about the end-user of the interaction. Its value is a JSON object that describes which information is requested, and can include the following properties.
@@ -2835,7 +2870,7 @@ The `subject` block is *required* to directly obtain identity information about 
 
 #### `sub_id_formats`
 
-The `sub_id_formats` property is *required* to obtain *identifiers* of the end-user. Its value is an array of strings, representing the expected \[RFC 9493] *Subject Identifier format(s)*.
+The `sub_id_formats` property is *required* to obtain *identifiers* of the end-user. Its value is an array of strings, representing the expected\ [@ietf:rfc9493]{.number} *Subject Identifier format(s)*.
 
 **Mapping**:
 
@@ -2849,25 +2884,25 @@ The `assertion_formats` property is *required* to obtain *assertions* about the 
 
 #### `sub_ids`
 
-The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing known \[RFC 9493] Subject Identifiers of the (single) end-user about which additional information is being requested.
+The `sub_ids` property is *optional*. Its value is an array of JSON objects, representing known\ [@ietf:rfc9493]{.number} Subject Identifiers of the (single) end-user about which additional information is being requested.
 
 **Mapping**:
 
 -->
 </section>
-<section id="sec-map-client" class="level3" data-number="2.3">
-<h3 data-number="2.3" class="anchored" data-anchor-id="sec-map-client"><span class="header-section-number">2.3</span> Client</h3>
+<section id="sec-map-client" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="sec-map-client"><span class="header-section-number">1.3</span> Client</h3>
 <p>The <code>client</code> block is <em>required</em>. Its value is either a string or a JSON object, which describes the client application (instance) that is making the authorization request.</p>
 <p><strong>Mapping</strong>:</p>
 <ul>
-<li><p>If the value of the <code>client</code> property of a GNAP request is a string, it MUST be used to identify a previously registered client instance. If this identification succeeds, the <em>client</em> of the request&#39;s mapping MUST be the identified instance. Otherwise, the request MUST fail.</p></li>
-<li><p>If the value of the <code>client</code> property of a GNAP request is a JSON object, its properties MUST be mapped according to the following subsections, and a fresh, unique <em>identifier</em> MUST be assigned to the <em>client</em> of the <em>recipient</em> in the request&#39;s mapping.</p></li>
+<li><p>If the value of the <code>client</code> property of a GNAP request is a string, it MUST be used to identify a previously registered client instance. If this identification succeeds, the <em>client</em> of the request’s mapping MUST be the identified instance. Otherwise, the request MUST fail.</p></li>
+<li><p>If the value of the <code>client</code> property of a GNAP request is a JSON object, its properties MUST be mapped according to the following subsections, and a fresh, unique <em>identifier</em> MUST be assigned to the <em>client</em> of the <em>recipient</em> in the request’s mapping.</p></li>
 </ul>
 <section id="key" class="level4">
 <h4 class="anchored" data-anchor-id="key"><code>key</code></h4>
 <p>The <code>key</code> property is <em>required</em>. Its value is either a <em>key object</em>, or a string referencing one, which represents the public key that the client will use during this interaction. The key object contains the following fields.</p>
 <p><strong>Mapping</strong>:</p>
-<p>The <em>key</em> of the <em>client</em> of the <em>recipient</em> in the mapping of a GNAP request MUST be the key identified by the value of the request&#39;s <code>key</code> property.</p>
+<p>The <em>key</em> of the <em>client</em> of the <em>recipient</em> in the mapping of a GNAP request MUST be the key identified by the value of the request’s <code>key</code> property.</p>
 <section id="proof" class="level5">
 <h5 class="anchored" data-anchor-id="proof"><code>proof</code></h5>
 <p>The <code>proof</code> field is <em>required</em>. Its value is a string or object, representing the form of proof for which the client instance will use the key.</p>
@@ -2879,25 +2914,25 @@ The `sub_ids` property is *optional*. Its value is an array of JSON objects, rep
 <li><code>jws</code> (string) for attached JWS Payloads.</li>
 </ul>
 <p><strong>Mapping</strong>:</p>
-<p>The <em>usage</em> of the <em>key</em> in the mapping of a GNAP request MUST be the value of the <code>proof</code> field of the request&#39;s <code>client</code> block, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
+<p>The <em>usage</em> of the <em>key</em> in the mapping of a GNAP request MUST be the value of the <code>proof</code> field of the request’s <code>client</code> block, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
 </section>
 <section id="jwk" class="level5">
 <h5 class="anchored" data-anchor-id="jwk"><code>jwk</code></h5>
 <p>The <code>jwk</code> field is <em>optional</em>. Its value is a JSON object, representing the public key as a JSON Web Key (JWK), the <code>alg</code> value of which cannot be <code>none</code>.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If the <code>key</code> property of a GNAP request&#39;s <code>client</code> block contains a <code>jwk</code> field, the corresponding <em>key</em> in the request&#39;s mapping MUST contain a <em>jwk</em>, the value of which is that of the field.</p>
+<p>If the <code>key</code> property of a GNAP request’s <code>client</code> block contains a <code>jwk</code> field, the corresponding <em>key</em> in the request’s mapping MUST contain a <em>jwk</em>, the value of which is that of the field.</p>
 </section>
 <section id="cert" class="level5">
 <h5 class="anchored" data-anchor-id="cert"><code>cert</code></h5>
 <p>The <code>cert</code> field is <em>optional</em>. Its value is a string, representing the certificate used to sign the request, serialized as a Privacy-Enhanced Mail (PEM) value with optional header, footer, and internal whitespace.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If the <code>key</code> property of a GNAP request&#39;s <code>client</code> block contains a <code>cert</code> field, the corresponding <em>key</em> in the request&#39;s mapping MUST contain a <em>certificate</em>, the value of which is that of the field&#39;s.</p>
+<p>If the <code>key</code> property of a GNAP request’s <code>client</code> block contains a <code>cert</code> field, the corresponding <em>key</em> in the request’s mapping MUST contain a <em>certificate</em>, the value of which is that of the field’s.</p>
 </section>
 <section id="certs256" class="level5">
 <h5 class="anchored" data-anchor-id="certs256"><code>cert#S256</code></h5>
-<p>The <code>cert#S256</code> field is <em>optional</em>. Its value is a string, representing the thumbprint of certificate used to sign the request, serialized per MTLS for OAuth (RFC 8705), in base64url encoding.</p>
+<p>The <code>cert#S256</code> field is <em>optional</em>. Its value is a string, representing the thumbprint of certificate used to sign the request, serialized per <span class="citation" data-cites="ietf:rfc8705"><a href="#ref-ietf:rfc8705" role="doc-biblioref">RFC 8705</a></span>, in base64url encoding.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If the <code>key</code> property of a GNAP request&#39;s <code>client</code> block contains a <code>cert#S256</code> field, the corresponding <em>key</em> in the request&#39;s mapping MUST contain a <em>thumbprint</em>, the value of which is that of the field&#39;s.</p>
+<p>If the <code>key</code> property of a GNAP request’s <code>client</code> block contains a <code>cert#S256</code> field, the corresponding <em>key</em> in the request’s mapping MUST contain a <em>thumbprint</em>, the value of which is that of the field’s.</p>
 <!--
 #### `class_id`
 
@@ -2924,29 +2959,29 @@ The `display` field is *optional*. Its value is a JSON object, containing additi
 </section>
 </section>
 </section>
-<section id="sec-map-user" class="level3" data-number="2.4">
-<h3 data-number="2.4" class="anchored" data-anchor-id="sec-map-user"><span class="header-section-number">2.4</span> User</h3>
+<section id="sec-map-user" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="sec-map-user"><span class="header-section-number">1.4</span> User</h3>
 <p>The <code>user</code> block is <em>optional</em>. Its value is either a string or a JSON object, which identifies the end-user of this interaction in a verifiable way. As an object, it can include the following properties.</p>
 <section id="sub_ids" class="level4">
 <h4 class="anchored" data-anchor-id="sub_ids"><code>sub_ids</code></h4>
-<p>The <code>sub_ids</code> property is <em>optional</em>. Its value is an array of JSON objects, representing the [RFC 9493] <em>Subject Identifier(s)</em> of the end user.</p>
+<p>The <code>sub_ids</code> property is <em>optional</em>. Its value is an array of JSON objects, representing the <span class="citation" data-cites="ietf:rfc9493"><a href="#ref-ietf:rfc9493" role="doc-biblioref">RFC 9493</a></span> <em>Subject Identifier(s)</em> of the end user.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If a GNAP request contains a <code>user</code> block with a <code>sub_ids</code> array, then for each of its elements, the <em>recipient</em> of the mapping&#39;s <em>negotiate</em> block MUST have an <em>identifier</em> that has the value of the element&#39;s <code>format</code> field as <em>class</em>, and the element&#39;s remaining properties as additional parameters.</p>
+<p>If a GNAP request contains a <code>user</code> block with a <code>sub_ids</code> array, then for each of its elements, the <em>recipient</em> of the mapping’s <em>negotiate</em> block MUST have an <em>identifier</em> that has the value of the element’s <code>format</code> field as <em>class</em>, and the element’s remaining properties as additional parameters.</p>
 </section>
 <section id="assertions" class="level4">
 <h4 class="anchored" data-anchor-id="assertions"><code>assertions</code></h4>
-<p>The <code>assertions</code> property is <em>optional</em>. Its value is an array of JSON objects, representing (verifiable) <em>assertions</em> about the end-user, as pairs of <code>format</code> and <code>value</code> fields, of which the latter is a representation of the assertion -- serialized as a JSON string -- and the former a string that indicates the representation&#39;s structure.</p>
+<p>The <code>assertions</code> property is <em>optional</em>. Its value is an array of JSON objects, representing (verifiable) <em>assertions</em> about the end-user, as pairs of <code>format</code> and <code>value</code> fields, of which the latter is a representation of the assertion – serialized as a JSON string – and the former a string that indicates the representation’s structure.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If a GNAP request contains a <code>user</code> block with an <code>assertions</code> array, then for each of its elements, the <em>recipient</em> of the mapping&#39;s <em>negotiate</em> block MUST have an <em>assertion</em> that has the value of the element&#39;s <code>format</code> field as <em>datatype</em>, and the element&#39;s <code>value</code> as literal value.</p>
+<p>If a GNAP request contains a <code>user</code> block with an <code>assertions</code> array, then for each of its elements, the <em>recipient</em> of the mapping’s <em>negotiate</em> block MUST have an <em>assertion</em> that has the value of the element’s <code>format</code> field as <em>datatype</em>, and the element’s <code>value</code> as literal value.</p>
 <!--
 #### `updated_at` (! ONLY IN RESPONSE !)
 
-The `updated_at` property is *recommended*. Its value is a string, representing an \[RFC 3339] timestamp, which indicates when the identified account was last updated.
+The `updated_at` property is *recommended*. Its value is a string, representing an\ [@ietf:rfc3339]{.number} timestamp, which indicates when the identified account was last updated.
 -->
 </section>
 </section>
-<section id="sec-map-interact" class="level3" data-number="2.5">
-<h3 data-number="2.5" class="anchored" data-anchor-id="sec-map-interact"><span class="header-section-number">2.5</span> Interact</h3>
+<section id="sec-map-interact" class="level3" data-number="1.5">
+<h3 data-number="1.5" class="anchored" data-anchor-id="sec-map-interact"><span class="header-section-number">1.5</span> Interact</h3>
 <p>The <code>interact</code> block is <em>required</em> if interaction is supported. Its value is a JSON object, which describes the interaction modes supported by the client application. It can include the following properties.</p>
 <section id="start" class="level4">
 <h4 class="anchored" data-anchor-id="start"><code>start</code></h4>
@@ -2990,7 +3025,7 @@ The `updated_at` property is *recommended*. Its value is a string, representing 
 <p>The <code>hash_method</code> field is <em>optional</em>. Its value is a string, representing the hash mechanism expected to calculate the callback hash.</p>
 <p>The GNAP specification defines the default value to be <code>sha-256</code>.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If the <code>interact</code> object of a GNAP request contains the <code>hash_method</code> field, the <em>negotiate</em> object in the request&#39;s mapping MUST contain the field&#39;s value as <em>hash algorithm</em>.</p>
+<p>If the <code>interact</code> object of a GNAP request contains the <code>hash_method</code> field, the <em>negotiate</em> object in the request’s mapping MUST contain the field’s value as <em>hash algorithm</em>.</p>
 <!--
 
 #### `hints`
@@ -3006,10 +3041,45 @@ The `ui_locales` field is *optional*. Its value is an array of strings, indicati
 
 **Mapping**:
 -->
-<!-- ## Mapping GPM to GNAP {#sec-mapping-to} -->
 </section>
 </section>
 </section>
+</section>
+<section id="sec-mapping-to" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to GNAP</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add inverse mapping.</p>
+</div>
+</div>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-ietf:rfc9635" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. Richter and F. Imbault, <span>“Grant Negotiation and Authorization Protocol (GNAP),”</span> RFC 9635, Proposed Standard, Internet Engineering Task Force (IETF), Oct. 2024. DOI: <a href="https://doi.org/10.17487/RFC9635">10.17487/RFC9635</a></div>
+</div>
+<div id="ref-ietf:rfc9767" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">J. Richter and F. Imbault, <span>“Grant Negotiation and Authorization Protocol Resource Server Connections,”</span> RFC 9767, Proposed Standard, Internet Engineering Task Force (IETF), Apr. 2025. DOI: <a href="https://doi.org/10.17487/RFC9767">10.17487/RFC9767</a></div>
+</div>
+<div id="ref-ietf:rfc9396" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">T. Lodderstedt <em>et al.</em>, <span>“OAuth 2.0 Rich Authorization Requests,”</span> RFC 9396, Proposed Standard, Internet Engineering Task Force (IETF), May 2023. Available: <a href="https://www.rfc-editor.org/info/rfc9396/">https://www.rfc-editor.org/info/rfc9396/</a></div>
+</div>
+<div id="ref-ietf:rfc8705" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">B. Campbell <em>et al.</em>, <span>“OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens,”</span> RFC 8705, Proposed Standard, Internet Engineering Task Force (IETF), Feb. 2020. Available: <a href="https://www.rfc-editor.org/info/rfc8705/">https://www.rfc-editor.org/info/rfc8705/</a></div>
+</div>
+<div id="ref-ietf:rfc9493" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">A. Backman, Ed. <em>et al.</em>, <span>“Subject Identifiers for Security Event Tokens,”</span> RFC 9493, Proposed Standard, Internet Engineering Task Force (IETF), Dec. 2023. Available: <a href="https://www.rfc-editor.org/info/rfc9493/">https://www.rfc-editor.org/info/rfc9493/</a></div>
+</div>
+</div>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International

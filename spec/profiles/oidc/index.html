@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -25,7 +25,27 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*!
@@ -2707,6 +2727,7 @@ ${n}
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Generalized Policy Management profile for OpenID Connect</h1>
+            <p class="subtitle lead">Editor’s Draft</p>
                       </div>
   </div>
     
@@ -2746,20 +2767,23 @@ ${n}
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">2</span> Mapping OpenID Connect to GPM</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">1</span> Mapping OpenID Connect to GPM</a>
   <ul>
-  <li><a href="#sec-map-common" id="toc-sec-map-common" class="nav-link" data-scroll-target="#sec-map-common"><span class="header-section-number">2.1</span> Common request parameters</a>
+  <li><a href="#sec-map-common" id="toc-sec-map-common" class="nav-link" data-scroll-target="#sec-map-common"><span class="header-section-number">1.1</span> Common request parameters</a>
   <ul class="collapse">
   <li><a href="#redirect_uri" id="toc-redirect_uri" class="nav-link" data-scroll-target="#redirect_uri"><code>redirect_uri</code></a></li>
   <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope"><code>scope</code></a></li>
   </ul></li>
-  <li><a href="#sec-map-authz" id="toc-sec-map-authz" class="nav-link" data-scroll-target="#sec-map-authz"><span class="header-section-number">2.2</span> Authorization request parameters</a>
+  <li><a href="#sec-map-authz" id="toc-sec-map-authz" class="nav-link" data-scroll-target="#sec-map-authz"><span class="header-section-number">1.2</span> Authorization request parameters</a>
   <ul class="collapse">
   <li><a href="#claims" id="toc-claims" class="nav-link" data-scroll-target="#claims"><code>claims</code></a></li>
   </ul></li>
-  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">2.3</span> Token request parameters</a></li>
+  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">1.3</span> Token request parameters</a></li>
+  <li><a href="#authorization-api-request-parameters" id="toc-authorization-api-request-parameters" class="nav-link" data-scroll-target="#authorization-api-request-parameters"><span class="header-section-number">1.4</span> Authorization API request parameters</a></li>
   </ul></li>
+  <li><a href="#sec-mapping-to" id="toc-sec-mapping-to" class="nav-link" data-scroll-target="#sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to OpenID Connect</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -2771,49 +2795,55 @@ ${n}
 
 
 
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
 <p><em>This section is not normative.</em></p>
 <p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OpenID Connect framework. In particular, it maps parameters of the following specifications on the GPM model.</p>
 <ul>
-<li><p>OpenID Connect Core &lt;!-- - OpenID Connect Discovery</p></li>
-<li><p>OpenID Connect Client-Initiated Backchannel Authentication Flow</p></li>
-<li><p>OpenID Connect Claims Aggregation</p></li>
-<li><p>OpenID Connect for Identity Assurance</p></li>
-<li><p>OpenID Connect for Identity Assurance Claims Registration</p></li>
-<li><p>OpenID Identity Assurance Schema Definition</p></li>
-<li><p>OpenID International Government Assurance Profile for OAuth 2.0</p></li>
-<li><p>OpenID Attachments</p></li>
-<li><p>OpenID Connect Enterprise Extensions</p></li>
-<li><p>OpenID Connect MODRNA Authentication Profile</p></li>
-<li><p>OpenID Connect MODRNA Discovery Profile</p></li>
-<li><p>OpenID Connect MODRNA Client Initiated Backchannel Authentication Profile</p></li>
-<li><p>OpenID Connect Native SSO for Mobile Apps</p></li>
-<li><p>Initiating User Registration via OpenID Connect --&gt;</p></li>
+<li><em>OpenID Connect Core 1.0</em> <span class="citation" data-cites="openid:connect">[<a href="#ref-openid:connect" role="doc-biblioref">1</a>]</span></li>
 </ul>
+<!--
+  - OpenID Connect Discovery
+  - OpenID Connect Client-Initiated Backchannel Authentication Flow
+
+  - OpenID Connect Claims Aggregation
+  - OpenID Connect for Identity Assurance
+  - OpenID Connect for Identity Assurance Claims Registration
+  - OpenID Identity Assurance Schema Definition
+  - OpenID International Government Assurance Profile for OAuth 2.0
+  - OpenID Attachments
+
+  - OpenID Connect Enterprise Extensions
+  - OpenID Connect MODRNA Authentication Profile
+  - OpenID Connect MODRNA Discovery Profile
+  - OpenID Connect MODRNA Client Initiated Backchannel Authentication Profile
+
+  - OpenID Connect Native SSO for Mobile Apps
+  - Initiating User Registration via OpenID Connect
+-->
 </section>
-<section id="sec-mapping-from" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">2</span> Mapping OpenID Connect to GPM</h2>
-<p>OpenID Connect overloads the protocol flows and endpoints of OAuth 2.0, to enable access to verifiable subject information.</p>
-<p>This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the <strong>authorization request</strong> (<a href="#sec-map-authz" class="quarto-xref">Section 2.2</a>) and the <strong>token request</strong> (<a href="#sec-map-token" class="quarto-xref">Section 2.3</a>). Parameters that can occur in both kinds of requests are addressed first (<a href="#sec-map-common" class="quarto-xref">Section 2.1</a>).</p>
+<section id="sec-mapping-from" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">1</span> Mapping OpenID Connect to GPM</h2>
+<p>OpenID Connect <span class="citation" data-cites="openid:connect">[<a href="#ref-openid:connect" role="doc-biblioref">1</a>]</span> overloads the protocol flows and endpoints of OAuth 2.0 <span class="citation" data-cites="ietf:rfc6749">[<a href="#ref-ietf:rfc6749" role="doc-biblioref">2</a>]</span>, to enable access to verifiable subject information.</p>
+<p>This document therefore extends the mappings of the GPM profile for OAuth 2.x, specifying mappings for the <strong>authorization request</strong> (<a href="#sec-map-authz" class="quarto-xref">Section 1.2</a>) and the <strong>token request</strong> (<a href="#sec-map-token" class="quarto-xref">Section 1.3</a>). Parameters that can occur in both kinds of requests are addressed first (<a href="#sec-map-common" class="quarto-xref">Section 1.1</a>).</p>
 <!-- All OpenID Connect requests map to a single Policy, which MUST only contain `authorization` Rules. -->
-<section id="sec-map-common" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="sec-map-common"><span class="header-section-number">2.1</span> Common request parameters</h3>
+<section id="sec-map-common" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="sec-map-common"><span class="header-section-number">1.1</span> Common request parameters</h3>
 <p>For both the authorization request and the token request, OpenID Connect specifies the following additional constraints on the corresponding OAuth 2.0 parameters.</p>
 <section id="redirect_uri" class="level4">
 <h4 class="anchored" data-anchor-id="redirect_uri"><code>redirect_uri</code></h4>
-<p>The <code>redirect_uri</code> property, as defined by OAuth 2.0 (RFC 6749), is <em>required</em> in OIDC. On top of this, its URI value needs to be have the <code>https</code> scheme, unless it concerns a confidential client, or a native application (app scheme, localhost URL, or loopback IP).</p>
+<p>The <code>redirect_uri</code> property, as defined by <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span>, is <em>required</em> in OpenID Connect. On top of this, its URI value needs to be have the <code>https</code> scheme, unless it concerns a confidential client, or a native application (app scheme, localhost URL, or loopback IP).</p>
 <p><strong>Mapping</strong>:</p>
 <p>The mapping is identical to the GPM profile for OAuth 2.x.:</p>
 <ul>
-<li><p>The <em>negotiate</em> object in the mapping of an OIDC request MUST contain the value of the <code>redirect_uri</code> property as <em>notification uri</em>.</p></li>
-<li><p>If the request does <strong>not</strong> contain the <code>code_challenge</code> property, the <em>negotiate</em> object in the request&#39;s mapping MUST contain the value of the <code>redirect_uri</code> property as <em>challenge</em>, and have the value <code>plain</code> as <em>hash algorithm</em>.</p></li>
+<li><p>The <em>negotiate</em> object in the mapping of an OpenID Connect request MUST contain the value of the <code>redirect_uri</code> property as <em>notification uri</em>.</p></li>
+<li><p>If the request does <strong>not</strong> contain the <code>code_challenge</code> property, the <em>negotiate</em> object in the request’s mapping MUST contain the value of the <code>redirect_uri</code> property as <em>challenge</em>, and have the value <code>plain</code> as <em>hash algorithm</em>.</p></li>
 </ul>
 </section>
 <section id="scope" class="level4">
 <h4 class="anchored" data-anchor-id="scope"><code>scope</code></h4>
-<p>The <code>scope</code> property, as defined by OAuth 2.0 (RFC 6749), is <em>required</em> in OIDC. On top of this, its array value needs to contain the string <code>openid</code>.</p>
-<p>Additionally, OIDC defines a number of optional scope values, that are shorthand for sets of requested claims:</p>
+<p>The <code>scope</code> property, as defined by <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span>, is <em>required</em> in OpenID Connect. On top of this, its array value needs to contain the string <code>openid</code>.</p>
+<p>Additionally, OpenID Connect defines a number of optional scope values, that are shorthand for sets of requested claims:</p>
 <ul>
 <li><code>profile</code>: <code>name</code>, <code>family_name</code>, <code>given_name</code>, <code>middle_name</code>, <code>nickname</code>, <code>preferred_username</code>, <code>profile</code>, <code>picture</code>, <code>website</code>, <code>gender</code>, <code>birthdate</code>, <code>zoneinfo</code>, <code>locale</code>, and <code>updated_at</code>;</li>
 <li><code>phone</code>: <code>phone_number</code>, and <code>phone_number_verified</code>;</li>
@@ -2823,15 +2853,15 @@ ${n}
 <p><strong>Mapping</strong>:</p>
 <p>The mapping differs from the one specified in the GPM profile for OAuth 2.x, on the following points.</p>
 <ul>
-<li><p>The <code>openid</code> scope SHOULD ignored, though it is still RECOMMENDED to verify its presence as a required OIDC property.</p></li>
-<li><p>If present, the optional scope values listed above MUST be mapped as if each individual claim they represent is an additional element in the <code>userinfo</code> object of the <code>claims</code> property (cf. infra).</p></li>
+<li><p>The <code>openid</code> scope SHOULD ignored, though it is still RECOMMENDED to verify its presence as a required OpenID Connect property.</p></li>
+<li><p>If present, the optional scope values listed above MUST be mapped as if each individual claim they represent is an additional element in the <code>userinfo</code> object of the <code>claims</code> property (cf. infra).</p></li>
 </ul>
 <p>All other scopes are mapped according to the GPM profile for OAuth 2.x.</p>
 </section>
 </section>
-<section id="sec-map-authz" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="sec-map-authz"><span class="header-section-number">2.2</span> Authorization request parameters</h3>
-<p>OpenID Connect <strong>authorization requests</strong> MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x, in particular for the <em>required</em> properties <code>client_id</code>, <code>redirect_uri</code>, and <code>response_type</code>, as well as the <em>recommended</em> <code>state</code>, and the <em>optional</em> <code>response_mode</code>. The following additional parameters can occur in the requests.</p>
+<section id="sec-map-authz" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="sec-map-authz"><span class="header-section-number">1.2</span> Authorization request parameters</h3>
+<p>OpenID Connect <strong>authorization requests</strong> MUST be processed together with the mappings defined in the <a href="https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/#sec-map-authz">corresponding section</a> of the <a href="https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/">GPM profile for OAuth 2.x</a>, in particular for the <em>required</em> properties <code>client_id</code>, <code>redirect_uri</code>, and <code>response_type</code>, as well as the <em>recommended</em> <code>state</code>, and the <em>optional</em> <code>response_mode</code>. The following additional parameters can occur in the requests.</p>
 <section id="claims" class="level4">
 <h4 class="anchored" data-anchor-id="claims"><code>claims</code></h4>
 <p>The <code>claims</code> property is defined in OpenID Connect as <em>optional</em>. Its value is a JSON object with either one of the following subproperties, or both:</p>
@@ -2840,38 +2870,38 @@ ${n}
 <li><p>When the <code>response_type</code> includes <code>id_token</code>: an <code>id_token</code> property, the value of which is a JSON object specifying the identity claims that the client expects to receive immediately from the token endpoint as an identity token (if successful).</p></li>
 </ul>
 <p><!-- If present, the listed Claims are being requested to be added to any Claims that are being requested using scope values. If not present, the Claims being requested from the UserInfo Endpoint are only those requested using scope values.  --> <!-- If present, the listed Claims are being requested to be added to the default Claims in the ID Token. If not present, the default ID Token Claims are requested. --> <!-- Other members may be present. (SEE ALSO BELOW: STD CLAIMS + VERIFIED CLAIMS) --></p>
-<p>Both objects consist of key--value pairs in which the key is a string naming a desired claim, and the value is a JSON object providing additional constraints -- a <code>null</code> value indicates a default lack of constraints. The OpenID Connect specification defines the possible constraints, all of which are <em>optional</em>.</p>
+<p>Both objects consist of key–value pairs in which the key is a string naming a desired claim, and the value is a JSON object providing additional constraints – a <code>null</code> value indicates a default lack of constraints. The OpenID Connect specification defines the possible constraints, all of which are <em>optional</em>.</p>
 <p><strong>Mapping</strong>:</p>
-<p>Since the GPM framework only models policy management, requesting direct access to claims by way of the <code>id_token</code> response type and claims property is not supported; such requests mix up two orthogonal responsibilities -- resource access versus access control. OIDC requests including this property can therefore not be mapped.</p>
-<p>For OIDC authorization requests with response type <code>token</code> and the <code>userinfo</code> subproperty, each of the requested claims MUST be mapped to a <em>rule</em> of <em>mode</em> <code>permission</code>, about an <em>operation</em> with the following characteristics:</p>
+<p>Since the GPM framework only models policy management, requesting direct access to claims by way of the <code>id_token</code> response type and claims property is not supported; such requests mix up two orthogonal responsibilities – resource access versus access control. OpenID Connect requests including this property can therefore not be mapped.</p>
+<p>For OpenID Connect authorization requests with response type <code>token</code> and the <code>userinfo</code> subproperty, each of the requested claims MUST be mapped to a <em>rule</em> of <em>mode</em> <code>permission</code>, about an <em>operation</em> with the following characteristics:</p>
 <ul>
-<li>its <em>class</em> MUST be <code>urn:example:gpm:oidc_claims</code>;</li>
+<li>its <em>class</em> MUST be <code>urn:example:gpm:OpenID Connect_claims</code>;</li>
 <li>its <em>action</em> MUST be <code>urn:example:fallback:openid</code>;</li>
-<li>its <em>target</em> MUST be have as <em>identifier</em> the claim entry&#39;s key, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</li>
+<li>its <em>target</em> MUST be have as <em>identifier</em> the claim entry’s key, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</li>
 </ul>
-<p>Furthermore, if the entry&#39;s value is not <code>null</code> -- i.e., when it is an object -- it MUST additionally be mapped according to the following subsections.</p>
+<p>Furthermore, if the entry’s value is not <code>null</code> – i.e., when it is an object – it MUST additionally be mapped according to the following subsections.</p>
 <section id="essential" class="level5">
 <h5 class="anchored" data-anchor-id="essential"><code>essential</code></h5>
 <p>The <code>essential</code> property is defined in OpenID Connect as <em>optional</em>. It has a boolean value, indicating whether the claim is necessary for the specific task requested by the end-user.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OIDC claims entry has as value an object of which the <code>essential</code> field is set to <code>true</code>, the <em>rule</em> the entry maps to MUST have an <em>importance</em> of <code>1</code>. <!-- Note that the AS must not generate an error when Claims are not returned ... unless otherwise specified in the description of the specific claim. --></p>
+<p>If an OpenID Connect claims entry has as value an object of which the <code>essential</code> field is set to <code>true</code>, the <em>rule</em> the entry maps to MUST have an <em>importance</em> of <code>1</code>. <!-- Note that the AS must not generate an error when Claims are not returned \dots unless otherwise specified in the description of the specific claim. --></p>
 </section>
 <section id="valuevalues" class="level5">
 <h5 class="anchored" data-anchor-id="valuevalues"><code>value</code>/<code>values</code></h5>
 <p>The <code>values</code> property is defined in OpenID Connect as <em>optional</em>. Its value is an array, representing the values the client expects in response to the claim, in order of preference. Alternatively, the <code>value</code> property, set to a single JSON value, is shorthand for a singleton <code>values</code> array.</p>
 <p><strong>Mapping</strong>:</p>
 <ul>
-<li><p>If an OIDC claims object has both a <code>values</code> field and a <code>value</code> field, the mapping SHOULD fail.</p></li>
-<li><p>If an OIDC claims object has (only) a <code>value</code> field, it is to be mapped as if it were a <code>values</code> field containing the value as sole element in a singleton array (as in the next point).</p></li>
-<li><p>If an OIDC claims object has (only) a <code>values</code> field, then the <em>target</em> of its mapping&#39;s <em>operation</em> MUST have the field&#39;s array as its <em>admissible values</em>.</p></li>
+<li><p>If an OpenID Connect claims object has both a <code>values</code> field and a <code>value</code> field, the mapping SHOULD fail.</p></li>
+<li><p>If an OpenID Connect claims object has (only) a <code>value</code> field, it is to be mapped as if it were a <code>values</code> field containing the value as sole element in a singleton array (as in the next point).</p></li>
+<li><p>If an OpenID Connect claims object has (only) a <code>values</code> field, then the <em>target</em> of its mapping’s <em>operation</em> MUST have the field’s array as its <em>admissible values</em>.</p></li>
 </ul>
 <p><!-- Note that when the actual claim value does not match the requested value, it is merely excluded from the response, except if the claim was `sub` -- upon which the AS should generate an error. --></p>
 <!--
-`nonce` (OIDC; OpenID4VP)
-: OPTIONAL \[REQUIRED for implicit or hybrid flows; and for OpenID4VP with Holder Binding Proofs]. String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. Sufficient entropy must be present in the nonce values used to prevent attackers from guessing values. (OpenID4VP: A case-sensitive String representing a value to securely bind Verifiable Presentation(s) provided by the Wallet to the particular transaction. The Verifier MUST create a fresh, cryptographically random number with sufficient entropy for every Authorization Request, store it with its current session, and pass it in the `nonce` Authorization Request Parameter to the Wallet ... Values MUST only contain ASCII URL safe characters.)
+`nonce` (OpenID Connect; OpenID4VP)
+: OPTIONAL \[REQUIRED for implicit or hybrid flows; and for OpenID4VP with Holder Binding Proofs]. String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. Sufficient entropy must be present in the nonce values used to prevent attackers from guessing values. (OpenID4VP: A case-sensitive String representing a value to securely bind Verifiable Presentation(s) provided by the Wallet to the particular transaction. The Verifier MUST create a fresh, cryptographically random number with sufficient entropy for every Authorization Request, store it with its current session, and pass it in the `nonce` Authorization Request Parameter to the Wallet \dots Values MUST only contain ASCII URL safe characters.)
 
-`display` (OIDC)
-: OPTIONAL. ASCII string value that specifies how the Authorization Server displays the authentication and consent user interface pages to the End-User. The defined values are \[the following] ... The Authorization Server MAY also attempt to detect the capabilities of the User Agent and present an appropriate display.
+`display` (OpenID Connect)
+: OPTIONAL. ASCII string value that specifies how the Authorization Server displays the authentication and consent user interface pages to the End-User. The defined values are \[the following] \dots The Authorization Server MAY also attempt to detect the capabilities of the User Agent and present an appropriate display.
 
   `page`
   : The Authorization Server should display the authentication and consent UI consistent with a full User Agent page view. If the display parameter is not specified, this is the default display mode.
@@ -2885,42 +2915,42 @@ ${n}
   `wap`
   : The Authorization Server should display the authentication and consent UI consistent with a "feature phone" type display.
 
-`ui_locales` (OIDC)
-: OPTIONAL. End-User's preferred languages and scripts for the user interface, represented as a space-separated list of BCP47 [RFC5646] language tag values, ordered by preference ... An error SHOULD NOT result if some or all of the requested locales are not supported by the OpenID Provider.
+`ui_locales` (OpenID Connect)
+: OPTIONAL. End-User's preferred languages and scripts for the user interface, represented as a space-separated list of\ [@ietf:rfc5646]{.number} (BCP47) language tag values, ordered by preference \dots An error SHOULD NOT result if some or all of the requested locales are not supported by the OpenID Provider.
 
-`acr_values` (OIDC; RFC 9470; @openid-igov-oauth2; @openid-client-initiated-backchannel-authentication; @openid-connect-modrna-authentication-1_0)
-: OPTIONAL \[REQUIRED by @openid-igov-oauth2; @openid-client-initiated-backchannel-authentication; @openid-connect-modrna-authentication-1_0]. Requested Authentication Context Class Reference values. Space-separated string that specifies the `acr` values that the Authorization Server is being requested to use for processing this Authentication Request, with the values appearing in order of preference. The Authentication Context Class satisfied by the authentication performed is returned as the `acr` Claim Value ... The `acr` Claim is requested as a Voluntary Claim by this parameter. (RFC 9470: The authentication context conveys information about how authentication takes place (e.g., what authentication method(s) or assurance level to meet).)
+`acr_values` (OpenID Connect; [@ietf:rfc9470]{.number}; @openid:igov-oauth2; @openid:client-initiated-backchannel-authentication; @openid:connect-modrna-authentication-1_0)
+: OPTIONAL \[REQUIRED by @openid:igov-oauth2; @openid:client-initiated-backchannel-authentication; @openid:connect-modrna-authentication-1_0]. Requested Authentication Context Class Reference values. Space-separated string that specifies the `acr` values that the Authorization Server is being requested to use for processing this Authentication Request, with the values appearing in order of preference. The Authentication Context Class satisfied by the authentication performed is returned as the `acr` Claim Value \dots The `acr` Claim is requested as a Voluntary Claim by this parameter. ([@ietf:rfc9470]{.number}: The authentication context conveys information about how authentication takes place (e.g., what authentication method(s) or assurance level to meet).)
 
-`max_age` (OIDC; RFC 9470; @openid-igov-oauth2)
+`max_age` (OpenID Connect; [@ietf:rfc9470]{.number}; @openid:igov-oauth2)
 `max_auth_age` (sOpenID PAPE)
-: OPTIONAL. Maximum Authentication Age. Specifies the allowable elapsed time in seconds since the last time the End-User was actively authenticated by the OP. If the elapsed time is greater than this value, the OP MUST attempt to actively re-authenticate the End-User ... When `max_age` is used, the ID Token returned must include an `auth_time` Claim Value. Note that `max_age=0` is equivalent to `prompt=login`. (RFC 9470: This value indicates the allowable elapsed time in seconds since the last active authentication event associated with the access token. An active authentication event entails a user interacting with the authorization server in response to an authentication prompt.)
+: OPTIONAL. Maximum Authentication Age. Specifies the allowable elapsed time in seconds since the last time the End-User was actively authenticated by the OP. If the elapsed time is greater than this value, the OP MUST attempt to actively re-authenticate the End-User \dots When `max_age` is used, the ID Token returned must include an `auth_time` Claim Value. Note that `max_age=0` is equivalent to `prompt=login`. ([@ietf:rfc9470]{.number}: This value indicates the allowable elapsed time in seconds since the last active authentication event associated with the access token. An active authentication event entails a user interacting with the authorization server in response to an authentication prompt.)
 
-`id_token_hint` (OIDC, @openid-client-initiated-backchannel-authentication)
-: OPTIONAL. ID Token previously issued by the Authorization Server being passed as a hint about the End-User's current or past authenticated session with the Client. If the End-User identified by the ID Token is already logged in or is logged in as a result of the request ... then the Authorization Server returns a positive response; otherwise, it must return an error ... When possible, an `id_token_hint` should be present when `prompt=none` is used ... The Authorization Server need not be listed as an audience of the ID Token when it is used as an `id_token_hint` value ... If the ID Token received by the RP from the OP is encrypted, to use it as an `id_token_hint`, the Client must decrypt \[it] \[but] may re-encrypt \[it] to the Authentication Server using a key that enables the server to decrypt the ID Token and use the re-encrypted ID token as the `id_token_hint` value.
+`id_token_hint` (OpenID Connect, @openid:client-initiated-backchannel-authentication)
+: OPTIONAL. ID Token previously issued by the Authorization Server being passed as a hint about the End-User's current or past authenticated session with the Client. If the End-User identified by the ID Token is already logged in or is logged in as a result of the request \dots then the Authorization Server returns a positive response; otherwise, it must return an error \dots When possible, an `id_token_hint` should be present when `prompt=none` is used \dots The Authorization Server need not be listed as an audience of the ID Token when it is used as an `id_token_hint` value \dots If the ID Token received by the RP from the OP is encrypted, to use it as an `id_token_hint`, the Client must decrypt \[it] \[but] may re-encrypt \[it] to the Authentication Server using a key that enables the server to decrypt the ID Token and use the re-encrypted ID token as the `id_token_hint` value.
 
-`login_hint` (OIDC; @openid-client-initiated-backchannel-authentication)
+`login_hint` (OpenID Connect; @openid:client-initiated-backchannel-authentication)
 : OPTIONAL. Hint to the Authorization Server about the login identifier \[e.g. email, phone, address, username] the End-User might use to log in (if necessary). This hint can be used by an RP if it first asks the End-User for their e-mail address (or other identifier) and then wants to pass that value as a hint to the discovered authorization service.
 
-`login_hint_token` (@openid-connect-modrna-authentication-1_0; @openid-client-initiated-backchannel-authentication; @)
+`login_hint_token` (@openid:connect-modrna-authentication-1_0; @openid:client-initiated-backchannel-authentication; @)
 : OPTIONAL. A token containing information identifying the end-user for whom authentication is being requested.
 
-`client_notification_token` (@openid-client-initiated-backchannel-authentication)
+`client_notification_token` (@openid:client-initiated-backchannel-authentication)
 : REQUIRED \[for] Ping or Push modes. A bearer token~[@rfc6750] provided by the Client that will be used by the OpenID Provider to authenticate the callback request to the Client.
 
-`binding_message` (@openid-connect-modrna-authentication-1_0; @openid-client-initiated-backchannel-authentication; @)
+`binding_message` (@openid:connect-modrna-authentication-1_0; @openid:client-initiated-backchannel-authentication; @)
 : OPTIONAL. A human-readable identifier or message intended to be displayed on both the consumption device and the authentication device to interlock them together for the transaction by way of a visual cue for the end-user. This interlocking message enables the end-user to ensure that the action taken on the authentication device is related to the request initiated by the consumption device. The value SHOULD contain something that enables the end-user to reliably discern that the transaction is related across the consumption device and the authentication device, such as a random value of reasonable entropy (e.g. a transactional approval code).
 
-`user_code` (@openid-client-initiated-backchannel-authentication)
+`user_code` (@openid:client-initiated-backchannel-authentication)
 : OPTIONAL. A secret code, such as a password or pin, that is known only to the user but verifiable by the OP. The code is used to authorize sending an authentication request to the user's authentication device. This parameter should only be present if the client registration parameter `backchannel_user_code_parameter` indicates support for the user code.
 
-?? `delegation` (@draft-li-oauth-delegated-authorization)
-: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
+?? `delegation` (@ietf:draft-oauth-delegated-authorization)
+: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter \dots to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
 
-`prompt` (OIDC; @openid-connect-prompt-create-1_0)
-: OPTIONAL. Space-delimited, case-sensitive list of ASCII string values that specifies whether the Authorization Server prompts the End-User for reauthentication and consent ... The prompt parameter can be used by the Client to make sure that the End-User is still present for the current session or to bring attention to the request. (@openid-connect-prompt-create-1_0: \[Signals] the desired user experience.)
+`prompt` (OpenID Connect; @openid:connect-prompt-create-1_0)
+: OPTIONAL. Space-delimited, case-sensitive list of ASCII string values that specifies whether the Authorization Server prompts the End-User for reauthentication and consent \dots The prompt parameter can be used by the Client to make sure that the End-User is still present for the current session or to bring attention to the request. (@openid:connect-prompt-create-1_0: \[Signals] the desired user experience.)
 
   `none`
-  : The Authorization Server must *not display any authentication or consent user interface pages*. An error is returned if an End-User is not already authenticated or the Client does not have pre-configured consent for the requested Claims or does not fulfill other conditions for processing the request. ... This can be used as a method to check for existing authentication and/or consent.
+  : The Authorization Server must *not display any authentication or consent user interface pages*. An error is returned if an End-User is not already authenticated or the Client does not have pre-configured consent for the requested Claims or does not fulfill other conditions for processing the request. \dots This can be used as a method to check for existing authentication and/or consent.
 
   `login`
   The Authorization Server should prompt the End-User for *reauthentication*. If it cannot reauthenticate the End-User, it must return an error.
@@ -2931,7 +2961,7 @@ ${n}
   `select_account`
   The Authorization Server should *prompt the End-User to select a user account*. This enables an End-User who has multiple accounts at the Authorization Server to select amongst the multiple accounts that they might have current sessions for. If it cannot obtain an account selection choice made by the End-User, it must return an error.
 
-  `create` (@openid-connect-prompt-create-1_0)
+  `create` (@openid:connect-prompt-create-1_0)
   The OpenID Provider \[should show the End-User] the account creation UX rather than the login flow.
 
 `domain_hint` (@)
@@ -2944,23 +2974,35 @@ ${n}
 </section>
 </section>
 </section>
-<section id="sec-map-token" class="level3" data-number="2.3">
-<h3 data-number="2.3" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">2.3</span> Token request parameters</h3>
-<p>OpenID Connect <strong>token requests</strong> MUST be processed together with the mappings defined in the corresponding section of the GPM profile for OAuth 2.x. The following additional parameters can occur in the requests.</p>
-<p>...</p>
+<section id="sec-map-token" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">1.3</span> Token request parameters</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for OpenID Connect token requests.</p>
+</div>
+</div>
 <!--
+OpenID Connect **token requests** MUST be processed together with the mappings defined in the [corresponding section](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/#sec-map-token) of the [GPM profile for OAuth 2.x](https://spec.knows.idlab.ugent.be/GPM/profiles/oauth/latest/). The following additional parameters can occur in the requests.
 
-`verified_claims` (@openid-4-identity-assurance; @openid-ida-verified-claims-1_0)
+`verified_claims` (@openid:4-identity-assurance; @openid:ida-verified-claims-1_0)
 : OPTIONAL. A single object or an array of objects, each object comprising the following sub-elements.
 
   `claims`
   : REQUIRED. Object that is the container for the verified claims about the end-user.
 
   `verification`
-  : REQUIRED. Object that contains data about the verification process ... The verification element can be used independently of OpenID Connect and OpenID Connect for Identity Assurance where there is a need for representation of identity assurance metadata in a different application protocol or digital identity data format such as \[W3C_VCDM]. The verification element consists of the following elements.
+  : REQUIRED. Object that contains data about the verification process \dots The verification element can be used independently of OpenID Connect and OpenID Connect for Identity Assurance where there is a need for representation of identity assurance metadata in a different application protocol or digital identity data format such as \[W3C_VCDM]. The verification element consists of the following elements.
 
     `trust_framework`
-    : REQUIRED. String determining the trust framework governing the identity verification process of the claim provider. An example value is eidas, which denotes a notified eID system under eIDAS ... The `trust_framework` value determines what further data is provided to the claim recipient in the verification element.
+    : REQUIRED. String determining the trust framework governing the identity verification process of the claim provider. An example value is eidas, which denotes a notified eID system under eIDAS \dots The `trust_framework` value determines what further data is provided to the claim recipient in the verification element.
 
     `assurance_level`
     : OPTIONAL. String determining the assurance level associated with the end-user claims in the respective verified_claims. The value range depends on the respective `trust_framework` value. For example, the trust framework eidas can have the identity assurance levels low, substantial and high. For information on predefined trust framework and assurance level values see https://bitbucket.org/openid/ekyc-ida/wiki/identifiers.
@@ -3059,7 +3101,7 @@ ${n}
               : OPTIONAL. String containing the name of the region(s)/state(s)/province(s)/municipality(ies) that issuer has jurisdiction over.
 
             `derived_claims`
-            : OPTIONAL. JSON object containing claims about the end-user which were derived from the document described in the evidence array member it is part of ... The `derived_claims` element may contain any of the claims defined in ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the document described in the evidence array member it is part of. End-User claims contained in a `derived_claims` element shall have corresponding claims in the claims element of `verified_claims`.
+            : OPTIONAL. JSON object containing claims about the end-user which were derived from the document described in the evidence array member it is part of \dots The `derived_claims` element may contain any of the claims defined in \dots OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims \dots derived from the document described in the evidence array member it is part of. End-User claims contained in a `derived_claims` element shall have corresponding claims in the claims element of `verified_claims`.
 
         `electronic_record`
         : Verification based on data or information obtained electronically from an approved, recognized, regulated or certified source.
@@ -3104,7 +3146,7 @@ ${n}
             : OPTIONAL. String containing the name of the region(s) / state(s) / province(s) / municipality(ies) that source has jurisdiction over.
 
           `derived_claims`
-          : OPTIONAL. JSON object containing claims about the end-user which were derived from the electronic record described in the evidence array member it is part of. The `derived_claims` element may contain any of the claims defined ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the electronic record described in the evidence array member it is part of.
+          : OPTIONAL. JSON object containing claims about the end-user which were derived from the electronic record described in the evidence array member it is part of. The `derived_claims` element may contain any of the claims defined \dots OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims \dots derived from the electronic record described in the evidence array member it is part of.
 
         `vouch`
         : Verification based on an attestation given by an approved or recognized natural person declaring they believe that the claim(s) presented by the end-user are, to the best of their knowledge, genuine and true.
@@ -3157,7 +3199,7 @@ ${n}
             : OPTIONAL. String containing the name of the organization the voucher is representing.
 
           `derived_claims`
-          : OPTIONAL. JSON object containing claims about the end-user which were derived from the vouch described in the evidence array member it is part of (an example is presented later in this document). The `derived_claims` element may contain any of the claims defined in ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the vouch described in the evidence array member it is part of.
+          : OPTIONAL. JSON object containing claims about the end-user which were derived from the vouch described in the evidence array member it is part of (an example is presented later in this document). The `derived_claims` element may contain any of the claims defined in \dots OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims \dots derived from the vouch described in the evidence array member it is part of.
 
         `electronic_signature`
         : Verification based on the use of an electronic signature that can be uniquely linked to the end-user and is capable of identifying the signatory.
@@ -3175,7 +3217,7 @@ ${n}
           : OPTIONAL. The time the signature was created as ISO 8601 YYYY-MM-DDThh:mm[:ss]TZD format.
 
           `derived_claims`
-          : OPTIONAL. JSON object containing claims about the end-user which were derived from the electronic signature described in the evidence array member it is part of. The `derived_claims` element may contain any of the claims defined in ... OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims ... derived from the electronically signed object described in the evidence array member it is part of
+          : OPTIONAL. JSON object containing claims about the end-user which were derived from the electronic signature described in the evidence array member it is part of. The `derived_claims` element may contain any of the claims defined in \dots OpenID Connect \[or] OpenID4IDAClaims \[as well as] other end-user claims \dots derived from the electronically signed object described in the evidence array member it is part of
 
       `attachments` (openid-ida-verified-claims-1_0; @)
       : OPTIONAL. Array of JSON objects representing attachments like photocopies of documents or certificates. (@: This document allows for two types, "Embedded" or "External".)
@@ -3203,16 +3245,16 @@ ${n}
             : REQUIRED. Specifies the algorithm used for the calculation of the cryptographic hash. The algorithm has been negotiated previously between RP and OP during client registration or management.
 
             `value`
-            : REQUIRED. Base64-encoded [RFC4648] bytes of the cryptographic hash.
+            : REQUIRED. Base64-encoded\ [@ietf:rfc4648]{.number} bytes of the cryptographic hash.
 
           `url`
-          : REQUIRED. OAuth 2.0 [RFC6749] protected resource endpoint from which the attachment can be retrieved. The endpoint URL shall return the attachment whose cryptographic hash matches the value given in the digest element ... Multipart or message media types shall not be used.
+          : REQUIRED. OAuth 2.0\ [@ietf:rfc6749]{.number} protected resource endpoint from which the attachment can be retrieved. The endpoint URL shall return the attachment whose cryptographic hash matches the value given in the digest element \dots Multipart or message media types shall not be used.
 
           `exp`
-          : OPTIONAL. The expiration time on or after which the external attachment will not be available from the resource endpoint defined in the url element ... Its value shall be a number containing a NumericDate value as per [RFC7519].
+          : OPTIONAL. The expiration time on or after which the external attachment will not be available from the resource endpoint defined in the url element \dots Its value shall be a number containing a NumericDate value as per\ [@ietf:rfc7519]{.number}.
 
           `access_token`
-          : OPTIONAL. Access token as type string enabling retrieval of the attachment from a Resource server at the given url. The attachment shall be requested using the OAuth 2.0 Bearer Token Usage [RFC6750] protocol and the OP shall support this method, unless another token type or method has been negotiated between the OP and the client. Use of other token types is outside the scope of this document. If the `access_token` element is not available or the value of the access_token element is null then the RP shall use the access token issued by the OP in the token response, unless an alternative effective method to protect the url endpoint from unauthorized access has been negotiated between the OP and the client ... Access tokens for external attachments should be bound to the specific resource being requested so that the access token may not be used to retrieve additional external attachments or resources. For example, the value of url could be tied to the access token as audience. This enhances security by enabling the resource server to check whether the audience of a presented access token matches the accessed URL and reject the access when they do not match.
+          : OPTIONAL. Access token as type string enabling retrieval of the attachment from a Resource server at the given url. The attachment shall be requested using the OAuth 2.0 Bearer Token Usage\ [@ietf:rfc6750]{.number} protocol and the OP shall support this method, unless another token type or method has been negotiated between the OP and the client. Use of other token types is outside the scope of this document. If the `access_token` element is not available or the value of the access_token element is null then the RP shall use the access token issued by the OP in the token response, unless an alternative effective method to protect the url endpoint from unauthorized access has been negotiated between the OP and the client \dots Access tokens for external attachments should be bound to the specific resource being requested so that the access token may not be used to retrieve additional external attachments or resources. For example, the value of url could be tied to the access token as audience. This enhances security by enabling the resource server to check whether the audience of a presented access token matches the accessed URL and reject the access when they do not match.
 
           `type`
           : OPTIONAL. A type identifier that indicates the type of attachment linked via url element.
@@ -3223,7 +3265,7 @@ ${n}
 -->
 <!--
 
-`auth_req_id` (@openid-client-initiated-backchannel-authentication)
+`auth_req_id` (@openid:client-initiated-backchannel-authentication)
 : REQUIRED. The unique identifier to identify the authentication request (transaction) made by the Client. The OP must check whether the `auth_req_id` was issued to this Client in response to an Authentication Request.
 
 `session_expiry` (@)
@@ -3241,13 +3283,27 @@ ${n}
 `aud_sub` (@)
 : OPTIONAL. An opaque JSON string that represents the identifier the RP has for the account. How the OP acquires the `aud_sub` and how the OP account and RP account linking is out of scope.
 
-`device_secret` (@openid-connect-native-sso-1_0)
-: OPTIONAL \[RECOMMENDED if the client requested the `device_sso` scope and the client already has a `device_secret` available]. The device secret contains relevant data to the device and the current users authenticated with the device. The device secret is completely opaque to the client ... The device secret may be shared between mobile apps that can obtain the value via the shared security mechanism (e.g. keychain) ... If `device_sso` is included in the set of requested scopes the authorization service must return the `device_secret`.
+`device_secret` (@openid:connect-native-sso-1_0)
+: OPTIONAL \[RECOMMENDED if the client requested the `device_sso` scope and the client already has a `device_secret` available]. The device secret contains relevant data to the device and the current users authenticated with the device. The device secret is completely opaque to the client \dots The device secret may be shared between mobile apps that can obtain the value via the shared security mechanism (e.g. keychain) \dots If `device_sso` is included in the set of requested scopes the authorization service must return the `device_secret`.
 
 -->
+</section>
+<section id="authorization-api-request-parameters" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="authorization-api-request-parameters"><span class="header-section-number">1.4</span> Authorization API request parameters</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mappings for OpenID’s OpenID Connect Authorization API.</p>
+</div>
+</div>
 <!--
-
-### OpenID Connect Authorization API !!
 
 https://openid.net/specs/authorization-api-1_0-01.html
 
@@ -3263,13 +3319,13 @@ OpenID's Authorization API provides a bare-bones interface -- consisting of a si
   : REQUIRED. A string value containing the unique identifier of the subject, scoped to the type.
 
   `properties`
-  : OPTIONAL. A JSON object containing any number of key-value pairs, which can be used to express additional properties of a subject ... \[since] many authorization systems are stateless, and expect the client (PEP) to pass in any properties or attributes that are expected to be used in the evaluation of the authorization policy ... To increase interoperability, a few common properties are specified.
+  : OPTIONAL. A JSON object containing any number of key-value pairs, which can be used to express additional properties of a subject \dots \[since] many authorization systems are stateless, and expect the client (PEP) to pass in any properties or attributes that are expected to be used in the evaluation of the authorization policy \dots To increase interoperability, a few common properties are specified.
 
     `ip_address`
-    : OPTIONAL. The IP address of the subject ... whose value is a textual representation of an IP address, as defined in \[RFC4001].
+    : OPTIONAL. The IP address of the subject \dots whose value is a textual representation of an IP address, as defined in \\[@ietf:rfc4001]{.number}.
 
     `device_id`
-    : OPTIONAL. The Device Identifier of the Subject ... whose value is a string representation of the device identifier.
+    : OPTIONAL. The Device Identifier of the Subject \dots whose value is a string representation of the device identifier.
 
 `resource`
 : REQUIRED. The target of an access request. \[It] is a JSON object.
@@ -3287,7 +3343,7 @@ OpenID's Authorization API provides a bare-bones interface -- consisting of a si
 : REQUIRED. The type of access that the requester intends to perform. \[It] is a JSON object.
 
   `name`
-  : REQUIRED. The name of the action ... Since many services follow a \[CRUD] convention, a set of common actions are defined: `can_access` (a generic action that could mean any type of access), `can_create`, `can_read`, `can_update`, `can_delete`.
+  : REQUIRED. The name of the action \dots Since many services follow a \[CRUD] convention, a set of common actions are defined: `can_access` (a generic action that could mean any type of access), `can_create`, `can_read`, `can_update`, `can_delete`.
 
   `properties`
   : OPTIONAL. A JSON object containing any number of key-value pairs, which can be used to express additional properties of an action.
@@ -3301,7 +3357,7 @@ OpenID's Authorization API provides a bare-bones interface -- consisting of a si
 `grant_id` (@2fapi-grant-management)
 : OPTIONAL \[REQUIRED if `grant_management_action` is `update` or `replace`]. String value identifying an individual grant managed by a particular authorization server for a certain client and a certain resource owner.
 
-  There is no explicit representation of the grant \[i.e., the representation of privileges granted by a resource owner to a particular client] in the OAuth protocol. \[WHUT?!] ... Clients cannot explicitly manage grants \[e.g., querying, updating, or replacing the details of a grant; revoking a grant; obtaining new tokens for existing grants]. The status is implicitly communicated \[i.e., an API call fails].
+  There is no explicit representation of the grant \[i.e., the representation of privileges granted by a resource owner to a particular client] in the OAuth protocol. \[WHUT?!] \dots Clients cannot explicitly manage grants \[e.g., querying, updating, or replacing the details of a grant; revoking a grant; obtaining new tokens for existing grants]. The status is implicitly communicated \[i.e., an API call fails].
 
 `grant_management_action` (@2fapi-grant-management)
 : OPTIONAL. String value controlling the way the authorization server shall handle the grant when processing an authorization request. This specification defines the following values:
@@ -3313,8 +3369,34 @@ OpenID's Authorization API provides a bare-bones interface -- consisting of a si
   - `replace`: If the \[`grant_id`] parameter is present and the AS supports the grant management action `replace`, the AS will change the grant to be ONLY the permissions requested by the client and consented by the user in the actual request.
 
 -->
-<!-- ## Mapping GPM to OpenID Connect {#sec-mapping-to} -->
 </section>
+</section>
+<section id="sec-mapping-to" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to OpenID Connect</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add inverse mapping.</p>
+</div>
+</div>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-openid:connect" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">N. Sakimura <em>et al.</em>, <span>“OpenID Connect Core 1.0,”</span> Final Specification, OpenID Foundation, San Ramon, CA, Dec. 2023. Available: <a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a></div>
+</div>
+<div id="ref-ietf:rfc6749" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">D. Hardt, Ed., <span>“The OAuth 2.0 Authorization Framework,”</span> RFC 6749, Proposed Standard, Internet Engineering Task Force (IETF), Oct. 2012. DOI: <a href="https://doi.org/10.17487/RFC6749">10.17487/RFC6749</a></div>
+</div>
+</div>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International

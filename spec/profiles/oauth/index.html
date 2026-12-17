@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -29,6 +29,7 @@ margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 div.csl-bib-body { }
 div.csl-entry {
 clear: both;
+margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
 margin-left:2em;
@@ -2726,6 +2727,7 @@ ${n}
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Generalized Policy Management profile for OAuth 2.x</h1>
+            <p class="subtitle lead">Editor’s Draft</p>
                       </div>
   </div>
     
@@ -2765,17 +2767,17 @@ ${n}
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">2</span> Mapping OAuth 2.x to GPM</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">1</span> Mapping OAuth 2.x to GPM</a>
   <ul>
-  <li><a href="#sec-map-common" id="toc-sec-map-common" class="nav-link" data-scroll-target="#sec-map-common"><span class="header-section-number">2.1</span> Common request parameters</a>
+  <li><a href="#sec-map-common" id="toc-sec-map-common" class="nav-link" data-scroll-target="#sec-map-common"><span class="header-section-number">1.1</span> Common request parameters</a>
   <ul class="collapse">
   <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope"><code>scope</code></a></li>
   <li><a href="#resource" id="toc-resource" class="nav-link" data-scroll-target="#resource"><code>resource</code></a></li>
   <li><a href="#authorization_details" id="toc-authorization_details" class="nav-link" data-scroll-target="#authorization_details"><code>authorization_details</code></a></li>
   <li><a href="#client_id" id="toc-client_id" class="nav-link" data-scroll-target="#client_id"><code>client_id</code></a></li>
   </ul></li>
-  <li><a href="#sec-map-authz" id="toc-sec-map-authz" class="nav-link" data-scroll-target="#sec-map-authz"><span class="header-section-number">2.2</span> Authorization request parameters</a>
+  <li><a href="#sec-map-authz" id="toc-sec-map-authz" class="nav-link" data-scroll-target="#sec-map-authz"><span class="header-section-number">1.2</span> Authorization request parameters</a>
   <ul class="collapse">
   <li><a href="#response_type" id="toc-response_type" class="nav-link" data-scroll-target="#response_type"><code>response_type</code></a></li>
   <li><a href="#response_mode" id="toc-response_mode" class="nav-link" data-scroll-target="#response_mode"><code>response_mode</code></a></li>
@@ -2784,7 +2786,7 @@ ${n}
   <li><a href="#code_challenge" id="toc-code_challenge" class="nav-link" data-scroll-target="#code_challenge"><code>code_challenge</code></a></li>
   <li><a href="#code_challenge_method" id="toc-code_challenge_method" class="nav-link" data-scroll-target="#code_challenge_method"><code>code_challenge_method</code></a></li>
   </ul></li>
-  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">2.3</span> Token request parameters</a>
+  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">1.3</span> Token request parameters</a>
   <ul class="collapse">
   <li><a href="#audience" id="toc-audience" class="nav-link" data-scroll-target="#audience"><code>audience</code></a></li>
   <li><a href="#redirect_uri-1" id="toc-redirect_uri-1" class="nav-link" data-scroll-target="#redirect_uri-1"><code>redirect_uri</code></a></li>
@@ -2793,8 +2795,11 @@ ${n}
   <li><a href="#client_assertion-client_assertion_type" id="toc-client_assertion-client_assertion_type" class="nav-link" data-scroll-target="#client_assertion-client_assertion_type"><code>client_assertion</code> &amp; <code>client_assertion_type</code></a></li>
   <li><a href="#subject_token-subject_token_type" id="toc-subject_token-subject_token_type" class="nav-link" data-scroll-target="#subject_token-subject_token_type"><code>subject_token</code> &amp; <code>subject_token_type</code></a></li>
   <li><a href="#actor_token-actor_token_type" id="toc-actor_token-actor_token_type" class="nav-link" data-scroll-target="#actor_token-actor_token_type"><code>actor_token</code> &amp; <code>actor_token_type</code></a></li>
+  <li><a href="#requested_token_type" id="toc-requested_token_type" class="nav-link" data-scroll-target="#requested_token_type"><code>requested_token_type</code></a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#sec-mapping-to" id="toc-sec-mapping-to" class="nav-link" data-scroll-target="#sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to OAuth 2.x</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -2806,356 +2811,419 @@ ${n}
 
 
 
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
 <p><em>This section is not normative.</em></p>
 <p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the OAuth 2.x Authorization Framework. In particular, it maps parameters of the following specifications on the GPM model.</p>
 <ul>
-<li><span class="citation" data-cites="ietf:rfc6749">Hardt (<a href="#ref-ietf:rfc6749" role="doc-biblioref">2012</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc7521">B. Campbell et al. (<a href="#ref-ietf:rfc7521" role="doc-biblioref">2015</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc7523">M. Jones et al. (<a href="#ref-ietf:rfc7523" role="doc-biblioref">2015</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc7636">N. Sakimura, Ed. et al. (<a href="#ref-ietf:rfc7636" role="doc-biblioref">2015</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc8628">W. Denniss et al. (<a href="#ref-ietf:rfc8628" role="doc-biblioref">2019</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc8693">M. Jones et al. (<a href="#ref-ietf:rfc8693" role="doc-biblioref">2020</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc8707">B. Campbell et al. (<a href="#ref-ietf:rfc8707" role="doc-biblioref">2020</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc9101">N. Sakimura et al. (<a href="#ref-ietf:rfc9101" role="doc-biblioref">2021</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc9126">T. Lodderstedt et al. (<a href="#ref-ietf:rfc9126" role="doc-biblioref">2021</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc9396">T. Lodderstedt et al. (<a href="#ref-ietf:rfc9396" role="doc-biblioref">2023</a>)</span></li>
-<li><span class="citation" data-cites="ietf:clientid-metadata">Parecki and Smith (<a href="#ref-ietf:clientid-metadata" role="doc-biblioref">2026</a>)</span></li>
-<li><span class="citation" data-cites="ietf:identity-chaining">Schwenkschuster et al. (<a href="#ref-ietf:identity-chaining" role="doc-biblioref">2026</a>)</span> (draft)</li>
-<li><span class="citation" data-cites="openid:post-mode">M. Scurtescu et al. (<a href="#ref-openid:post-mode" role="doc-biblioref">2014</a>)</span></li>
-<li><span class="citation" data-cites="openid:response-types">M. Jones and B. Campbell (<a href="#ref-openid:response-types" role="doc-biblioref">2015</a>)</span></li>
+<li>RFC 6749: <em>The OAuth 2.0 Authorization Framework</em> <span class="citation" data-cites="ietf:rfc6749">[<a href="#ref-ietf:rfc6749" role="doc-biblioref">1</a>]</span></li>
+<li>RFC 7521: <em>Assertion Framework for OAuth 2.0 Client Authentication and Authorization Grants</em> <span class="citation" data-cites="ietf:rfc7521">[<a href="#ref-ietf:rfc7521" role="doc-biblioref">2</a>]</span></li>
+<li>RFC 7523: <em>JSON Web Token Profile for OAuth 2.0 Client Authentication and Authorization</em> <span class="citation" data-cites="ietf:rfc7523">[<a href="#ref-ietf:rfc7523" role="doc-biblioref">3</a>]</span></li>
+<li>RFC 7636: <em>Proof Key for Code Exchange by OAuth Public Clients</em> <span class="citation" data-cites="ietf:rfc7636">[<a href="#ref-ietf:rfc7636" role="doc-biblioref">4</a>]</span></li>
+<li>RFC 8628: <em>OAuth 2.0 Device Authorization Grant</em> <span class="citation" data-cites="ietf:rfc8628">[<a href="#ref-ietf:rfc8628" role="doc-biblioref">5</a>]</span></li>
+<li>RFC 8693: <em>OAuth 2.0 Token Exchange</em> <span class="citation" data-cites="ietf:rfc8693">[<a href="#ref-ietf:rfc8693" role="doc-biblioref">6</a>]</span></li>
+<li>RFC 8707: <em>Resource Indicators for OAuth 2.0</em> <span class="citation" data-cites="ietf:rfc8707">[<a href="#ref-ietf:rfc8707" role="doc-biblioref">7</a>]</span></li>
+<li>RFC 9101: <em>The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request</em> <span class="citation" data-cites="ietf:rfc9101">[<a href="#ref-ietf:rfc9101" role="doc-biblioref">8</a>]</span></li>
+<li>RFC 9126: <em>OAuth 2.0 Pushed Authorization Requests</em> <span class="citation" data-cites="ietf:rfc9126">[<a href="#ref-ietf:rfc9126" role="doc-biblioref">9</a>]</span></li>
+<li>RFC 9396: <em>OAuth 2.0 Rich Authorization Requests</em> <span class="citation" data-cites="ietf:rfc9396">[<a href="#ref-ietf:rfc9396" role="doc-biblioref">10</a>]</span></li>
+<li><em>OAuth Client ID Metadata Document</em> <span class="citation" data-cites="ietf:clientid-metadata">[<a href="#ref-ietf:clientid-metadata" role="doc-biblioref">11</a>]</span></li>
+<li><em>OAuth Identity and Authorization Chaining Across Domains</em> <span class="citation" data-cites="ietf:identity-chaining">[<a href="#ref-ietf:identity-chaining" role="doc-biblioref">12</a>, draft]</span></li>
+<li><em>OAuth 2.0 Form Post Response Mode</em> <span class="citation" data-cites="openid:post-mode">[<a href="#ref-openid:post-mode" role="doc-biblioref">13</a>]</span></li>
+<li><em>OAuth 2.0 Multiple Response Type Encoding Practices</em> <span class="citation" data-cites="openid:response-types">[<a href="#ref-openid:response-types" role="doc-biblioref">14</a>]</span></li>
 </ul>
-<p><!-- - @ietf:rfc8485 --> <!-- - @ietf:rfc9200 --> <!-- - @ietf:rfc9201 --> <!-- - @ietf:rfc9449 --> <!-- - @ietf:rfc9470 --> <!-- - @draft-ietf-oauth-browser-based-apps --> <!-- - @draft-ietf-oauth-first-party-apps --> <!-- - @draft-ietf-oauth-identity-assertion-authz-grant --> <!-- - @draft-li-oauth-delegated-authorization --> <!-- - @draft-zehavi-oauth-app2app-browserless --> <!-- - @openid-client-initiated-backchannel-authentication --> <!-- - @openid-connect-modrna-authentication-1_0 --> <!-- - @openid-igov-oauth2 --></p>
+<p><!-- - @ietf:rfc8485 --> <!-- - @ietf:rfc9200 --> <!-- - @ietf:rfc9201 --> <!-- - @ietf:rfc9449 --> <!-- - @ietf:rfc9470 --> <!-- - @ietf:draft-oauth-browser-based-apps --> <!-- - @ietf:draft-oauth-first-party-apps --> <!-- - @ietf:draft-oauth-identity-assertion-authz-grant --> <!-- - @ietf:draft-oauth-delegated-authorization --> <!-- - @ietf:draft-oauth-app2app-browserless --> <!-- - @openid:client-initiated-backchannel-authentication --> <!-- - @openid:connect-modrna-authentication-1_0 --> <!-- - @openid:igov-oauth2 --></p>
 <p>It also takes into account the considerations from the following specifications.</p>
 <ul>
-<li><span class="citation" data-cites="ietf:oauth21">Hardt et al. (<a href="#ref-ietf:oauth21" role="doc-biblioref">2025</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc6819">T. Lodderstedt, Ed. et al. (<a href="#ref-ietf:rfc6819" role="doc-biblioref">2013</a>)</span></li>
-<li><span class="citation" data-cites="ietf:rfc9700">Lodderstedt et al. (<a href="#ref-ietf:rfc9700" role="doc-biblioref">2025</a>)</span> (BCP 240)</li>
+<li>RFC 6819: <em>OAuth 2.0 Threat Model and Security Considerations</em> <span class="citation" data-cites="ietf:rfc6819">[<a href="#ref-ietf:rfc6819" role="doc-biblioref">15</a>]</span></li>
+<li>RFC 9700 (BCP 240): <em>Best Current Practice for OAuth 2.0 Security</em> <span class="citation" data-cites="ietf:rfc9700">[<a href="#ref-ietf:rfc9700" role="doc-biblioref">16</a>]</span></li>
+<li><em>The OAuth 2.1 Authorization Framework</em> <span class="citation" data-cites="ietf:oauth21">[<a href="#ref-ietf:oauth21" role="doc-biblioref">17</a>]</span></li>
 </ul>
-<p><!-- - @ietf:rfc8725 (BCP 225) --> <!-- - @draft-ietf-oauth-security-topics-update --> <!-- - @draft-ietf-oauth-RFC 8725bis --> <!-- - @draft-ietf-oauth-browser-based-apps --></p>
+<p><!-- - @ietf:rfc8725 (BCP 225) --> <!-- - @ietf:draft-oauth-security-topics-update --> <!-- - @ietf:draft-oauth-rfc8725bis --> <!-- - @ietf:draft-oauth-browser-based-apps --></p>
 </section>
-<section id="sec-mapping-from" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">2</span> Mapping OAuth 2.x to GPM</h2>
-<p>RFC 6749 defines the request parameters for several protocol flows and endpoints. This document specifies GPM mappings for the <strong>authorization request</strong> (<a href="#sec-map-authz" class="quarto-xref">Section 2.2</a>) and the <strong>token request</strong> (<a href="#sec-map-token" class="quarto-xref">Section 2.3</a>). Parameters that can occur in both kinds of requests are addressed first (<a href="#sec-map-common" class="quarto-xref">Section 2.1</a>).</p>
-<section id="sec-map-common" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="sec-map-common"><span class="header-section-number">2.1</span> Common request parameters</h3>
+<section id="sec-mapping-from" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">1</span> Mapping OAuth 2.x to GPM</h2>
+<p>#ERROR: Invalid CSL Field#. (RFC 6749) <span class="citation" data-cites="ietf:rfc6749">[<a href="#ref-ietf:rfc6749" role="doc-biblioref">1</a>]</span> defines the request parameters for several protocol flows and endpoints. This document specifies GPM mappings for the <strong>authorization request</strong> (<a href="#sec-map-authz" class="quarto-xref">Section 1.2</a>) and the <strong>token request</strong> (<a href="#sec-map-token" class="quarto-xref">Section 1.3</a>). Parameters that can occur in both kinds of requests are addressed first (<a href="#sec-map-common" class="quarto-xref">Section 1.1</a>).</p>
+<section id="sec-map-common" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="sec-map-common"><span class="header-section-number">1.1</span> Common request parameters</h3>
 <p>The following parameters can occur in the authorization request as well as in the token request, depending on the OAuth 2.x protocol flow.</p>
 <p>All OAuth 2.x request map to a single Policy, which MUST only contain <code>authorization</code> Rules.</p>
 <section id="scope" class="level4">
 <h4 class="anchored" data-anchor-id="scope"><code>scope</code></h4>
-<p>The <code>scope</code> property is defined in RFC 6749 as <em>optional</em>, but required by several OAuth 2.0 extensions. Its value is a <em>space-delimited list of case-sensitive strings</em>, representing a set of scopes (defined by the authorization server), which outline the type of access the request is concerned with. <!-- \[It] must not include any scope not originally granted by the resource owner, and if omitted is treated as equal to the scope originally granted by the resource owner. --></p>
+<p>The <code>scope</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>optional</em>, but required by several OAuth 2.0 extensions. Its value is a <em>space-delimited list of case-sensitive strings</em>, representing a set of scopes (defined by the authorization server), which outline the type of access the request is concerned with. <!-- \[It] must not include any scope not originally granted by the resource owner, and if omitted is treated as equal to the scope originally granted by the resource owner. --></p>
 <p><strong>Mapping</strong>:</p>
 <p>If an OAuth 2.x request contains the <code>scope</code> property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed scope, such that</p>
 <ul>
 <li><p>the <em>mode</em> of the rule is <code>authorization</code>;</p></li>
-<li><p>the <em>class</em> of the rule&#39;s operation is set to <code>urn:example:gpm:ops:oauth_legacy</code>;</p></li>
-<li><p>the <em>action</em> of the rule&#39;s operation is set to the value of the <code>scope</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p></li>
+<li><p>the <em>class</em> of the rule’s operation is set to <code>urn:example:gpm:ops:oauth_legacy</code>;</p></li>
+<li><p>the <em>action</em> of the rule’s operation is set to the value of the <code>scope</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p></li>
 </ul>
 </section>
 <section id="resource" class="level4">
 <h4 class="anchored" data-anchor-id="resource"><code>resource</code></h4>
-<p>The <code>resource</code> property is defined in RFC 8707 (<em>Resource Indicators for OAuth 2.0</em>) as <em>optional</em>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Its value is an <em>absolute URI</em> or an <em>array of absolute URIs</em> (when the property occurs multiple times), representing the identity of the &quot;target&quot; service or resource the request is concerned with. <!-- URI of authorization server for trust domain B --></p>
+<p>The <code>resource</code> property is defined in <span class="citation" data-cites="ietf:rfc8707"><a href="#ref-ietf:rfc8707" role="doc-biblioref">RFC 8707</a></span> as <em>optional</em>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Its value is an <em>absolute URI</em> or an <em>array of absolute URIs</em> (when the property occurs multiple times), representing the identity of the “target” service or resource the request is concerned with. <!-- URI of authorization server for trust domain B --></p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OAuth 2.x request contains the <code>resource</code> property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed scope, such that the <em>provider</em> of the rule&#39;s <em>operation</em> is an object with as <em>location</em> the value of the <code>resource</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</p>
+<p>If an OAuth 2.x request contains the <code>resource</code> property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed scope, such that the <em>provider</em> of the rule’s <em>operation</em> is an object with as <em>location</em> the value of the <code>resource</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</p>
 </section>
 <section id="authorization_details" class="level4">
 <h4 class="anchored" data-anchor-id="authorization_details"><code>authorization_details</code></h4>
-<p>The <code>authorization_details</code> property is defined in RFC 9396 (<em>Rich Authorization Requests</em>) as <em>optional</em>. Its value is an <em>array of objects</em>, each of which represents an independent set of authorization requirements the request is concerned with. RFC 9396 lists a minimal, extendable set of fields each object in the array can contain.</p>
+<p>The <code>authorization_details</code> property is defined in <span class="citation" data-cites="ietf:rfc9396"><a href="#ref-ietf:rfc9396" role="doc-biblioref">RFC 9396</a></span> as <em>optional</em>. Its value is an <em>array of objects</em>, each of which represents an independent set of authorization requirements the request is concerned with. <span class="citation" data-cites="ietf:rfc9396"><a href="#ref-ietf:rfc9396" role="doc-biblioref">RFC 9396</a></span> lists a minimal, extendable set of fields each object in the array can contain.</p>
 <ul>
-<li><p>The <code>type</code> field, required by RFC 9396, has as value a <em>unique string</em>, which determines the kind of requirements the object can contain. <!-- The value is unique for the described API in the context of the AS ... An `authorization_details` array MAY contain multiple entries of the same type. --></p></li>
-<li><p>The optional <code>actions</code> field has as value an <em>array of strings</em>, representing the &quot;kinds of actions&quot; this authorization requirement is concerned with.</p></li>
-<li><p>The optional <code>privileges</code> field has as value an <em>array of strings</em>, representing the &quot;levels of privilege&quot; this authorization requirement is concerned with.</p></li>
-<li><p>The optional <code>datatypes</code> field has as value an <em>array of strings</em>, representing the &quot;kinds of data&quot; this authorization requirement is concerned with.</p></li>
-<li><p>The optional <code>identifier</code> field has as value a <em>unique string</em>, &quot;identifying&quot; a specific resource in the context of this authorization requirement.</p></li>
-<li><p>The optional <code>locations</code> field has as value an <em>array of strings</em>, representing the &quot;location&quot; of the resource this authorization requirement is concerned with, typically the URI of the RS.</p></li>
+<li><p>The <code>type</code> field, required by <span class="citation" data-cites="ietf:rfc9396"><a href="#ref-ietf:rfc9396" role="doc-biblioref">RFC 9396</a></span>, has as value a <em>unique string</em>, which determines the kind of requirements the object can contain for the described API in the context of the AS. Multiple entries of the same type are allowed.</p></li>
+<li><p>The optional <code>actions</code> field has as value an <em>array of strings</em>, representing the “kinds of actions” this authorization requirement is concerned with.</p></li>
+<li><p>The optional <code>privileges</code> field has as value an <em>array of strings</em>, representing the “levels of privilege” this authorization requirement is concerned with.</p></li>
+<li><p>The optional <code>datatypes</code> field has as value an <em>array of strings</em>, representing the “kinds of data” this authorization requirement is concerned with.</p></li>
+<li><p>The optional <code>identifier</code> field has as value a <em>unique string</em>, “identifying” a specific resource in the context of this authorization requirement.</p></li>
+<li><p>The optional <code>locations</code> field has as value an <em>array of strings</em>, representing the “location” of the resource this authorization requirement is concerned with, typically the URI of the RS.</p></li>
 </ul>
 <p>A single authorization details object represents the authorization requirements for each combination of values from its fields, i.e., for each entry in their product set.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OAuth 2.x request contains the <code>authorization_details</code> property, then for each authorization details object, the mapping MUST contain a single rule per entry in the product set of that object&#39;s parameters, such that</p>
+<p>If an OAuth 2.x request contains the <code>authorization_details</code> property, then for each authorization details object, the mapping MUST contain a single rule per entry in the product set of that object’s parameters, such that</p>
 <ul>
 <li><p>the <em>mode</em> of the rule is <code>authorization</code>;</p></li>
-<li><p>the <em>class</em> of the rule&#39;s <em>operation</em> is the value of the entry&#39;s <code>type</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
-<li><p>the <em>action</em> of the rule&#39;s <em>operation</em> is an object with</p>
+<li><p>the <em>class</em> of the rule’s <em>operation</em> is the value of the entry’s <code>type</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
+<li><p>the <em>action</em> of the rule’s <em>operation</em> is an object with</p>
 <ul>
-<li><p>the value of the entry&#39;s <code>privileges</code> property -- if any -- as <em>class</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
-<li><p>the value of the entry&#39;s <code>actions</code> property -- if any -- as <em>id</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
+<li><p>the value of the entry’s <code>privileges</code> property – if any – as <em>class</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
+<li><p>the value of the entry’s <code>actions</code> property – if any – as <em>id</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
 </ul></li>
-<li><p>the <em>target</em> of the rule&#39;s <em>operation</em> is an object with</p>
+<li><p>the <em>target</em> of the rule’s <em>operation</em> is an object with</p>
 <ul>
-<li><p>the value of the entry&#39;s <code>datatypes</code> property -- if any -- as <em>class</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI,</p></li>
-<li><p>the value of the entry&#39;s <code>identifier</code> property -- if any -- as <em>id</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
+<li><p>the value of the entry’s <code>datatypes</code> property – if any – as <em>class</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI,</p></li>
+<li><p>the value of the entry’s <code>identifier</code> property – if any – as <em>id</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
 </ul></li>
-<li><p>the <em>provider</em> of the rule&#39;s <em>operation</em> is an object with</p>
+<li><p>the <em>provider</em> of the rule’s <em>operation</em> is an object with</p>
 <ul>
-<li>the value of the entry&#39;s <code>locations</code> property -- if any -- as <em>identifier</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</li>
+<li>the value of the entry’s <code>locations</code> property – if any – as <em>identifier</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</li>
 </ul></li>
 </ul>
 </section>
 <section id="client_id" class="level4">
 <h4 class="anchored" data-anchor-id="client_id"><code>client_id</code></h4>
-<p>The <code>client_id</code> property is defined in RFC 6749 as <em>required</em> -- at least as far as the client identification mechanism needs it.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Its value is a <em>unique string</em>,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> which functions as an opaque handle that identifies the client within the context of the AS. Typically, it is issued by the latter, and bound to the registered information of provided by the former.</p>
+<p>The <code>client_id</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em> – at least as far as the client identification mechanism needs it.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Its value is a <em>unique string</em>,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> which functions as an opaque handle that identifies the client within the context of the AS. Typically, it is issued by the latter, and bound to the registered information of provided by the former.</p>
 <p><strong>Mapping</strong>:</p>
 <p>If an OAuth 2.x request contains the <code>client_id</code> property, the <em>negotiation client</em> in its mapping MUST be an object with the value of the <code>client_id</code> property as <em>identifier</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
 </section>
 </section>
-<section id="sec-map-authz" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="sec-map-authz"><span class="header-section-number">2.2</span> Authorization request parameters</h3>
-<p>The following additional parameters can occur in OAuth 2.x <strong>authorization requests</strong>. They MUST be processed together with the mappings defined in (<a href="#sec-map-common" class="quarto-xref">Section 2.1</a>), resulting in a single Policy containing only <code>authorization</code> Rules.</p>
-<p>With the introduction of RFC 9101 (<em>OAuth 2.0 JWT-Secured Authorization Request</em>) and RFC 9126 (<em>OAuth 2.0 Pushed Authorization Request</em>), authorization request parameters can also be defined in a <em>Request Object</em>, transferred either as a JWT value in the <code>request</code> property, or as an absolute URI reference to a JSON document in the <code>request_uri</code> property. To process an OAuth 2.x request in which either of these properties is present, the request parameters MUST be taken from Request Object in question.</p>
+<section id="sec-map-authz" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="sec-map-authz"><span class="header-section-number">1.2</span> Authorization request parameters</h3>
+<p>The following additional parameters can occur in OAuth 2.x <strong>authorization requests</strong>. They MUST be processed together with the mappings defined in (<a href="#sec-map-common" class="quarto-xref">Section 1.1</a>), resulting in a single Policy containing only <code>authorization</code> Rules.</p>
+<p>With the introduction of <span class="citation" data-cites="ietf:rfc9101"><a href="#ref-ietf:rfc9101" role="doc-biblioref">RFC 9101</a></span> and <span class="citation" data-cites="ietf:rfc9126"><a href="#ref-ietf:rfc9126" role="doc-biblioref">RFC 9126</a></span>, authorization request parameters can also be defined in a <em>Request Object</em>, transferred either as a JWT value in the <code>request</code> property, or as an absolute URI reference to a JSON document in the <code>request_uri</code> property. To process an OAuth 2.x request in which either of these properties is present, the request parameters MUST be taken from Request Object in question.</p>
 <section id="response_type" class="level4">
 <h4 class="anchored" data-anchor-id="response_type"><code>response_type</code></h4>
-<p>The <code>response_type</code> property is defined by RFC 6749 as <em>required</em>. Its value is a string containing a <em>space-delimited sequence of labels</em>, which represent the protocol flows the client wants to use, and determine further parameters for the interaction.</p>
+<p>The <code>response_type</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em>. Its value is a string containing a <em>space-delimited sequence of labels</em>, which represent the protocol flows the client wants to use, and determine further parameters for the interaction.</p>
 <p><strong>Mapping</strong>:</p>
-<p>The OAuth 2.x profile for GPM currently does not provide a mapping for the <code>response_type</code> property. Only the authorization code flow, with the value <code>code</code>, is supported, since the other flows (implicit and hybrid) are inherently insecure (cf. BCP 240 / RFC 9700, and draft-ietf-oauth-v2-1).</p>
+<p>The OAuth 2.x profile for GPM currently does not provide a mapping for the <code>response_type</code> property. Only the authorization code flow, with the value <code>code</code>, is supported, since the other flows (implicit and hybrid) are inherently insecure (cf. <span class="citation" data-cites="ietf:rfc9700"><a href="#ref-ietf:rfc9700" role="doc-biblioref">RFC 9700 (BCP 240)</a></span>, and draft-ietf-oauth-v2-1).</p>
 </section>
 <section id="response_mode" class="level4">
 <h4 class="anchored" data-anchor-id="response_mode"><code>response_mode</code></h4>
-<p>The <code>response_mode</code> property is defined in OpenID&#39;s <em>OAuth 2.0 Multiple Response Type Encoding Practices</em>, as <em>optional</em>. Its value is a string, indicating how the AS should return parameters to the client in response to authorization request.</p>
-<p>The specification defines two initial values: <code>fragment</code>, and <code>query</code>, indicating whether the response parameters should be appended to the <code>redirect_uri</code> as an URI fragment or as URI query parameters -- the latter being the default for the authorization code flow. Additionally, oauth-v2-form-post-response-mode-1_0 defines a third value: <code>form_post</code>, indicating that the response parameters are to be sent as the <code>application/x-www-form-urlencoded</code> body of a HTTP <code>POST</code> operation.</p>
+<p>The <code>response_mode</code> property is defined in OpenID’s <em>OAuth 2.0 Multiple Response Type Encoding Practices</em>, as <em>optional</em>. Its value is a string, indicating how the AS should return parameters to the client in response to authorization request.</p>
+<p>The specification defines two initial values: <code>fragment</code>, and <code>query</code>, indicating whether the response parameters should be appended to the <code>redirect_uri</code> as an URI fragment or as URI query parameters – the latter being the default for the authorization code flow. Additionally, oauth-v2-form-post-response-mode-1_0 defines a third value: <code>form_post</code>, indicating that the response parameters are to be sent as the <code>application/x-www-form-urlencoded</code> body of a HTTP <code>POST</code> operation.</p>
 <p><strong>Mapping</strong>:</p>
 <p>The <em>negotiate</em> object in the mapping of an OAuth 2.x authorization request MUST contain the value of the <code>response_mode</code> property as <em>notification method</em>, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p>
 </section>
 <section id="redirect_uri" class="level4">
 <h4 class="anchored" data-anchor-id="redirect_uri"><code>redirect_uri</code></h4>
-<p>The <code>redirect_uri</code> property is defined by RFC 6749 as <em>required</em>, unless the client is registered with exactly one redirect URI. Its value is a string, namely one of the (absolute) URIs -- previously established with the AS -- to which the AS will redirect the user-agent when the interaction is finished.</p>
+<p>The <code>redirect_uri</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em>, unless the client is registered with exactly one redirect URI. Its value is a string, namely one of the (absolute) URIs – previously established with the AS – to which the AS will redirect the user-agent when the interaction is finished.</p>
 <p><strong>Mapping</strong>:</p>
 <ul>
 <li><p>The <em>negotiate</em> object in the mapping of an OAuth 2.x authorization request MUST contain the value of the <code>redirect_uri</code> property as <em>notification uri</em>.</p></li>
-<li><p>If the request does <strong>not</strong> contain the <code>code_challenge</code> property, the <em>negotiate</em> object in the request&#39;s mapping MUST contain the value of the <code>redirect_uri</code> property as <em>challenge</em>, and have the value <code>plain</code> as <em>hash algorithm</em>.</p></li>
+<li><p>If the request does <strong>not</strong> contain the <code>code_challenge</code> property, the <em>negotiate</em> object in the request’s mapping MUST contain the value of the <code>redirect_uri</code> property as <em>challenge</em>, and have the value <code>plain</code> as <em>hash algorithm</em>.</p></li>
 </ul>
 </section>
 <section id="state" class="level4">
 <h4 class="anchored" data-anchor-id="state"><code>state</code></h4>
-<p>The <code>state</code> property is defined in RFC 6749 as <em>recommended</em>. Its value is a string, which functions as an opaque nonce, provided by the client and returned by the AS to maintain a link between request and callback.</p>
+<p>The <code>state</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>recommended</em>. Its value is a string, which functions as an opaque nonce, provided by the client and returned by the AS to maintain a link between request and callback.</p>
 <p><strong>Mapping</strong>:</p>
 <p>The <em>negotiate</em> object in the mapping of an OAuth 2.x authorization request MUST contain the value of the <code>state</code> property as <em>nonce</em>.</p>
 </section>
 <section id="code_challenge" class="level4">
 <h4 class="anchored" data-anchor-id="code_challenge"><code>code_challenge</code></h4>
-<p>The <code>code_challenge</code> property is defined in RFC 7636 as <em>required</em>, and is taken up by RFC 9700 (BCP 240) as <em>required</em> for public clients and <em>recommended</em> for private clients, if the <code>grant_type</code> is <code>authorization_code</code>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Its value is a string, namely the PKCE code challenge derived from the code verifier.</p>
+<p>The <code>code_challenge</code> property is defined in <span class="citation" data-cites="ietf:rfc7636"><a href="#ref-ietf:rfc7636" role="doc-biblioref">RFC 7636</a></span> as <em>required</em>, and is taken up by <span class="citation" data-cites="ietf:rfc9700"><a href="#ref-ietf:rfc9700" role="doc-biblioref">RFC 9700 (BCP 240)</a></span> as <em>required</em> for public clients and <em>recommended</em> for private clients, if the <code>grant_type</code> is <code>authorization_code</code>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Its value is a string, namely the PKCE code challenge derived from the code verifier.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OAuth 2.x authorization request contains the <code>code_challenge</code> property, the <em>negotiate</em> object in the request&#39;s mapping MUST contain the property&#39;s value as <em>challenge</em>.</p>
+<p>If an OAuth 2.x authorization request contains the <code>code_challenge</code> property, the <em>negotiate</em> object in the request’s mapping MUST contain the property’s value as <em>challenge</em>.</p>
 </section>
 <section id="code_challenge_method" class="level4">
 <h4 class="anchored" data-anchor-id="code_challenge_method"><code>code_challenge_method</code></h4>
-<p>The <code>code_challenge_method</code> property is defined in RFC 7636 as <em>recommended</em>, and is taken up by RFC 9700 (BCP 240) as <em>recommended</em> if the <code>grant_type</code> is <code>authorization_code</code>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Its value is a string, indicating the PKCE code verifier transformation method.</p>
-<p>RFC 7636 defines two such methods, i.e., <code>S256</code> and <code>plain</code>, and specifies that the property defaults to <code>plain</code> if not present in the request.</p>
+<p>The <code>code_challenge_method</code> property is defined in <span class="citation" data-cites="ietf:rfc7636"><a href="#ref-ietf:rfc7636" role="doc-biblioref">RFC 7636</a></span> as <em>recommended</em>, and is taken up by <span class="citation" data-cites="ietf:rfc9700"><a href="#ref-ietf:rfc9700" role="doc-biblioref">RFC 9700 (BCP 240)</a></span> as <em>recommended</em> if the <code>grant_type</code> is <code>authorization_code</code>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Its value is a string, indicating the PKCE code verifier transformation method.</p>
+<p><span class="citation" data-cites="ietf:rfc7636"><a href="#ref-ietf:rfc7636" role="doc-biblioref">RFC 7636</a></span> defines two such methods, i.e., <code>S256</code> and <code>plain</code>, and specifies that the property defaults to <code>plain</code> if not present in the request.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OAuth 2.x authorization request contains the <code>code_challenge_method</code> property, the <em>negotiate</em> object in the request&#39;s mapping MUST contain the property&#39;s value as <em>hash algorithm</em>.</p>
+<p>If an OAuth 2.x authorization request contains the <code>code_challenge_method</code> property, the <em>negotiate</em> object in the request’s mapping MUST contain the property’s value as <em>hash algorithm</em>.</p>
 <!--
 #### `requested_expiry`
 
-The `requested_expiry` property is defined in RFC 8693 as *optional*. Its value is a positive integer, indicating the client's preferred `expires_in` value for the `auth_req_id` the server will return, which might influence the lifetime of the authentication request to improve user experience.
+The `requested_expiry` property is defined in\ [@ietf:rfc8693]{.number} as *optional*. Its value is a positive integer, indicating the client's preferred `expires_in` value for the `auth_req_id` the server will return, which might influence the lifetime of the authentication request to improve user experience.
 
 **Mapping**:
 
-If an OAuth 2.x authorization request contains the `requested_expiry` property, ... -->
+If an OAuth 2.x authorization request contains the `requested_expiry` property -->
 <!--
-`dpop_jkt` (RFC 7636; RFC 9449)
-: RECOMMENDED. The JWK Thumbprint of the proof-of-possession public key using the SHA-256 hash function, which is the same value as used for the `jkt` confirmation method \[i.e., `cnf` in the access token] ... binding the authorization code issued to the client's proof-of-possession key \[in order to] enable end-to-end binding of the entire authorization flow.
+`dpop_jkt` ([@ietf:rfc7636]{.number}; [@ietf:rfc9449]{.number})
+: RECOMMENDED. The JWK Thumbprint of the proof-of-possession public key using the SHA-256 hash function, which is the same value as used for the `jkt` confirmation method \[i.e., `cnf` in the access token] \dots binding the authorization code issued to the client's proof-of-possession key \[in order to] enable end-to-end binding of the entire authorization flow.
 
-`vtr` (RFC 8485)
+`vtr` ([@ietf:rfc8485]{.number})
 : OPTIONAL. A partial set of acceptable Vector of Trust values. The value of this field is a JSON array of strings, each string identifying an acceptable set of vector components. The component values within each vector are AND-ed together while the separate vectors are OR-ed together. Vector request values may omit components, indicating that any value is acceptable for that component category, including omission of that component in the response vector.
 
-`acr_values` (OIDC; RFC 9470; @openid-igov-oauth2; @openid-client-initiated-backchannel-authentication; @openid-connect-modrna-authentication-1_0)
-: OPTIONAL \[REQUIRED by @openid-igov-oauth2; @openid-client-initiated-backchannel-authentication; @openid-connect-modrna-authentication-1_0]. Requested Authentication Context Class Reference values. Space-separated string that specifies the `acr` values that the Authorization Server is being requested to use for processing this Authentication Request, with the values appearing in order of preference. The Authentication Context Class satisfied by the authentication performed is returned as the `acr` Claim Value ... The `acr` Claim is requested as a Voluntary Claim by this parameter. (RFC 9470: The authentication context conveys information about how authentication takes place (e.g., what authentication method(s) or assurance level to meet).)
+`acr_values` (OIDC; [@ietf:rfc9470]{.number}; @openid:igov-oauth2; @openid:client-initiated-backchannel-authentication; @openid:connect-modrna-authentication-1_0)
+: OPTIONAL \[REQUIRED by @openid:igov-oauth2; @openid:client-initiated-backchannel-authentication; @openid:connect-modrna-authentication-1_0]. Requested Authentication Context Class Reference values. Space-separated string that specifies the `acr` values that the Authorization Server is being requested to use for processing this Authentication Request, with the values appearing in order of preference. The Authentication Context Class satisfied by the authentication performed is returned as the `acr` Claim Value \dots The `acr` Claim is requested as a Voluntary Claim by this parameter. ([@ietf:rfc9470]{.number}: The authentication context conveys information about how authentication takes place (e.g., what authentication method(s) or assurance level to meet).)
 
-`max_age` (OIDC; RFC 9470; @openid-igov-oauth2)
+`max_age` (OIDC; [@ietf:rfc9470]{.number}; @openid:igov-oauth2)
 `max_auth_age` (sOpenID PAPE)
-: OPTIONAL. Maximum Authentication Age. Specifies the allowable elapsed time in seconds since the last time the End-User was actively authenticated by the OP. If the elapsed time is greater than this value, the OP MUST attempt to actively re-authenticate the End-User ... When `max_age` is used, the ID Token returned must include an `auth_time` Claim Value. Note that `max_age=0` is equivalent to `prompt=login`. (RFC 9470: This value indicates the allowable elapsed time in seconds since the last active authentication event associated with the access token. An active authentication event entails a user interacting with the authorization server in response to an authentication prompt.)
+: OPTIONAL. Maximum Authentication Age. Specifies the allowable elapsed time in seconds since the last time the End-User was actively authenticated by the OP. If the elapsed time is greater than this value, the OP MUST attempt to actively re-authenticate the End-User \dots When `max_age` is used, the ID Token returned must include an `auth_time` Claim Value. Note that `max_age=0` is equivalent to `prompt=login`. ([@ietf:rfc9470]{.number}: This value indicates the allowable elapsed time in seconds since the last active authentication event associated with the access token. An active authentication event entails a user interacting with the authorization server in response to an authentication prompt.)
 
-`auth_session` (@draft-ietf-oauth-first-party-apps)
-: OPTIONAL. \[A dynamic, opaque, client-bound value] the authorization server issues in order to be able to associate subsequent requests from the same client ... \[and] which the client is expected to include on any subsequent requests to the authorization challenge endpoint ... \[The client] must store \[it] beyond the issuance of the authorization code to be able to use it in future requests ... Including the `auth_session` parameter in the token response enables flows such as step-up authentication, so that the authorization server can restore the context of a previous session and prompt only for the needed step-up factors.
+`auth_session` (@ietf:draft-oauth-first-party-apps)
+: OPTIONAL. \[A dynamic, opaque, client-bound value] the authorization server issues in order to be able to associate subsequent requests from the same client \dots \[and] which the client is expected to include on any subsequent requests to the authorization challenge endpoint \dots \[The client] must store \[it] beyond the issuance of the authorization code to be able to use it in future requests \dots Including the `auth_session` parameter in the token response enables flows such as step-up authentication, so that the authorization server can restore the context of a previous session and prompt only for the needed step-up factors.
 
-??? `delegation` (@draft-li-oauth-delegated-authorization)
-: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
+??? `delegation` (@ietf:draft-oauth-delegated-authorization)
+: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter \dots to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
 -->
 </section>
 </section>
-<section id="sec-map-token" class="level3" data-number="2.3">
-<h3 data-number="2.3" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">2.3</span> Token request parameters</h3>
-<p>The following additional parameters can occur in OAuth 2.x <strong>token requests</strong>. They MUST be processed together with the mappings defined in (<a href="#sec-map-common" class="quarto-xref">Section 2.1</a>), resulting in a single Policy containing only <code>authorization</code> Rules.</p>
+<section id="sec-map-token" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">1.3</span> Token request parameters</h3>
+<p>The following additional parameters can occur in OAuth 2.x <strong>token requests</strong>. They MUST be processed together with the mappings defined in (<a href="#sec-map-common" class="quarto-xref">Section 1.1</a>), resulting in a single Policy containing only <code>authorization</code> Rules.</p>
 <section id="audience" class="level4">
 <h4 class="anchored" data-anchor-id="audience"><code>audience</code></h4>
-<p>The <code>audience</code> property is defined in RFC 8693 (<em>OAuth 2.0 Token Exchange</em>) as recommended.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Its value is a (case-sensitive?) <em>strings</em> or an <em>array</em> of such strings, representing the target service(s) intended to process the requested action.</p>
+<p>The <code>audience</code> property is defined in <span class="citation" data-cites="ietf:rfc8693"><a href="#ref-ietf:rfc8693" role="doc-biblioref">RFC 8693</a></span> as recommended.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Its value is a (case-sensitive?) <em>strings</em> or an <em>array</em> of such strings, representing the target service(s) intended to process the requested action.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OAuth 2.x request contains the <code>audience</code> property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed audience, such that the <em>provider</em> of the rule&#39;s <em>operation</em> is an object with as <em>id</em> the value of the <code>audience</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</p>
+<p>If an OAuth 2.x request contains the <code>audience</code> property, then for each combination of other rule parameters, the mapping MUST contain one rule per listed audience, such that the <em>provider</em> of the rule’s <em>operation</em> is an object with as <em>id</em> the value of the <code>audience</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</p>
 </section>
 <section id="redirect_uri-1" class="level4">
 <h4 class="anchored" data-anchor-id="redirect_uri-1"><code>redirect_uri</code></h4>
-<p>The <code>redirect_uri</code> property is defined in RFC 6749 as <em>required</em> if the <code>grant_type</code> is <code>authorization_code</code> and the same property was also present in the authorization request.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Its value is a string that is identical to the value of the same parameter in the authorization request.</p>
+<p>The <code>redirect_uri</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em> if the <code>grant_type</code> is <code>authorization_code</code> and the same property was also present in the authorization request.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Its value is a string that is identical to the value of the same parameter in the authorization request.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OAuth 2.x token request does <strong>not</strong> contain the <code>code_verifier</code> property, the <em>negotiate</em> object in the request&#39;s mapping MUST contain the value of the <code>redirect_uri</code> as <em>verifer</em>.</p>
+<p>If an OAuth 2.x token request does <strong>not</strong> contain the <code>code_verifier</code> property, the <em>negotiate</em> object in the request’s mapping MUST contain the value of the <code>redirect_uri</code> as <em>verifer</em>.</p>
 </section>
 <section id="code_verifier" class="level4">
 <h4 class="anchored" data-anchor-id="code_verifier"><code>code_verifier</code></h4>
-<p>The <code>code_verifier</code> property is defined in RFC 7636 as <em>required</em>, and is taken up by RFC 9700 (BCP 240) as <em>required</em> for public clients and <em>recommended</em> for private clients, if the <code>grant_type</code> is <code>authorization_code</code>.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> Its value is a string, namely the original PKCE code verfiier.</p>
+<p>The <code>code_verifier</code> property is defined in <span class="citation" data-cites="ietf:rfc7636"><a href="#ref-ietf:rfc7636" role="doc-biblioref">RFC 7636</a></span> as <em>required</em>, and is taken up by <span class="citation" data-cites="ietf:rfc9700"><a href="#ref-ietf:rfc9700" role="doc-biblioref">RFC 9700 (BCP 240)</a></span> as <em>required</em> for public clients and <em>recommended</em> for private clients, if the <code>grant_type</code> is <code>authorization_code</code>.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> Its value is a string, namely the original PKCE code verfiier.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an OAuth 2.x token request contains the <code>code_verifier</code> property, the <em>negotiate</em> object in the request&#39;s mapping MUST contain the property&#39;s value as <em>verifer</em>.</p>
+<p>If an OAuth 2.x token request contains the <code>code_verifier</code> property, the <em>negotiate</em> object in the request’s mapping MUST contain the property’s value as <em>verifer</em>.</p>
 </section>
 <section id="grant_type" class="level4">
 <h4 class="anchored" data-anchor-id="grant_type"><code>grant_type</code></h4>
-<p>The <code>grant_type</code> property is defined in RFC 6749 as <em>required</em>.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Its value is a string, representing the type of authorization grant the client provides in this request, which determines further requirements the request needs to conform to.</p>
+<p>The <code>grant_type</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em>.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Its value is a string, representing the type of authorization grant the client provides in this request, which determines further requirements the request needs to conform to.</p>
 <p><strong>Mapping</strong>:</p>
-<p>The authorization grant provided in an OAuth 2.x request MUST be mapped to an <em>assertion</em> about the <em>negotiation client</em>, the <em>class</em> of which MUST be the value of the request&#39;s <code>grant_type</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</p>
+<p>The authorization grant provided in an OAuth 2.x request MUST be mapped to an <em>assertion</em> about the <em>negotiation client</em>, the <em>class</em> of which MUST be the value of the request’s <code>grant_type</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if it is not a valid IRI.</p>
 <section id="code" class="level5">
 <h5 class="anchored" data-anchor-id="code"><code>code</code></h5>
-<p>The <code>code</code> property is defined in RFC 6749 as <em>required</em> if the <code>grant_type</code> is <code>authorization_code</code>. Its value is a string, namely the authorization code the client has received from the AS in response to a successful authorization request.</p>
+<p>The <code>code</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em> if the <code>grant_type</code> is <code>authorization_code</code>. Its value is a string, namely the authorization code the client has received from the AS in response to a successful authorization request.</p>
 <p><strong>Mapping</strong>:</p>
-<p>For OAuth 2.x requests with <code>authorization_code</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>code</code> provided by the request.</p>
+<p>For OAuth 2.x requests with <code>authorization_code</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>code</code> provided by the request.</p>
 </section>
 <section id="refresh_token" class="level5">
 <h5 class="anchored" data-anchor-id="refresh_token"><code>refresh_token</code></h5>
-<p>The <code>refresh_token</code> property is defined in RFC 6749 as <em>required</em> if the <code>grant_type</code> is <code>refresh_token</code>. Its value is a string, namely the latest refresh token the client has received from the AS in response to a successful token request.</p>
+<p>The <code>refresh_token</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em> if the <code>grant_type</code> is <code>refresh_token</code>. Its value is a string, namely the latest refresh token the client has received from the AS in response to a successful token request.</p>
 <p><strong>Mapping</strong>:</p>
-<p>For OAuth 2.x requests with <code>refresh_token</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>refresh_token</code> provided by the request.</p>
+<p>For OAuth 2.x requests with <code>refresh_token</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>refresh_token</code> provided by the request.</p>
 </section>
 <section id="client_secret" class="level5">
 <h5 class="anchored" data-anchor-id="client_secret"><code>client_secret</code></h5>
-<p>The <code>client_secret</code> property is defined in RFC 6749 as <em>required</em> if the <code>grant_type</code> is <code>client_credentials</code>. Its value is a secret string, which the client provides as a password to authenticate itself with.</p>
+<p>The <code>client_secret</code> property is defined in <span class="citation" data-cites="ietf:rfc6749"><a href="#ref-ietf:rfc6749" role="doc-biblioref">RFC 6749</a></span> as <em>required</em> if the <code>grant_type</code> is <code>client_credentials</code>. Its value is a secret string, which the client provides as a password to authenticate itself with.</p>
 <p><strong>Mapping</strong>:</p>
-<p>For OAuth 2.x requests with <code>client_credentials</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>client_secret</code> provided by the request.</p>
+<p>For OAuth 2.x requests with <code>client_credentials</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>client_secret</code> provided by the request.</p>
 </section>
 <section id="device_code" class="level5">
 <h5 class="anchored" data-anchor-id="device_code"><code>device_code</code></h5>
-<p>The <code>device_code</code> property is defined in RFC 8628 as <em>required</em>, with the <code>grant_type</code> being <code>device_code</code>. Its value is a secret string, which the client provides as a <em>device verification code</em>, received during the device authorization flow.</p>
+<p>The <code>device_code</code> property is defined in <span class="citation" data-cites="ietf:rfc8628"><a href="#ref-ietf:rfc8628" role="doc-biblioref">RFC 8628</a></span> as <em>required</em>, with the <code>grant_type</code> being <code>device_code</code>. Its value is a secret string, which the client provides as a <em>device verification code</em>, received during the device authorization flow.</p>
 <p><strong>Mapping</strong>:</p>
-<p>For OAuth 2.x requests with <code>device_code</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>device_code</code> provided by the request.</p>
+<p>For OAuth 2.x requests with <code>device_code</code> as <code>grant_type</code>, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>device_code</code> provided by the request.</p>
 </section>
 <section id="assertion" class="level5">
 <h5 class="anchored" data-anchor-id="assertion"><code>assertion</code></h5>
-<p>The <code>assertion</code> property is defined in RFC 7521 as <em>required</em> when using assertions as authorization grants, with the <code>grant_type</code> property indicating its serialization. Its value is the assertion provided as authorization grant, in the indicated serialization. In particular, in RFC 7523, the <code>grant_type</code> needs to be <code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>, with the assertion being a JSON Web Token (JWT).</p>
+<p>The <code>assertion</code> property is defined in <span class="citation" data-cites="ietf:rfc7521"><a href="#ref-ietf:rfc7521" role="doc-biblioref">RFC 7521</a></span> as <em>required</em> when using assertions as authorization grants, with the <code>grant_type</code> property indicating its serialization. Its value is the assertion provided as authorization grant, in the indicated serialization. In particular, in <span class="citation" data-cites="ietf:rfc7523"><a href="#ref-ietf:rfc7523" role="doc-biblioref">RFC 7523</a></span>, the <code>grant_type</code> needs to be <code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>, with the assertion being a JSON Web Token (JWT).</p>
 <p><strong>Mapping</strong>:</p>
-<p>For OAuth 2.x requests containing an <code>assertion</code> property, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>assertion</code> provided by the request.</p>
+<p>For OAuth 2.x requests containing an <code>assertion</code> property, the <em>assertion</em> of the <em>negotiation client</em> in the mapping (cf. supra) MUST have as <em>value</em> the <code>assertion</code> provided by the request.</p>
 </section>
 </section>
 <section id="client_assertion-client_assertion_type" class="level4">
 <h4 class="anchored" data-anchor-id="client_assertion-client_assertion_type"><code>client_assertion</code> &amp; <code>client_assertion_type</code></h4>
-<p>The <code>client_assertion</code> and <code>client_assertion_type</code> properties are defined in RFC 7521 as <em>required</em> when using assertions for client authentication. The value of the former is an assertion provided as client authentication; the value of the latter is an absolute URI, indicating the former&#39;s serialization. In particular, in RFC 7523, the <code>client_assertion_type</code> needs to be <code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>, in which case the value of <code>client_assertion</code> needs to be a JSON Web Token (JWT).</p>
+<p>The <code>client_assertion</code> and <code>client_assertion_type</code> properties are defined in <span class="citation" data-cites="ietf:rfc7521"><a href="#ref-ietf:rfc7521" role="doc-biblioref">RFC 7521</a></span> as <em>required</em> when using assertions for client authentication. The value of the former is an assertion provided as client authentication; the value of the latter is an absolute URI, indicating the former’s serialization. In particular, in <span class="citation" data-cites="ietf:rfc7523"><a href="#ref-ietf:rfc7523" role="doc-biblioref">RFC 7523</a></span>, the <code>client_assertion_type</code> needs to be <code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>, in which case the value of <code>client_assertion</code> needs to be a JSON Web Token (JWT).</p>
 <p><strong>Mapping</strong>:</p>
 <p>For OAuth 2.x requests containing the <code>client_assertion</code> and <code>client_assertion_type</code> properties, an additional <em>assertion</em> MUST be added to the <em>negotiation client</em> in the mapping MUST have as <em>value</em> the value of the former, and as <em>class</em> the value of the latter.</p>
 </section>
 <section id="subject_token-subject_token_type" class="level4">
 <h4 class="anchored" data-anchor-id="subject_token-subject_token_type"><code>subject_token</code> &amp; <code>subject_token_type</code></h4>
-<p>The <code>subject_token</code> and <code>subject_token_type</code> properties are defined in RFC 8693 as <em>required</em>. The value of the former is a token that represents the identity of the <em>subject party</em> -- on whose behalf the authorization request is being made, an on whose behalf the requested token will be used; the value of the latter is a URI, indicating the serialization of the former.</p>
+<p>The <code>subject_token</code> and <code>subject_token_type</code> properties are defined in <span class="citation" data-cites="ietf:rfc8693"><a href="#ref-ietf:rfc8693" role="doc-biblioref">RFC 8693</a></span> as <em>required</em>. The value of the former is a token that represents the identity of the <em>subject party</em> – on whose behalf the authorization request is being made, an on whose behalf the requested token will be used; the value of the latter is a URI, indicating the serialization of the former.</p>
 <p><strong>Mapping</strong>:</p>
 <p>For OAuth 2.x requests containing the <code>subject_token</code> and <code>subject_token_type</code> properties, the <em>consumer</em> of each <em>rule</em> in its mapping MUST contain an <em>assertion</em>, the <em>value</em> of which is the value of the former, and the <em>class</em> of which the value of the latter.</p>
 </section>
 <section id="actor_token-actor_token_type" class="level4">
 <h4 class="anchored" data-anchor-id="actor_token-actor_token_type"><code>actor_token</code> &amp; <code>actor_token_type</code></h4>
-<p>The <code>actor_token</code> and <code>actor_token_type</code> properties are defined in RFC 8693 as <em>optional</em>. The value of the former is a token that represents the identity of the <em>acting party</em> -- who will be authorized to use the requested token to act on behalf of the subject; the value of the latter is a URI, indicating the serialization of the former.</p>
+<p>The <code>actor_token</code> and <code>actor_token_type</code> properties are defined in <span class="citation" data-cites="ietf:rfc8693"><a href="#ref-ietf:rfc8693" role="doc-biblioref">RFC 8693</a></span> as <em>optional</em>. The value of the former is a token that represents the identity of the <em>acting party</em> – who will be authorized to use the requested token to act on behalf of the subject; the value of the latter is a URI, indicating the serialization of the former.</p>
 <p><strong>Mapping</strong>:</p>
 <p>For OAuth 2.x requests containing the <code>actor_token</code> and <code>actor_token_type</code> properties, the <em>consumer</em> of each <em>rule</em> in its mapping MUST contain an <em>assertion</em>, the <em>value</em> of which is the value of the former, and the <em>class</em> of which the value of the latter.</p>
+</section>
+<section id="requested_token_type" class="level4">
+<h4 class="anchored" data-anchor-id="requested_token_type"><code>requested_token_type</code></h4>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add the mapping for <span class="citation" data-cites="ietf:rfc8693"><a href="#ref-ietf:rfc8693" role="doc-biblioref">RFC 8693</a></span>’s requested token type.</p>
+</div>
+</div>
 <!--
-#### `requested_token_type`
-
-The `requested_token_type` property is defined in RFC 8693 as *optional*.^[It is proposed to be required in the drafts of @draft-ietf-oauth-identity-assertion-authz-grant and @draft-ietf-oauth-transaction-tokens.] Its value is a URI, indicating the type (i.e., serialization and/or intended use) of the token being requested.
+The `requested_token_type` property is defined in\ [@ietf:rfc8693]{.number} as *optional*.^[It is proposed to be required in the drafts of @ietf:draft-oauth-identity-assertion-authz-grant and @ietf:draft-oauth-transaction-tokens.] Its value is a URI, indicating the type (i.e., serialization and/or intended use) of the token being requested.
 
 **Mapping**:
 
-For OAuth 2.x requests containing a `requested_token_type` property, ... -->
+For OAuth 2.x requests containing a `requested_token_type` property -->
 <!-- and `issued_token_type` in response -->
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add mapping for <span class="citation" data-cites="ietf:rfc8485"><a href="#ref-ietf:rfc8485" role="doc-biblioref">RFC 8485</a></span>, <span class="citation" data-cites="ietf:rfc9200"><a href="#ref-ietf:rfc9200" role="doc-biblioref">RFC 9200</a></span>, and <span class="citation" data-cites="ietf:rfc9201"><a href="#ref-ietf:rfc9201" role="doc-biblioref">RFC 9201</a></span>.</p>
+</div>
+</div>
 <!--
+`vtr` ([@ietf:rfc8485]{.number})
 
-`vtr` (RFC 8485)
-
-
-`ace_profile` (RFC 9200)
+`ace_profile` ([@ietf:rfc9200]{.number})
 : OPTIONAL. that \[the client] wants the AS to include the `ace_profile` parameter in the response. (Profiles define the communication protocol and the communication security protocol between the client and the RS. The security protocol must provide encryption, integrity, and replay protection, \[as well as] a binding between requests and responses, \[and] a list of allowed proof-of-possession methods if they support proof-of-possession tokens.)
 
-`req_cnf` (RFC 9201)
+`req_cnf` ([@ietf:rfc9201]{.number})
 : OPTIONAL. Information about the key the client would like to bind to the access token for proof of possession \[e.g., at most one `jwk`, `jwe`, `jku`, `COSE_Key`, `Encrypted_COSE_Key`].
 
-`cnonce` (RFC 9200)
-: REQUIRED if the RS provided a client-nonce in the AS Request Creation Hints message ... It must copy the value from the `cnonce` parameter in the AS Request Creation Hints.
+`cnonce` ([@ietf:rfc9200]{.number})
+: REQUIRED if the RS provided a client-nonce in the AS Request Creation Hints message \dots It must copy the value from the `cnonce` parameter in the AS Request Creation Hints.
+-->
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add mappings for <span class="citation" data-cites="ietf:draft-oauth-delegated-authorization">[<a href="#ref-ietf:draft-oauth-delegated-authorization" role="doc-biblioref"><strong>ietf:draft-oauth-delegated-authorization?</strong></a>]</span> and <span class="citation" data-cites="ietf:draft-oauth-transaction-tokens">[<a href="#ref-ietf:draft-oauth-transaction-tokens" role="doc-biblioref"><strong>ietf:draft-oauth-transaction-tokens?</strong></a>]</span>.</p>
+</div>
+</div>
+<!--
+`delegation` (@ietf:draft-oauth-delegated-authorization)
+: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter \dots to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
 
-
-
-`delegation` (@draft-li-oauth-delegated-authorization)
-: REQUIRED \[for delegation token requests]. A `true` \[boolean] parameter ... to indicate that the client is requesting a delegation token instead of an OAuth 2.0 access token.
-
-`delegation_key` (@draft-li-oauth-delegated-authorization)
+`delegation_key` (@ietf:draft-oauth-delegated-authorization)
 : REQUIRED \[for delegation token requests]. The value of the delegation key \[e.g. a public key or shared secret].
 
-`request_context` (@draft-ietf-oauth-transaction-tokens)
+`request_context` (@ietf:draft-oauth-transaction-tokens)
 : RECOMMENDED \[for transaction token requests]. A JSON object which represents the context of this transaction.
 
-`request_details` (@draft-ietf-oauth-transaction-tokens)
-: RECOMMENDED \[for transaction token requests]. A JSON object which contains additional details about the request ... \[that] the requester would like to pass to the TTS \[e.g., API parameters, authorization criteria]. The TTS uses this data along with other information at its disposal to construct the `txct` JSON object (if required).
-
+`request_details` (@ietf:draft-oauth-transaction-tokens)
+: RECOMMENDED \[for transaction token requests]. A JSON object which contains additional details about the request \dots \[that] the requester would like to pass to the TTS \[e.g., API parameters, authorization criteria]. The TTS uses this data along with other information at its disposal to construct the `txct` JSON object (if required).
 -->
-<!-- ## Mapping GPM to OAuth 2.x {#sec-mapping-to} -->
-
 </section>
 </section>
 </section>
-
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-ietf:rfc7521" class="csl-entry" role="listitem">
-B. Campbell, C. Mortimore, M. Jones, and Y. Goland. 2015. <em>Assertion Framework for OAuth 2.0 Client Authentication and Authorization Grants</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc7521/">https://www.rfc-editor.org/info/rfc7521/</a>.
+<section id="sec-mapping-to" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to OAuth 2.x</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<div id="ref-ietf:rfc8707" class="csl-entry" role="listitem">
-B. Campbell, J. Bradley, and H. Tschofenig. 2020. <em>Resource Indicators for OAuth 2.0</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc8707/">https://www.rfc-editor.org/info/rfc8707/</a>.
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
 </div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add inverse mapping.</p>
+</div>
+</div>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-ietf:rfc6749" class="csl-entry" role="listitem">
-Hardt, D., ed. 2012. <em>The OAuth 2.0 Authorization Framework</em>. Proposed Standard RFC 6749. Internet Engineering Task Force (IETF). <a href="https://doi.org/10.17487/RFC6749">https://doi.org/10.17487/RFC6749</a>.
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">D. Hardt, Ed., <span>“The OAuth 2.0 Authorization Framework,”</span> RFC 6749, Proposed Standard, Internet Engineering Task Force (IETF), Oct. 2012. DOI: <a href="https://doi.org/10.17487/RFC6749">10.17487/RFC6749</a></div>
 </div>
-<div id="ref-ietf:oauth21" class="csl-entry" role="listitem">
-Hardt, Dick, Aaron Parecki, and Torsten Lodderstedt. 2025. <em>The OAuth 2.1 Authorization Framework</em>. Active Internet-Draft. Version 14. Internet Engineering Task Force (IETF). <a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14</a>.
-</div>
-<div id="ref-ietf:rfc9700" class="csl-entry" role="listitem">
-Lodderstedt, T., J. Bradley, A. Labunets, and D. Fett. 2025. <em>Best Current Practice for OAuth 2.0 Security</em>. Best Current Practice. Internet Engineering Task Force (IETF). <a href="https://doi.org/10.17487/RFC9700">https://doi.org/10.17487/RFC9700</a>.
-</div>
-<div id="ref-ietf:rfc8693" class="csl-entry" role="listitem">
-M. Jones, A. Nadalin, B. Campbell, Ed., J. Bradley, and C. Mortimore. 2020. <em>OAuth 2.0 Token Exchange</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc8693/">https://www.rfc-editor.org/info/rfc8693/</a>.
-</div>
-<div id="ref-openid:response-types" class="csl-entry" role="listitem">
-M. Jones, and B. Campbell. 2015. <em>OAuth 2.0 Multiple Response Type Encoding Practices</em>. Final Specification. OpenID Foundation. <a href="https://openid.net/specs/oauth-v2-multiple-response-types-1_0.html">https://openid.net/specs/oauth-v2-multiple-response-types-1_0.html</a>.
+<div id="ref-ietf:rfc7521" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">B. Campbell <em>et al.</em>, <span>“Assertion Framework for OAuth 2.0 Client Authentication and Authorization Grants,”</span> RFC 7521, Proposed Standard, Internet Engineering Task Force (IETF), May 2015. Available: <a href="https://www.rfc-editor.org/info/rfc7521/">https://www.rfc-editor.org/info/rfc7521/</a></div>
 </div>
 <div id="ref-ietf:rfc7523" class="csl-entry" role="listitem">
-M. Jones, B. Campbell, and C. Mortimore. 2015. <em>JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc7523/">https://www.rfc-editor.org/info/rfc7523/</a>.
-</div>
-<div id="ref-openid:post-mode" class="csl-entry" role="listitem">
-M. Scurtescu, P. Tarjan, and M. Jones. 2014. <em>OAuth 2.0 Form Post Response Mode</em>. Final Specification. Edited by B. de Medeiros. OpenID Foundation. <a href="https://openid.net/specs/oauth-v2-form-post-response-mode-1_0.html">https://openid.net/specs/oauth-v2-form-post-response-mode-1_0.html</a>.
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">M. Jones <em>et al.</em>, <span>“JSON Web Token Profile for OAuth 2.0 Client Authentication and Authorization,”</span> RFC 7523, Proposed Standard, Internet Engineering Task Force (IETF), May 2015. Available: <a href="https://www.rfc-editor.org/info/rfc7523/">https://www.rfc-editor.org/info/rfc7523/</a></div>
 </div>
 <div id="ref-ietf:rfc7636" class="csl-entry" role="listitem">
-N. Sakimura, Ed., J. Bradley, and N. Agarwal. 2015. <em>Proof Key for Code Exchange by OAuth Public Clients</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc7636/">https://www.rfc-editor.org/info/rfc7636/</a>.
-</div>
-<div id="ref-ietf:rfc9101" class="csl-entry" role="listitem">
-N. Sakimura, J. Bradley, and M. Jones. 2021. <em>The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc9101/">https://www.rfc-editor.org/info/rfc9101/</a>.
-</div>
-<div id="ref-ietf:clientid-metadata" class="csl-entry" role="listitem">
-Parecki, Aaron, and Emelia Smith. 2026. <em>OAuth Client ID Metadata Document</em>. Internet Draft. Internet Engineering Task Force (IETF). <a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document">https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document</a>.
-</div>
-<div id="ref-ietf:identity-chaining" class="csl-entry" role="listitem">
-Schwenkschuster, Arndt, Kasselman, Kelley Burgin, Michael J. Jenkins, Brian Campbell, and Aaron Parecki. 2026. <em>OAuth Identity and Authorization Chaining Across Domains</em>. Internet Draft. Edited by B. de Medeiros. Internet Engineering Task Force (IETF). <a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining">https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining</a>.
-</div>
-<div id="ref-ietf:rfc6819" class="csl-entry" role="listitem">
-T. Lodderstedt, Ed., M. McGloin, and P. Hunt. 2013. <em>OAuth 2.0 Threat Model and Security Considerations</em>. Informational. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc6819/">https://www.rfc-editor.org/info/rfc6819/</a>.
-</div>
-<div id="ref-ietf:rfc9126" class="csl-entry" role="listitem">
-T. Lodderstedt, B. Campbell, N. Sakimura, D. Tonge, and F. Skokan. 2021. <em>OAuth 2.0 Pushed Authorization Requests</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc9126/">https://www.rfc-editor.org/info/rfc9126/</a>.
-</div>
-<div id="ref-ietf:rfc9396" class="csl-entry" role="listitem">
-T. Lodderstedt, J. Richer, and B. Campbell. 2023. <em>OAuth 2.0 Rich Authorization Requests</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc9396/">https://www.rfc-editor.org/info/rfc9396/</a>.
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">N. Sakimura, Ed. <em>et al.</em>, <span>“Proof Key for Code Exchange by OAuth Public Clients,”</span> RFC 7636, Proposed Standard, Internet Engineering Task Force (IETF), Sept. 2015. Available: <a href="https://www.rfc-editor.org/info/rfc7636/">https://www.rfc-editor.org/info/rfc7636/</a></div>
 </div>
 <div id="ref-ietf:rfc8628" class="csl-entry" role="listitem">
-W. Denniss, J. Bradley, M. Jones, and H. Tschofenig. 2019. <em>OAuth 2.0 Device Authorization Grant</em>. Proposed Standard. Internet Engineering Task Force (IETF). <a href="https://www.rfc-editor.org/info/rfc8628/">https://www.rfc-editor.org/info/rfc8628/</a>.
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">W. Denniss <em>et al.</em>, <span>“OAuth 2.0 Device Authorization Grant,”</span> RFC 8628, Proposed Standard, Internet Engineering Task Force (IETF), Aug. 2019. Available: <a href="https://www.rfc-editor.org/info/rfc8628/">https://www.rfc-editor.org/info/rfc8628/</a></div>
 </div>
-</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+<div id="ref-ietf:rfc8693" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">M. Jones <em>et al.</em>, <span>“OAuth 2.0 Token Exchange,”</span> RFC 8693, Proposed Standard, Internet Engineering Task Force (IETF), Jan. 2020. Available: <a href="https://www.rfc-editor.org/info/rfc8693/">https://www.rfc-editor.org/info/rfc8693/</a></div>
+</div>
+<div id="ref-ietf:rfc8707" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">B. Campbell <em>et al.</em>, <span>“Resource Indicators for OAuth 2.0,”</span> RFC 8707, Proposed Standard, Internet Engineering Task Force (IETF), Feb. 2020. Available: <a href="https://www.rfc-editor.org/info/rfc8707/">https://www.rfc-editor.org/info/rfc8707/</a></div>
+</div>
+<div id="ref-ietf:rfc9101" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">N. Sakimura <em>et al.</em>, <span>“The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request,”</span> RFC 9101, Proposed Standard, Internet Engineering Task Force (IETF), Aug. 2021. Available: <a href="https://www.rfc-editor.org/info/rfc9101/">https://www.rfc-editor.org/info/rfc9101/</a></div>
+</div>
+<div id="ref-ietf:rfc9126" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">T. Lodderstedt <em>et al.</em>, <span>“OAuth 2.0 Pushed Authorization Requests,”</span> RFC 9126, Proposed Standard, Internet Engineering Task Force (IETF), Sept. 2021. Available: <a href="https://www.rfc-editor.org/info/rfc9126/">https://www.rfc-editor.org/info/rfc9126/</a></div>
+</div>
+<div id="ref-ietf:rfc9396" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">T. Lodderstedt <em>et al.</em>, <span>“OAuth 2.0 Rich Authorization Requests,”</span> RFC 9396, Proposed Standard, Internet Engineering Task Force (IETF), May 2023. Available: <a href="https://www.rfc-editor.org/info/rfc9396/">https://www.rfc-editor.org/info/rfc9396/</a></div>
+</div>
+<div id="ref-ietf:clientid-metadata" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">A. Parecki and E. Smith, <span>“OAuth Client ID Metadata Document.”</span> Internet Engineering Task Force (IETF), Nov. 02, 2026. Available: <a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document">https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document</a></div>
+</div>
+<div id="ref-ietf:identity-chaining" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">A. Schwenkschuster <em>et al.</em>, <span>“OAuth Identity and Authorization Chaining Across Domains,”</span> Internet Draft, Internet Engineering Task Force (IETF), July 2026. Available: <a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining">https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining</a></div>
+</div>
+<div id="ref-openid:post-mode" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">M. Scurtescu <em>et al.</em>, <span>“OAuth 2.0 Form Post Response Mode,”</span> Final Specification, OpenID Foundation, San Ramon, CA, Feb. 2014. Available: <a href="https://openid.net/specs/oauth-v2-form-post-response-mode-1_0.html">https://openid.net/specs/oauth-v2-form-post-response-mode-1_0.html</a></div>
+</div>
+<div id="ref-openid:response-types" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">M. Jones and B. Campbell, <span>“OAuth 2.0 Multiple Response Type Encoding Practices,”</span> Final Specification, OpenID Foundation, San Ramon, CA, Apr. 2015. Available: <a href="https://openid.net/specs/oauth-v2-multiple-response-types-1_0.html">https://openid.net/specs/oauth-v2-multiple-response-types-1_0.html</a></div>
+</div>
+<div id="ref-ietf:rfc6819" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">T. Lodderstedt, Ed. <em>et al.</em>, <span>“OAuth 2.0 Threat Model and Security Considerations,”</span> RFC 6819, Informational, Internet Engineering Task Force (IETF), Jan. 2013. Available: <a href="https://www.rfc-editor.org/info/rfc6819/">https://www.rfc-editor.org/info/rfc6819/</a></div>
+</div>
+<div id="ref-ietf:rfc9700" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">T. Lodderstedt <em>et al.</em>, <span>“Best Current Practice for OAuth 2.0 Security,”</span> RFC 9700 (BCP 240), Best Current Practice, Internet Engineering Task Force (IETF), Jan. 2025. DOI: <a href="https://doi.org/10.17487/RFC9700">10.17487/RFC9700</a></div>
+</div>
+<div id="ref-ietf:oauth21" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">D. Hardt <em>et al.</em>, <span>“The OAuth 2.1 Authorization Framework,”</span> Active Internet-Draft, Internet Engineering Task Force (IETF), Oct. 2025. Available: <a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-14</a></div>
+</div>
+<div id="ref-ietf:rfc9201" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div><div class="csl-right-inline">L. Seitz, <span>“Additional OAuth Parameters for Authentication and Authorization for Constrained Environments (ACE),”</span> RFC 9201, Proposed Standard, Internet Engineering Task Force (IETF), Aug. 2022. Available: <a href="https://www.rfc-editor.org/info/rfc9201/">https://www.rfc-editor.org/info/rfc9201/</a></div>
+</div>
+<div id="ref-ietf:rfc8485" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div><div class="csl-right-inline">J. Richer, Ed. and L. Johansson, <span>“Vectors of Trust,”</span> RFC 8485, Proposed Standard, Internet Engineering Task Force (IETF), Oct. 2018. Available: <a href="https://www.rfc-editor.org/info/rfc8485/">https://www.rfc-editor.org/info/rfc8485/</a></div>
+</div>
+<div id="ref-ietf:rfc9200" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div><div class="csl-right-inline">L. Seitz <em>et al.</em>, <span>“Authentication and Authorization for Constrained Environments Using the OAuth 2.0 Framework (ACE-OAuth),”</span> RFC 9200, Proposed Standard, Internet Engineering Task Force (IETF), Aug. 2022. Available: <a href="https://www.rfc-editor.org/info/rfc9200/">https://www.rfc-editor.org/info/rfc9200/</a></div>
+</div>
+</div>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
 <li id="fn1"><p>It is required by the <em>OAuth Identity and Authorization Chaining</em> (draft) when no <code>audience</code> property is present<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>In RFC 7521 (Assertion Framework for OAuth 2.0), for example, the property is unnecessary when the client is already identified by the subject of an assertion; if present, both properties must identify the same client. To contrast, in the <em>OAuth Client ID Metadata Document</em> (draft), the property is always required.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>For RFC 9101 (OAuth 2.0 JWT-secured Authorization Request), the value must match the <em>request object&#39;s</em> <code>client_id</code> parameter. In the <em>OAuth Client ID Metadata Document</em> (draft), its value must be a URL.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>In <span class="citation" data-cites="ietf:rfc7521"><a href="#ref-ietf:rfc7521" role="doc-biblioref">RFC 7521</a></span>, for example, the property is unnecessary when the client is already identified by the subject of an assertion; if present, both properties must identify the same client. To contrast, in the <em>OAuth Client ID Metadata Document</em> (draft), the property is always required.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>For <span class="citation" data-cites="ietf:rfc9101"><a href="#ref-ietf:rfc9101" role="doc-biblioref">RFC 9101</a></span>, the value must match the <em>request object’s</em> <code>client_id</code> parameter. In the <em>OAuth Client ID Metadata Document</em> (draft), its value must be a URL.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>It is also required for OAuth 2.1 (draft).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>Importantly, it is <em>required</em> to be present with a value different than <code>plain</code> for OAuth 2.1 (draft).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>It is a required parameter for the RFC 7521 model (<em>Identity Assertion JWT Authorization Grant</em>). It is also required for <em>Oauth 2.0 Transaction Tokens</em> (draft), and for <em>OAuth 2.0 Identity Chaining</em> (draft) if the <code>resource</code> property is not present.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>It is a required parameter for the <span class="citation" data-cites="ietf:rfc7521"><a href="#ref-ietf:rfc7521" role="doc-biblioref">RFC 7521</a></span> model (<em>Identity Assertion JWT Authorization Grant</em>). It is also required for <em>Oauth 2.0 Transaction Tokens</em> (draft), and for <em>OAuth 2.0 Identity Chaining</em> (draft) if the <code>resource</code> property is not present.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn7"><p>Importantly, in OAuth 2.1 (draft), it is deprecated in favor of PKCE.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn8"><p>It is also required for OAuth 2.1 (draft).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>One exception to this is RFC 9201, for which the parameter is <em>optional</em>, and falls back to <code>client_credentials</code> as a default value.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>One exception to this is <span class="citation" data-cites="ietf:rfc9201"><a href="#ref-ietf:rfc9201" role="doc-biblioref">RFC 9201</a></span>, for which the parameter is <em>optional</em>, and falls back to <code>client_credentials</code> as a default value.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>This document is made available under the Creative Commons license CC BY-SA 4.0: Attribution-ShareAlike 4.0 International
 <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">(View License)</a></div></div></section></div></main>

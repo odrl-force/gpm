@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
@@ -25,7 +25,27 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*!
@@ -2707,6 +2727,7 @@ ${n}
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Generalized Policy Management profile for User Managed Access</h1>
+            <p class="subtitle lead">Editor’s Draft</p>
                       </div>
   </div>
     
@@ -2746,11 +2767,12 @@ ${n}
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">2</span> Mapping UMA to GPM</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-mapping-from" id="toc-sec-mapping-from" class="nav-link" data-scroll-target="#sec-mapping-from"><span class="header-section-number">1</span> Mapping UMA to GPM</a>
   <ul>
-  <li><a href="#sec-map-ticket" id="toc-sec-map-ticket" class="nav-link" data-scroll-target="#sec-map-ticket"><span class="header-section-number">2.1</span> Ticket request</a></li>
-  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">2.2</span> Token request</a>
+  <li><a href="#sec-map-ticket" id="toc-sec-map-ticket" class="nav-link" data-scroll-target="#sec-map-ticket"><span class="header-section-number">1.1</span> Ticket request</a></li>
+  <li><a href="#sec-map-interact" id="toc-sec-map-interact" class="nav-link" data-scroll-target="#sec-map-interact"><span class="header-section-number">1.2</span> Interactive claims gathering request</a></li>
+  <li><a href="#sec-map-token" id="toc-sec-map-token" class="nav-link" data-scroll-target="#sec-map-token"><span class="header-section-number">1.3</span> Token request</a>
   <ul class="collapse">
   <li><a href="#ticket" id="toc-ticket" class="nav-link" data-scroll-target="#ticket"><code>ticket</code></a></li>
   <li><a href="#claim_token-claim_token_format" id="toc-claim_token-claim_token_format" class="nav-link" data-scroll-target="#claim_token-claim_token_format"><code>claim_token</code> &amp; <code>claim_token_format</code></a></li>
@@ -2758,6 +2780,8 @@ ${n}
   <li><a href="#rpt" id="toc-rpt" class="nav-link" data-scroll-target="#rpt"><code>rpt</code></a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#sec-mapping-to" id="toc-sec-mapping-to" class="nav-link" data-scroll-target="#sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to UMA</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -2769,21 +2793,21 @@ ${n}
 
 
 
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
 <p><em>This section is not normative.</em></p>
-<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the Kantara Initiative&#39;s <em>User-Managed Access</em> (UMA) extensions for OAuth 2.0. In particular, it maps parameters of the following specifications on the GPM model.</p>
+<p>This document provides a mapping profile for Generalized Policy Management (GPM), targeting the Kantara Initiative’s <em>User-Managed Access</em> (UMA) extensions for OAuth 2.0. In particular, it maps parameters of the following specifications on the GPM model.</p>
 <ul>
-<li><em>User-Managed Access Grant for OAuth 2.0</em></li>
-<li><em>Federated Authorization for UMA</em></li>
+<li><em>User-Managed Access (UMA) grant for OAuth 2.0 authorization</em> <span class="citation" data-cites="uma:grant">[<a href="#ref-uma:grant" role="doc-biblioref">1</a>]</span></li>
+<li><em>Federated authorization for User-Managed Access (UMA)</em> <span class="citation" data-cites="uma:fed">[<a href="#ref-uma:fed" role="doc-biblioref">2</a>]</span></li>
 </ul>
 </section>
-<section id="sec-mapping-from" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">2</span> Mapping UMA to GPM</h2>
-<p>The UMA framework defines request parameters for several protocol endpoints. This document specifies GPM mappings for the <strong>ticket request</strong> (<a href="#sec-map-ticket" class="quarto-xref">Section 2.1</a>) and the <strong>token request</strong> (<a href="#sec-map-token" class="quarto-xref">Section 2.2</a>).</p>
-<section id="sec-map-ticket" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="sec-map-ticket"><span class="header-section-number">2.1</span> Ticket request</h3>
-<p>UMA ticket requests, defined in <em>Federated Authorization for UMA</em>, consists either of a single JSON request object, or of a JSON array of such objects. Each request object contains the following <em>required</em> parameters.</p>
+<section id="sec-mapping-from" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-mapping-from"><span class="header-section-number">1</span> Mapping UMA to GPM</h2>
+<p>The UMA framework defines request parameters for several protocol endpoints. This document specifies GPM mappings for the <strong>ticket request</strong> (<a href="#sec-map-ticket" class="quarto-xref">Section 1.1</a>) and the <strong>token request</strong> (<a href="#sec-map-token" class="quarto-xref">Section 1.3</a>).</p>
+<section id="sec-map-ticket" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="sec-map-ticket"><span class="header-section-number">1.1</span> Ticket request</h3>
+<p>UMA ticket requests, defined in <span class="citation" data-cites="uma:fed">[<a href="#ref-uma:fed" role="doc-biblioref">2</a>]</span>, consists either of a single JSON request object, or of a JSON array of such objects. Each request object contains the following <em>required</em> parameters.</p>
 <ul>
 <li><p><code>resource_id</code>: an AS-defined <em>unique string</em>, identifying the resource the request is concerned with.</p></li>
 <li><p><code>resource_scopes</code>: an array of AS-defined <em>strings</em>, representing the scopes the request is concerned with.</p></li>
@@ -2792,12 +2816,27 @@ ${n}
 <p>An UMA ticket request maps to a single Policy, which MUST contain one rule for each <code>resource_scope</code> element of each request object, such that</p>
 <ul>
 <li><p>the <em>mode</em> of the rule is <code>authorization</code>;</p></li>
-<li><p>the <em>class</em> of the rule&#39;s operation is set to <code>urn:example:gpm:ops:uma</code>;</p></li>
-<li><p>the <em>action</em> of the rule&#39;s operation is set to the value of the <code>resource_scope</code> element, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
-<li><p>the <em>target</em> of the rule&#39;s operation is set to the value of the corresponding <code>resource_id</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p></li>
+<li><p>the <em>class</em> of the rule’s operation is set to <code>urn:example:gpm:ops:uma</code>;</p></li>
+<li><p>the <em>action</em> of the rule’s operation is set to the value of the <code>resource_scope</code> element, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI;</p></li>
+<li><p>the <em>target</em> of the rule’s operation is set to the value of the corresponding <code>resource_id</code> property, prefixed with <code>urn:example:gpm:fallback:</code> if the value is not a valid IRI.</p></li>
 </ul>
+</section>
+<section id="sec-map-interact" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="sec-map-interact"><span class="header-section-number">1.2</span> Interactive claims gathering request</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add a section on interactive claims gathering requests.</p>
+</div>
+</div>
 <!--
-### Interactive claims gathering request {#sec-map-interact}
 
 3.3.2 Client Redirect of Requesting Party to Authorization Server for Interactive Claims-Gathering
 
@@ -2814,19 +2853,19 @@ client_id
 ticket
     REQUIRED. The most recent permission ticket received by the client as part of this authorization process.
 claims_redirect_uri
-    REQUIRED if the client has pre-registered multiple claims redirection URIs or has pre-registered no claims redirection URI; OPTIONAL only if the client has pre-registered a single claims redirection URI. The URI to which the client wishes the authorization server to direct the requesting party's user agent after completing its interaction. The URI MUST be absolute, MAY contain an application/x-www-form-urlencoded-formatted query parameter component that MUST be retained when adding additional parameters, and MUST NOT contain a fragment component. The client SHOULD pre-register its claims_redirect_uri with the authorization server, and the authorization server SHOULD require all clients, and MUST require public clients, to pre-register their claims redirection endpoints (see Section 2). Claims redirection URIs are different from the redirection URIs defined in [RFC6749] in that they are intended for the exclusive use of requesting parties and not resource owners. Therefore, authorization servers MUST NOT redirect requesting parties to pre-registered redirection URIs defined in [RFC6749] unless such URIs are also pre-registered specifically as claims redirection URIs. If the URI is pre-registered, this URI MUST exactly match one of the pre-registered claims redirection URIs, with the matching performed as described in Section 6.2.1 of [RFC3986] (Simple String Comparison).
+    REQUIRED if the client has pre-registered multiple claims redirection URIs or has pre-registered no claims redirection URI; OPTIONAL only if the client has pre-registered a single claims redirection URI. The URI to which the client wishes the authorization server to direct the requesting party's user agent after completing its interaction. The URI MUST be absolute, MAY contain an application/x-www-form-urlencoded-formatted query parameter component that MUST be retained when adding additional parameters, and MUST NOT contain a fragment component. The client SHOULD pre-register its claims_redirect_uri with the authorization server, and the authorization server SHOULD require all clients, and MUST require public clients, to pre-register their claims redirection endpoints (see Section 2). Claims redirection URIs are different from the redirection URIs defined in\ [@ietf:rfc6749]{.number} in that they are intended for the exclusive use of requesting parties and not resource owners. Therefore, authorization servers MUST NOT redirect requesting parties to pre-registered redirection URIs defined in\ [@ietf:rfc6749]{.number} unless such URIs are also pre-registered specifically as claims redirection URIs. If the URI is pre-registered, this URI MUST exactly match one of the pre-registered claims redirection URIs, with the matching performed as described in Section 6.2.1 of\ [@ietf:rfc3986]{.number} (Simple String Comparison).
 state
     RECOMMENDED. An opaque value used by the client to maintain state between the request and callback. The authorization server includes this value when redirecting the user agent back to the client. The use of this parameter is for preventing cross-site request forgery (see Section 5.1 for further security information).
      -->
 </section>
-<section id="sec-map-token" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">2.2</span> Token request</h3>
+<section id="sec-map-token" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="sec-map-token"><span class="header-section-number">1.3</span> Token request</h3>
 <p>UMA token requests are OAuth 2.0 token requests. Their mapping therefore depends on the GPM OAuth 2.x profile.</p>
 <p>An UMA token request maps to a single Policy, which <em>extends</em> the one resulting from applying the <em>ticket request</em> mapping to the parameters of the request corresponding to the value of the <code>ticket</code> property.</p>
-<p>The requests can contain the following parameters, defined in <em>User-Managed Access Grant for OAuth 2.0</em>.</p>
+<p>The requests can contain the following parameters, defined in <span class="citation" data-cites="uma:grant">[<a href="#ref-uma:grant" role="doc-biblioref">1</a>]</span>.</p>
 <section id="ticket" class="level4">
 <h4 class="anchored" data-anchor-id="ticket"><code>ticket</code></h4>
-<p>The <code>ticket</code> property is <em>required</em>. Its value is a <em>unique string</em> within the scope of the AS, which is returned to the client -- by way of the RS -- in response to an earlier <em>ticket request</em>, and serves as a handle that identifies the latter&#39;s <em>request objects</em>.</p>
+<p>The <code>ticket</code> property is <em>required</em>. Its value is a <em>unique string</em> within the scope of the AS, which is returned to the client – by way of the RS – in response to an earlier <em>ticket request</em>, and serves as a handle that identifies the latter’s <em>request objects</em>.</p>
 <p><strong>Mapping</strong>:</p>
 <p>The <code>ticket</code> property of an UMA token request MUST be mapped to the request parameters of the request object identified by its value.</p>
 </section>
@@ -2834,13 +2873,13 @@ state
 <h4 class="anchored" data-anchor-id="claim_token-claim_token_format"><code>claim_token</code> &amp; <code>claim_token_format</code></h4>
 <p>The <code>claim_token</code> and <code>claim_token_format</code> properties are <em>optional</em>, but require each other when present. The value of the former is a string, representing claim information provided by the client; the value of the latter is a string, indicating the format of the former.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an UMA request contains the <code>claim_token</code> and <code>claim_token_format</code> properties, the <em>recipient</em> of the mapping&#39;s <em>negotiate</em> block MUST have an <em>assertion</em> that has the value of the <code>claim_token_format</code> property as <em>datatype</em>, and the value of the <code>claim_token</code> property as literal value.</p>
+<p>If an UMA request contains the <code>claim_token</code> and <code>claim_token_format</code> properties, the <em>recipient</em> of the mapping’s <em>negotiate</em> block MUST have an <em>assertion</em> that has the value of the <code>claim_token_format</code> property as <em>datatype</em>, and the value of the <code>claim_token</code> property as literal value.</p>
 </section>
 <section id="pct" class="level4">
 <h4 class="anchored" data-anchor-id="pct"><code>pct</code></h4>
 <p>The <code>pct</code> property is <em>optional</em>. Its value is a <em>unique string</em> within the scope of the AS, which is returned to the client in response to an earlier <em>token request</em>, and serves as a handle that identifies a <em>persistent claim token</em>, saved by the AS to optimize the process.</p>
 <p><strong>Mapping</strong>:</p>
-<p>If an UMA request contains the <code>pct</code> property, then the parameters of the persistent claim token -- identified by the property&#39;s value -- MUST be added as <em>assertions</em> to the <em>recipient</em> of the mapping&#39;s <em>negotiate</em> block.</p>
+<p>If an UMA request contains the <code>pct</code> property, then the parameters of the persistent claim token – identified by the property’s value – MUST be added as <em>assertions</em> to the <em>recipient</em> of the mapping’s <em>negotiate</em> block.</p>
 </section>
 <section id="rpt" class="level4">
 <h4 class="anchored" data-anchor-id="rpt"><code>rpt</code></h4>
@@ -2848,10 +2887,35 @@ state
 <p><strong>Mapping</strong>:</p>
 <p>If an UMA request contains the <code>rpt</code> property, then its value MUST be added as (the <em>value</em> of) an <em>assertion</em> of the <em>negotiation client</em> in the mapping, with <code>urn:example:gpm:fallback:rpt</code> as its class.</p>
 <!-- TODO: integrate additional scope values -->
-<!-- ## Mapping GPM to UMA {#sec-mapping-to} -->
-<p>...</p>
 </section>
 </section>
+</section>
+<section id="sec-mapping-to" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-mapping-to"><span class="header-section-number">2</span> Mapping GPM to UMA</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>To-do
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add inverse mapping.</p>
+</div>
+</div>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-uma:grant" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">M. Machulak and J. Richter, <span>“User-Managed Access (UMA) grant for OAuth 2.0 authorization,”</span> Recommendation, Kantara Initiative, Jan. 2018. Available: <a href="https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-grant-2.0.html">https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-grant-2.0.html</a></div>
+</div>
+<div id="ref-uma:fed" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. Machulak and J. Richter, <span>“Federated authorization for User-Managed Access (UMA),”</span> Recommendation, Kantara Initiative, Jan. 2018. Available: <a href="https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-federated-authz-2.0.html">https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-federated-authz-2.0.html</a></div>
+</div>
+</div>
 </section>
 
 
